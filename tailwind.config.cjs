@@ -19,7 +19,11 @@ module.exports = {
         tablet: "2rem",
       },
     },
-    extend: {},
+    extend: {
+      fontFamily: {
+        sans: ["Allo", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
+    },
   },
   daisyui: {
     themes: [

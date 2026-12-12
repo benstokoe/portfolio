@@ -14,7 +14,6 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/vercel": "^12.0.1",
-    "@fontsource/poppins": "^5.0.0",
     "@tailwindcss/aspect-ratio": "^0.4.2",
     "@vercel/analytics": "^1.1.1",
     "@vercel/kv": "^1.0.0",

@@ -611,13 +611,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fontsource/poppins@npm:^5.0.0":
-  version: 5.3.1
-  resolution: "@fontsource/poppins@npm:5.3.1"
-  checksum: 10c0/cc78db2fcc54002e3adb0280917f4db7f769772e31c540b284fcd1cfee9aa0c5411c49661cf95fcb9d2ceca1d0c782aaf65a876be693fe981febbd1e20e5675e
-  languageName: node
-  linkType: hard
-
 "@img/colour@npm:^1.1.0":
   version: 1.1.0
   resolution: "@img/colour@npm:1.1.0"
@@ -1924,7 +1917,6 @@ __metadata:
     "@astrojs/check": "npm:^0.9.12"
     "@astrojs/markdown-remark": "npm:^7.4.0"
     "@astrojs/vercel": "npm:^12.0.1"
-    "@fontsource/poppins": "npm:^5.0.0"
     "@tailwindcss/aspect-ratio": "npm:^0.4.2"
     "@vercel/analytics": "npm:^1.1.1"
     "@vercel/kv": "npm:^1.0.0"

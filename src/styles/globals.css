@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Allo";
+  src: url("../assets/fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -45,8 +53,4 @@
 .rich-text-hero em {
   font-style: normal;
   @apply text-accent;
-}
-
-body {
-  font-family: "Poppins", sans-serif;
 }
