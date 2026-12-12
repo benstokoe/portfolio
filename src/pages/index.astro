@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 
 import BlogPostCard from "@/components/BlogPostCard.astro";
@@ -13,7 +14,6 @@ import {
   getProjectsByDate,
   projectSlug,
 } from "@/lib/content";
-import { Image } from "astro:assets";
 
 const page = await getPage("home");
 const { hero, workTitle, blogTitle, clientsTitle, aboutTitle, aboutLinkText } = page.data;

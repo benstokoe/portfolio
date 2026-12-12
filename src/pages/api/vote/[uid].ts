@@ -1,5 +1,5 @@
-import { getEntry } from "astro:content";
 import type { APIRoute } from "astro";
+import { getEntry } from "astro:content";
 
 import { addVote } from "@/lib/votes";
 
