@@ -1,0 +1,47 @@
+---
+import { render } from "astro:content";
+import { differenceInYears } from "date-fns";
+
+import HomeSliceLayout from "@/components/HomeSliceLayout.astro";
+import PageTitle from "@/components/PageTitle.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getPage, getSite } from "@/lib/content";
+
+const page = await getPage("about");
+const site = await getSite();
+const { techStats, aboutTitle, aboutLinkText } = page.data;
+const { Content } = await render(page);
+const now = new Date();
+---
+
+<Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
+  <div class="mt-10 laptop:mt-20">
+    <PageTitle title={page.data.title!} colour={page.data.colour} />
+
+    <div class="mt-10 laptop:mt-20">
+      {
+        techStats && (
+          <div class="laptop:mt-20 mt-10">
+            <h2 class="mb-4 text-3xl text-info">{techStats.title}</h2>
+
+            <div class="stats shadow w-full stats-vertical laptop:stats-horizontal bg-base-300">
+              {techStats.stats.map((stat) => (
+                <div class="stat place-items-center">
+                  <p class="stat-title">{stat.label}</p>
+                  <p class="stat-value">{differenceInYears(now, stat.since)} years</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
+      }
+
+      <HomeSliceLayout title={aboutTitle} titleColour="text-secondary" class="laptop:w-3/5">
+        <div class="rich-text">
+          <Content />
+        </div>
+        <a class="text-accent" href="/about">{aboutLinkText}</a>
+      </HomeSliceLayout>
+    </div>
+  </div>
+</Layout>

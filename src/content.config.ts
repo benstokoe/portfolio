@@ -1,0 +1,80 @@
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+import { defineCollection } from "astro:content";
+
+const colour = z.enum(["primary", "secondary", "accent", "info"]);
+
+const site = defineCollection({
+  loader: glob({ pattern: "site.md", base: "./src/content/site" }),
+  schema: z.object({
+    name: z.string(),
+    email: z.email(),
+    socials: z.array(z.object({ title: z.string(), link: z.string().url() })),
+    nav: z.array(z.object({ label: z.string(), href: z.string(), colour })),
+    contact: z.object({ title: z.string(), headingOne: z.string(), headingTwo: z.string() }),
+  }),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/pages" }),
+  schema: z.object({
+    title: z.string().optional(),
+    colour: colour.optional(),
+    metaTitle: z.string().optional(),
+    metaDescription: z.string().optional(),
+    hero: z
+      .object({
+        taglineOne: z.string(),
+        taglineTwo: z.string(),
+        taglineThree: z.string(),
+        taglineFour: z.string(),
+      })
+      .optional(),
+    workTitle: z.string().optional(),
+    blogTitle: z.string().optional(),
+    clientsTitle: z.string().optional(),
+    aboutTitle: z.string().optional(),
+    aboutLinkText: z.string().optional(),
+    techStats: z
+      .object({
+        title: z.string(),
+        stats: z.array(z.object({ label: z.string(), since: z.coerce.date() })),
+      })
+      .optional(),
+  }),
+});
+
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      slug: z.string().optional(),
+      name: z.string(),
+      description: z.string(),
+      role: z.string(),
+      technologies: z.string(),
+      date: z.coerce.date().optional(),
+      order: z.number(),
+      url: z.string().url().optional(),
+      image: image(),
+      imageAlt: z.string().optional(),
+      logo: image().optional(),
+      logoAlt: z.string().optional(),
+    }),
+});
+
+const blog = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/blog" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      publishDate: z.coerce.date(),
+      image: image(),
+      imageAlt: z.string().optional(),
+      tags: z.array(z.string()).default([]),
+      metaTitle: z.string().optional(),
+      metaDescription: z.string().optional(),
+    }),
+});
+
+export const collections = { site, pages, projects, blog };

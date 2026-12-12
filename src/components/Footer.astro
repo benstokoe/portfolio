@@ -1,0 +1,13 @@
+---
+import { getSite } from "@/lib/content";
+
+import Contact from "./Contact.astro";
+
+const site = await getSite();
+---
+
+<div class="mt-40">
+  <h2 class="text-4xl text-bold text-accent">{site.data.contact.title}</h2>
+
+  <Contact />
+</div>

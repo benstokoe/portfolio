@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+[data-bright-theme] ::selection {
+  background-color: var(--selection-background);
+}
+
+[data-bright-theme] [data-bright-ln] {
+  color: var(--line-number-color);
+  margin-right: 1.5ch;
+  display: inline-block;
+  text-align: right;
+  user-select: none;
+}
+
+.rich-text p {
+  margin-bottom: 1rem;
+}
+
+.rich-text h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  @apply text-secondary;
+}
+
+.rich-text strong {
+  font-weight: 600;
+}
+
+.rich-text a {
+  text-decoration-line: underline;
+}
+
+.rich-text a:hover {
+  @apply text-primary;
+}
+
+.rich-text img {
+  width: 100%;
+}
+
+.rich-text-hero em {
+  font-style: normal;
+  @apply text-accent;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}

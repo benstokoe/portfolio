@@ -8,9 +8,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# astro
+/dist/
+/.astro/
 
 # production
 /build
@@ -31,3 +31,4 @@ yarn-error.log*
 
 # vercel
 .vercel
+.yarn/

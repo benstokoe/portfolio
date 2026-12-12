@@ -1,0 +1,16 @@
+---
+interface Props {
+  title: string;
+  colour?: string;
+}
+
+const { title, colour = "primary" } = Astro.props;
+---
+
+<div class="laptop:mt-20 mt-10">
+  <h1
+    class={`text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl text-bold w-4/5 mob:w-full laptop:w-4/5 text-${colour}`}
+  >
+    {title}.
+  </h1>
+</div>

@@ -1,0 +1,155 @@
+---
+import { getSite } from "@/lib/content";
+
+const { pathname } = Astro.url;
+const site = await getSite();
+const { name, nav } = site.data;
+
+const hoverColour: Record<string, string> = {
+  primary: "hover:text-primary",
+  accent: "hover:text-accent",
+  secondary: "hover:text-secondary",
+  info: "hover:text-info",
+};
+const textColour: Record<string, string> = {
+  primary: "text-primary",
+  accent: "text-accent",
+  secondary: "text-secondary",
+  info: "text-info",
+};
+---
+
+<div class="container flex items-center justify-between my-2 tablet:hidden">
+  <a href="/" class="font-medium text-3xl text-primary">{name}.</a>
+
+  <button
+    type="button"
+    id="mobile-nav-open"
+    class="mobile-nav-button text-xl bg-neutral text-white p-4 rounded-full"
+    aria-label="Open Menu"
+  >
+    <svg
+      stroke="currentColor"
+      fill="none"
+      stroke-width="2"
+      viewBox="0 0 24 24"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      height="1em"
+      width="1em"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </button>
+
+  <nav id="mobile-nav" class="fixed top-0 z-50 bottom-0 w-screen bg-neutral" data-open="false">
+    <button
+      type="button"
+      id="mobile-nav-close"
+      class="mobile-nav-button text-xl bg-base-100 text-white p-4 rounded-full absolute top-2 right-8"
+      aria-label="Close Menu"
+    >
+      <svg
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        height="1em"
+        width="1em"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <div class="flex flex-col gap-4 absolute bottom-8 left-8 right-8">
+      {
+        nav.map((link, index) => (
+          <a href={link.href} style={`--index: ${index}`}>
+            <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
+              {link.label}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </nav>
+</div>
+
+<div
+  class="container hidden flex-row items-center justify-between sticky text-white top-0 z-10 tablet:flex bg-base-100 py-4"
+>
+  <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-primary">{name}</a>
+  <div class="flex gap-6 text-2xl">
+    {
+      nav.map((link) => (
+        <a
+          href={link.href}
+          class={`${hoverColour[link.colour]} transition-colors`}
+          aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</div>
+
+<style is:global>
+  #mobile-nav {
+    transform: translateX(100%);
+    opacity: 0;
+    border-top-left-radius: 50vw;
+    border-bottom-left-radius: 50vw;
+    transition:
+      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
+      border-radius 0.5s ease;
+    visibility: hidden;
+  }
+  #mobile-nav[data-open="true"] {
+    transform: translateX(0);
+    opacity: 1;
+    border-top-left-radius: 2rem;
+    border-bottom-left-radius: 2rem;
+    visibility: visible;
+  }
+  #mobile-nav[data-open="false"] {
+    transition-property: transform, opacity, border-radius, visibility;
+    transition-delay: 0s, 0s, 0s, 0.5s;
+  }
+  .mobile-nav-link {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.3s ease;
+  }
+  #mobile-nav[data-open="true"] .mobile-nav-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(0.3s + var(--index, 0) * 0.1s);
+  }
+  .mobile-nav-button {
+    transition: transform 0.3s ease;
+  }
+  .mobile-nav-button:hover {
+    transform: rotate(180deg);
+  }
+  .mobile-nav-button:active {
+    transform: scale(0.9);
+  }
+</style>
+
+<script>
+  const nav = document.getElementById("mobile-nav");
+  const setOpen = (open: boolean) => nav?.setAttribute("data-open", String(open));
+
+  document.getElementById("mobile-nav-open")?.addEventListener("click", () => setOpen(true));
+  document.getElementById("mobile-nav-close")?.addEventListener("click", () => setOpen(false));
+</script>
