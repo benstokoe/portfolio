@@ -28,16 +28,19 @@ module.exports = {
   daisyui: {
     themes: [
       {
-        "catppuccin-mocha": {
-          primary: "#cba6f7",
-          secondary: "#f5c2e7",
-          accent: "#94e2d5",
-          neutral: "#11111b",
-          "base-100": "#181825",
-          info: "#74c7ec",
-          success: "#a6e3a1",
-          warning: "#f9e2af",
-          error: "#f38ba8",
+        "rose-pine": {
+          primary: "#c4a7e7",
+          secondary: "#ebbcba",
+          accent: "#9ccfd8",
+          neutral: "#26233a",
+          "base-100": "#191724",
+          "base-200": "#1f1d2e",
+          "base-300": "#26233a",
+          "base-content": "#e0def4",
+          info: "#f6c177",
+          success: "#31748f",
+          warning: "#f6c177",
+          error: "#eb6f92",
         },
       },
     ],
