@@ -9,7 +9,7 @@ const { title, titleColour, class: className = "" } = Astro.props;
 ---
 
 <div class="mt-10 laptop:mt-32">
-  {title && <h2 class={`text-4xl text-bold ${titleColour}`} data-split>{title}</h2>}
+  {title && <h2 class={`text-4xl font-bold ${titleColour}`} data-split>{title}</h2>}
 
   <div class={`mt-10 w-full ${className}`}>
     <slot />
