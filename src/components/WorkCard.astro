@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  imagePriority?: boolean;
+}
+
+const { project, imagePriority } = Astro.props;
+const { name, description, technologies, image, imageAlt } = project.data;
+---
+
+<div class="group">
+  <div class="rounded-xl overflow-hidden group-hover:scale-105 transition-transform">
+    <div class="flex w-full gap-1.5 rounded-t-xl bg-base-300 p-3">
+      <div class="h-3 w-3 rounded-full bg-red-500"></div>
+      <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
+      <div class="h-3 w-3 rounded-full bg-green-500"></div>
+    </div>
+    <div class="relative overflow-hidden w-auto">
+      <Image
+        src={image}
+        alt={imageAlt ?? ""}
+        widths={[720, 1440]}
+        sizes="(min-width: 768px) 50vw, 100vw"
+        format="avif"
+        loading={imagePriority ? "eager" : "lazy"}
+        fetchpriority={imagePriority ? "high" : undefined}
+        class="w-full h-auto"
+      />
+    </div>
+  </div>
+  <h2 class="mt-5 text-xl font-medium group-hover:text-primary transition-colours">
+    {name}
+  </h2>
+  <p class="mt-2">{description}</p>
+
+  {technologies && <h3 class="mt-4 text-sm text-info group-hover:text-accent">{technologies}</h3>}
+</div>

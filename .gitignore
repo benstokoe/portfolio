@@ -8,9 +8,9 @@
 # testing
 /coverage
 
-# next.js
-/.next/
-/out/
+# astro
+/dist/
+/.astro/
 
 # production
 /build
@@ -25,9 +25,13 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
+# pnpm
+.pnpm-store/
+
 # local env files
 .env*.local
 .env
 
-# vercel
-.vercel
+# cloudflare
+.wrangler/
+.dev.vars

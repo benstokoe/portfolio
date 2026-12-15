@@ -1,0 +1,16 @@
+---
+import { getSite } from "@/lib/content";
+
+const { class: className = "" } = Astro.props;
+const site = await getSite();
+---
+
+<div class={`${className} flex flex-wrap mob:flex-nowrap gap-4`}>
+  {
+    site.data.socials.map((social) => (
+      <a class="text-xl hover:text-primary" href={social.link}>
+        {social.title}
+      </a>
+    ))
+  }
+</div>
