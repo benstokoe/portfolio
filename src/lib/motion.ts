@@ -38,6 +38,148 @@ const initReveals = () => {
   pending.forEach((element) => observer.observe(element));
 };
 
+const supportsScrollTimeline = () => CSS.supports("animation-timeline: scroll()");
+const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+const initSplit = () => {
+  const headings = Array.from(document.querySelectorAll<HTMLElement>("[data-split]")).filter(
+    (element) => !element.hasAttribute("data-split-ready"),
+  );
+  if (headings.length === 0) return;
+
+  const reduced = prefersReducedMotion() || typeof IntersectionObserver === "undefined";
+
+  headings.forEach((heading) => {
+    const words = (heading.textContent ?? "").trim().split(/\s+/);
+    heading.replaceChildren(
+      ...words.flatMap((word, index) => {
+        const outer = document.createElement("span");
+        outer.className = "word";
+        outer.style.setProperty("--w", String(index));
+        const inner = document.createElement("span");
+        inner.textContent = word;
+        outer.appendChild(inner);
+        return index < words.length - 1 ? [outer, document.createTextNode(" ")] : [outer];
+      }),
+    );
+    heading.setAttribute("data-split-ready", "");
+    if (reduced) heading.setAttribute("data-revealed", "");
+  });
+
+  if (reduced) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.setAttribute("data-revealed", "");
+        observer.unobserve(entry.target);
+      });
+    },
+    { rootMargin: "0px 0px -10% 0px" },
+  );
+  headings.forEach((heading) => observer.observe(heading));
+};
+
+const initMagnetic = () => {
+  if (!finePointer() || prefersReducedMotion()) return;
+
+  document.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((element) => {
+    if (element.dataset.magneticReady) return;
+    element.dataset.magneticReady = "true";
+
+    element.addEventListener("pointermove", (event) => {
+      const rect = element.getBoundingClientRect();
+      const x = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
+      const y = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
+      element.classList.add("is-tracking");
+      element.style.setProperty("--mag-x", `${(x * 12).toFixed(2)}px`);
+      element.style.setProperty("--mag-y", `${(y * 10).toFixed(2)}px`);
+    });
+
+    element.addEventListener("pointerleave", () => {
+      element.classList.remove("is-tracking");
+      element.style.removeProperty("--mag-x");
+      element.style.removeProperty("--mag-y");
+    });
+  });
+};
+
+const initCardGlow = () => {
+  if (!finePointer() || prefersReducedMotion()) return;
+
+  document.querySelectorAll<HTMLElement>("[data-glow]").forEach((card) => {
+    if (card.dataset.glowReady) return;
+    const media = card.querySelector<HTMLElement>(".card-media");
+    const glow = card.querySelector<HTMLElement>(".card-glow");
+    if (!media || !glow) return;
+    card.dataset.glowReady = "true";
+
+    media.addEventListener("pointermove", (event) => {
+      const rect = media.getBoundingClientRect();
+      glow.style.setProperty("--gx", `${event.clientX - rect.left}px`);
+      glow.style.setProperty("--gy", `${event.clientY - rect.top}px`);
+    });
+  });
+};
+
+const initReadProgress = () => {
+  const bar = document.querySelector<HTMLElement>("[data-read-progress]");
+  if (!bar || prefersReducedMotion() || supportsScrollTimeline() || bar.dataset.progressReady)
+    return;
+  bar.dataset.progressReady = "true";
+
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
+  };
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+};
+
+const initCounts = () => {
+  document.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
+    if (element.dataset.countReady) return;
+    element.dataset.countReady = "true";
+    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
+
+    const target = Number(element.textContent);
+    if (!Number.isFinite(target)) return;
+    element.style.display = "inline-block";
+    element.style.minWidth = `${element.offsetWidth}px`;
+    element.style.textAlign = "right";
+    element.style.fontVariantNumeric = "tabular-nums";
+    element.textContent = "0";
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const duration = 900;
+        const tick = (now: number) => {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 4);
+          element.textContent = String(Math.round(target * eased));
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(element);
+  });
+};
+
 const initMobileNav = () => {
   const nav = document.getElementById("mobile-nav");
   const openButton = document.getElementById("mobile-nav-open");
@@ -79,6 +221,17 @@ const popVote = (button: HTMLButtonElement, counts: HTMLElement[]) => {
       [{ transform: "scale(0.96)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }],
       { duration: 320, easing: EASE_OUT },
     );
+    button
+      .querySelector(".vote-icon")
+      ?.animate(
+        [
+          { transform: "rotate(0deg)" },
+          { transform: "rotate(-22deg) translateY(-2px)", offset: 0.35 },
+          { transform: "rotate(6deg)", offset: 0.7 },
+          { transform: "rotate(0deg)" },
+        ],
+        { duration: 480, easing: EASE_OUT },
+      );
   }
 
   counts.forEach((count) => {
@@ -117,6 +270,11 @@ export const initMotion = () => {
   document.documentElement.dataset.motion = "";
   document.documentElement.dataset.motionReady = "1";
   initReveals();
+  initSplit();
   initMobileNav();
   initVotes();
+  initMagnetic();
+  initCardGlow();
+  initReadProgress();
+  initCounts();
 };

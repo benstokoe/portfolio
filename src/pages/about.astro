@@ -26,9 +26,11 @@ const now = new Date();
 
             <div class="stats shadow w-full stats-vertical laptop:stats-horizontal bg-base-300">
               {techStats.stats.map((stat) => (
-                <div class="stat place-items-center">
+                <div class="stat place-items-center" data-reveal>
                   <p class="stat-title">{stat.label}</p>
-                  <p class="stat-value">{differenceInYears(now, stat.since)} years</p>
+                  <p class="stat-value">
+                    <span data-count>{differenceInYears(now, stat.since)}</span> years
+                  </p>
                 </div>
               ))}
             </div>
@@ -40,7 +42,7 @@ const now = new Date();
         <div class="rich-text">
           <Content />
         </div>
-        <a class="text-accent" href="/about">{aboutLinkText}</a>
+        <a class="link-arrow text-accent" href="/about">{aboutLinkText}</a>
       </HomeSliceLayout>
     </div>
   </div>

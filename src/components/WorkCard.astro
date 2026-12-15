@@ -2,6 +2,8 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 
+import { projectSlug } from "@/lib/content";
+
 interface Props {
   project: CollectionEntry<"projects">;
   imagePriority?: boolean;
@@ -11,14 +13,16 @@ const { project, imagePriority } = Astro.props;
 const { name, description, technologies, image, imageAlt } = project.data;
 ---
 
-<div class="group" data-reveal>
-  <div class="rounded-xl overflow-hidden card-media">
+<div class="group" data-reveal data-glow>
+  <div class="rounded-xl overflow-hidden card-media relative" style={`view-transition-name: work-${projectSlug(project)}`}>
+    <div class="card-glow" aria-hidden="true"></div>
     <div class="flex w-full gap-1.5 rounded-t-xl bg-base-300 p-3">
       <div class="h-3 w-3 rounded-full bg-red-500"></div>
       <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
       <div class="h-3 w-3 rounded-full bg-green-500"></div>
     </div>
     <div class="relative overflow-hidden w-auto">
+      <div class="card-parallax">
       <Image
         src={image}
         alt={imageAlt ?? ""}
@@ -29,9 +33,10 @@ const { name, description, technologies, image, imageAlt } = project.data;
         fetchpriority={imagePriority ? "high" : undefined}
         class="w-full h-auto"
       />
+      </div>
     </div>
   </div>
-  <h2 class="mt-5 text-xl font-medium group-hover:text-primary transition-colors duration-150">
+  <h2 class="card-title-arrow mt-5 text-xl font-medium group-hover:text-primary transition-colors duration-150">
     {name}
   </h2>
   <p class="mt-2">{description}</p>

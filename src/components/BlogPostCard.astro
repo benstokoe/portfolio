@@ -14,8 +14,10 @@ const { post, imagePriority } = Astro.props;
 const { title, image, imageAlt, publishDate, tags } = post.data;
 ---
 
-<a href={`/blog/${post.id}`} class="group" data-reveal>
-  <div class="rounded-xl overflow-hidden card-media">
+<a href={`/blog/${post.id}`} class="group" data-reveal data-glow>
+  <div class="rounded-xl overflow-hidden card-media relative">
+    <div class="card-glow" aria-hidden="true"></div>
+    <div class="card-parallax">
     <Image
       src={image}
       alt={imageAlt ?? ""}
@@ -27,6 +29,7 @@ const { title, image, imageAlt, publishDate, tags } = post.data;
       class="aspect-2 w-full h-auto"
       style="object-fit: cover"
     />
+    </div>
   </div>
 
   <p class="font-semibold text-xl mt-4">{title}</p>

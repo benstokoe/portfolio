@@ -223,3 +223,286 @@ html[data-motion] [data-reveal][data-revealed] {
     transform: none;
   }
 }
+
+/* Motion round 2 */
+
+@keyframes glow-drift {
+  from {
+    transform: translate3d(-6%, -4%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8%, 6%, 0) scale(1.18);
+  }
+}
+
+@keyframes glow-scroll {
+  to {
+    transform: translate3d(0, 120px, 0);
+  }
+}
+
+@keyframes card-parallax {
+  from {
+    transform: translate3d(0, -5%, 0) scale(1.1);
+  }
+  to {
+    transform: translate3d(0, 5%, 0) scale(1.1);
+  }
+}
+
+@keyframes progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes word-rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes social-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.92);
+  }
+}
+
+.hero-glow-scroll {
+  position: absolute;
+  inset: -3rem -1rem 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero-glow {
+  position: absolute;
+  top: -10%;
+  right: -5%;
+  width: min(70vw, 720px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 40%, rgb(196 167 231 / 0.2), transparent 60%),
+    radial-gradient(circle at 70% 65%, rgb(235 188 186 / 0.14), transparent 55%);
+  will-change: transform;
+}
+
+html[data-motion] .hero-glow {
+  animation: glow-drift 14s ease-in-out infinite alternate;
+}
+
+html[data-motion] .hero-support a {
+  animation: social-in 420ms var(--ease-out) backwards;
+  animation-delay: calc(240ms + var(--social-order, 0) * 60ms);
+}
+
+[data-split] .word {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+}
+
+[data-split] .word > span {
+  display: inline-block;
+}
+
+html[data-motion] [data-split][data-split-ready] .word > span {
+  transform: translate3d(0, 105%, 0);
+}
+
+html[data-motion] [data-split][data-revealed] .word > span {
+  transform: none;
+  transition: transform 560ms var(--ease-out) calc(var(--w, 0) * 45ms);
+}
+
+.card-parallax {
+  will-change: auto;
+}
+
+.card-glow {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  margin: -180px 0 0 -180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(196 167 231 / 0.28), transparent 65%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(var(--gx, 50%), var(--gy, 50%), 0);
+  transition: opacity 240ms var(--ease-out);
+}
+
+.read-progress {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c4a7e7, #ebbcba, #9ccfd8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .read-progress {
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  html[data-motion] .card-parallax {
+    animation: card-parallax linear both;
+    animation-timeline: view();
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  html[data-motion] .hero-glow-scroll {
+    animation: glow-scroll linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 100vh;
+  }
+}
+
+.logo-link {
+  filter: grayscale(1);
+  transition: filter var(--duration-hover) ease;
+}
+
+.btn-arrow::after,
+.link-arrow::after {
+  content: "\2192" / "";
+  display: inline-block;
+  margin-left: 0.4em;
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+
+.link-arrow {
+  display: inline-block;
+}
+
+[data-magnetic] {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(var(--mag-s, 1));
+  transition:
+    transform 260ms var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+[data-magnetic]:active {
+  --mag-s: 0.96;
+}
+
+[data-magnetic]:active {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(var(--mag-s, 1));
+}
+
+[data-magnetic].is-tracking {
+  transition:
+    transform 90ms linear,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.vote-button .vote-icon {
+  transform-origin: 30% 80%;
+}
+
+::view-transition-group(*) {
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(root) {
+  animation-duration: 0.3s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo-link:hover {
+    filter: none;
+  }
+
+  .group:hover .card-glow {
+    opacity: 1;
+  }
+
+  .btn-arrow:hover::after,
+  .link-arrow:hover::after,
+  .group:hover .card-title-arrow::after {
+    transform: translate3d(5px, 0, 0);
+  }
+
+  .card-title-arrow::after {
+    content: "\2192" / "";
+    display: inline-block;
+    margin-left: 0.35em;
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+    transition:
+      transform var(--duration-hover) var(--ease-out),
+      opacity var(--duration-hover) var(--ease-out);
+  }
+
+  .group:hover .card-title-arrow::after {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 1ms;
+  }
+
+  html[data-motion] .hero-glow,
+  html[data-motion] .card-parallax,
+  html[data-motion] .hero-glow-scroll {
+    animation: none;
+  }
+
+  .read-progress {
+    animation: none;
+    transform: none;
+    opacity: 0;
+  }
+
+  html[data-motion] .hero-support a {
+    animation: fade-in 180ms both;
+    animation-delay: 0ms;
+  }
+
+  html[data-motion] [data-split][data-split-ready] .word > span {
+    transform: none;
+  }
+
+  [data-magnetic],
+  [data-magnetic]:active,
+  [data-magnetic].is-tracking {
+    transform: none;
+    transition-duration: 1ms;
+  }
+
+  .card-glow {
+    display: none;
+  }
+
+  .btn-arrow::after,
+  .link-arrow::after,
+  .card-title-arrow::after,
+  .logo-link {
+    transition-duration: 1ms;
+  }
+}
