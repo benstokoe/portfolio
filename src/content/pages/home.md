@@ -1,10 +1,10 @@
 ---
-metaTitle: Freelance web developer, London | Ben Stokoe
-metaDescription: Freelance, senior web developer in London, UK. React and NextJS specialist.
+metaTitle: Senior web developer, London | Ben Stokoe
+metaDescription: Senior web developer in London, UK. React and NextJS specialist.
 hero:
   taglineOne: Hello 👋
   taglineTwo: I'm *Ben Stokoe* -
-  taglineThree: "*freelance web developer*"
+  taglineThree: "*senior web developer*"
   taglineFour: based in London, England.
 workTitle: Latest Work
 blogTitle: Latest Blog Posts
