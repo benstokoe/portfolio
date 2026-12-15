@@ -31,18 +31,23 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
   {
     hero && (
       <div class="laptop:mt-20 mt-10">
-        <span class={`${heroSize} w-4/5 mob:w-full laptop:w-4/5`}>{hero.taglineOne}</span>
+        <span
+          class={`${heroSize} w-4/5 mob:w-full laptop:w-4/5 hero-line`}
+          style="--hero-order: 0">{hero.taglineOne}</span
+        >
         <h1>
-          <span class={`${heroSize} w-full laptop:w-4/5`}>
+          <span class={`${heroSize} w-full laptop:w-4/5 hero-line`} style="--hero-order: 1">
             <p set:html={emphasis(hero.taglineTwo)} />
           </span>
-          <span class={`${heroSize} w-full`}>
+          <span class={`${heroSize} w-full hero-line`} style="--hero-order: 2">
             <p set:html={emphasis(hero.taglineThree)} />
           </span>
-          <span class={`${heroSize} w-full`}>{hero.taglineFour}</span>
+          <span class={`${heroSize} w-full hero-line`} style="--hero-order: 3">
+            {hero.taglineFour}
+          </span>
         </h1>
 
-        <Socials class="mt-6" />
+        <Socials class="mt-6 hero-support" />
       </div>
     )
   }

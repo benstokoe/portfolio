@@ -11,8 +11,8 @@ const { project, imagePriority } = Astro.props;
 const { name, description, technologies, image, imageAlt } = project.data;
 ---
 
-<div class="group">
-  <div class="rounded-xl overflow-hidden group-hover:scale-105 transition-transform">
+<div class="group" data-reveal>
+  <div class="rounded-xl overflow-hidden card-media">
     <div class="flex w-full gap-1.5 rounded-t-xl bg-base-300 p-3">
       <div class="h-3 w-3 rounded-full bg-red-500"></div>
       <div class="h-3 w-3 rounded-full bg-yellow-500"></div>
@@ -31,10 +31,14 @@ const { name, description, technologies, image, imageAlt } = project.data;
       />
     </div>
   </div>
-  <h2 class="mt-5 text-xl font-medium group-hover:text-primary transition-colours">
+  <h2 class="mt-5 text-xl font-medium group-hover:text-primary transition-colors duration-150">
     {name}
   </h2>
   <p class="mt-2">{description}</p>
 
-  {technologies && <h3 class="mt-4 text-sm text-info group-hover:text-accent">{technologies}</h3>}
+  {technologies && (
+    <h3 class="mt-4 text-sm text-info group-hover:text-accent transition-colors duration-150">
+      {technologies}
+    </h3>
+  )}
 </div>

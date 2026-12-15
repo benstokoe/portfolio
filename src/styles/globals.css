@@ -10,6 +10,15 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 120ms;
+  --duration-hover: 180ms;
+  --duration-enter: 320ms;
+}
+
 [data-bright-theme] ::selection {
   background-color: var(--selection-background);
 }
@@ -53,4 +62,164 @@
 .rich-text-hero em {
   font-style: normal;
   @apply text-accent;
+}
+
+/* Motion */
+
+@keyframes motion-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes motion-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+::view-transition-old(root) {
+  animation: motion-out 140ms var(--ease-out) both;
+}
+
+::view-transition-new(root) {
+  animation: motion-in 240ms var(--ease-out) both;
+}
+
+html[data-motion] .hero-line {
+  animation: rise-in 420ms var(--ease-out) both;
+  animation-delay: calc(var(--hero-order, 0) * 55ms);
+}
+
+html[data-motion] .hero-support {
+  animation: rise-in 420ms var(--ease-out) both;
+  animation-delay: 220ms;
+}
+
+html[data-motion] .page-head {
+  animation: rise-in 360ms var(--ease-out) both;
+}
+
+html[data-motion] .article-body {
+  animation: fade-in 260ms var(--ease-out) 60ms both;
+}
+
+html[data-motion] [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html[data-motion] [data-reveal][data-revealed] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duration-enter) var(--ease-out),
+    transform var(--duration-enter) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.link-underline {
+  position: relative;
+  transition: color var(--duration-hover) ease;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.12em;
+  height: 2px;
+  border-radius: 999px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-hover) var(--ease-out);
+}
+
+.link-underline[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.btn {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.card-media {
+  transition: transform 220ms var(--ease-out);
+}
+
+.vote-button {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.vote-button:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  .group:hover .card-media {
+    transform: scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+
+  html[data-motion] .hero-line,
+  html[data-motion] .hero-support,
+  html[data-motion] .page-head,
+  html[data-motion] .article-body {
+    animation-name: fade-in;
+    animation-duration: 180ms;
+    animation-delay: 0ms;
+  }
+
+  html[data-motion] [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .link-underline::after,
+  .card-media,
+  .btn,
+  .vote-button {
+    transition-duration: 1ms;
+  }
+
+  .group:hover .card-media,
+  .btn:active,
+  .vote-button:active {
+    transform: none;
+  }
 }

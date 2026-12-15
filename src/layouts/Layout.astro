@@ -1,6 +1,8 @@
 ---
 import "@/styles/globals.css";
 
+import { ClientRouter } from "astro:transitions";
+
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 
@@ -20,6 +22,15 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <script is:inline>
+      document.documentElement.dataset.motion = "";
+      window.setTimeout(() => {
+        if (document.documentElement.dataset.motionReady !== "1") {
+          document.documentElement.removeAttribute("data-motion");
+        }
+      }, 3000);
+    </script>
+    <ClientRouter />
   </head>
   <body class="relative text-lg font-light">
     <Header />
@@ -30,5 +41,11 @@ const { title, description } = Astro.props;
       <Footer />
     </div>
 
+    <script>
+      import { initMotion } from "@/lib/motion";
+
+      initMotion();
+      document.addEventListener("astro:page-load", () => initMotion());
+    </script>
   </body>
 </html>

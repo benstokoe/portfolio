@@ -26,12 +26,14 @@ const { Content } = await render(post);
 
 <Layout title={`${title} | Blog | ${site.data.name}`} description={metaDescription}>
   <div class="mt-10 laptop:mt-20">
-    <h1
-      class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl text-bold w-4/5 mob:w-full laptop:w-4/5"
-    >
-      {title}
-    </h1>
-    <p class="text-accent text-base mt-2">{format(publishDate, "MMM d, yyyy")}</p>
+    <div class="page-head">
+      <h1
+        class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl text-bold w-4/5 mob:w-full laptop:w-4/5"
+      >
+        {title}
+      </h1>
+      <p class="text-accent text-base mt-2">{format(publishDate, "MMM d, yyyy")}</p>
+    </div>
 
     <div class="mt-10 flex gap-2 flex-wrap">
       <BlogVotes uid={post.id} votes={votes} />
@@ -39,7 +41,7 @@ const { Content } = await render(post);
       <BlogTags tags={tags} />
     </div>
 
-    <div class="mt-10 laptop:mt-20">
+    <div class="mt-10 laptop:mt-20 article-body">
       <section class="mb-4 rich-text">
         <Content />
       </section>
@@ -52,17 +54,3 @@ const { Content } = await render(post);
     </div>
   </div>
 </Layout>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>("[data-vote-uid]").forEach((button) => {
-    button.addEventListener("click", async () => {
-      const response = await fetch(`/api/vote/${button.dataset.voteUid}`, { method: "POST" });
-      if (!response.ok) return;
-
-      const { votes } = (await response.json()) as { votes: number };
-      document.querySelectorAll("[data-vote-count]").forEach((count) => {
-        count.textContent = String(votes);
-      });
-    });
-  });
-</script>

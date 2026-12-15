@@ -17,6 +17,7 @@ const textColour: Record<string, string> = {
   secondary: "text-secondary",
   info: "text-info",
 };
+const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 ---
 
 <div class="container flex items-center justify-between my-2 tablet:hidden">
@@ -27,6 +28,8 @@ const textColour: Record<string, string> = {
     id="mobile-nav-open"
     class="mobile-nav-button text-xl bg-neutral text-white p-4 rounded-full"
     aria-label="Open Menu"
+    aria-controls="mobile-nav"
+    aria-expanded="false"
   >
     <svg
       stroke="currentColor"
@@ -45,7 +48,13 @@ const textColour: Record<string, string> = {
     </svg>
   </button>
 
-  <nav id="mobile-nav" class="fixed top-0 z-50 bottom-0 w-screen bg-neutral" data-open="false">
+  <nav
+    id="mobile-nav"
+    class="fixed top-0 z-50 bottom-0 w-screen bg-neutral"
+    data-open="false"
+    aria-label="Menu"
+    inert
+  >
     <button
       type="button"
       id="mobile-nav-close"
@@ -67,10 +76,10 @@ const textColour: Record<string, string> = {
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
     </button>
-    <div class="flex flex-col gap-4 absolute bottom-8 left-8 right-8">
+    <div class="mobile-nav-list flex flex-col gap-4 absolute bottom-8 left-8 right-8">
       {
-        nav.map((link, index) => (
-          <a href={link.href} style={`--index: ${index}`}>
+        nav.map((link) => (
+          <a href={link.href}>
             <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
               {link.label}
             </span>
@@ -90,8 +99,8 @@ const textColour: Record<string, string> = {
       nav.map((link) => (
         <a
           href={link.href}
-          class={`${hoverColour[link.colour]} transition-colors`}
-          aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+          class={`link-underline ${hoverColour[link.colour]}`}
+          aria-current={isCurrent(link.href) ? "page" : undefined}
         >
           {link.label}
         </a>
@@ -104,52 +113,70 @@ const textColour: Record<string, string> = {
   #mobile-nav {
     transform: translateX(100%);
     opacity: 0;
-    border-top-left-radius: 50vw;
-    border-bottom-left-radius: 50vw;
-    transition:
-      transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 0.3s ease,
-      border-radius 0.5s ease;
     visibility: hidden;
+    pointer-events: none;
+    border-top-left-radius: 2rem;
+    border-bottom-left-radius: 2rem;
+    transition:
+      transform 420ms var(--ease-drawer),
+      opacity 240ms var(--ease-out),
+      visibility 0s linear 420ms;
   }
+
   #mobile-nav[data-open="true"] {
     transform: translateX(0);
     opacity: 1;
-    border-top-left-radius: 2rem;
-    border-bottom-left-radius: 2rem;
     visibility: visible;
-  }
-  #mobile-nav[data-open="false"] {
-    transition-property: transform, opacity, border-radius, visibility;
-    transition-delay: 0s, 0s, 0s, 0.5s;
-  }
-  .mobile-nav-link {
-    opacity: 0;
-    transform: translateY(-10px);
+    pointer-events: auto;
     transition:
-      opacity 0.3s ease,
-      transform 0.3s ease;
+      transform 420ms var(--ease-drawer),
+      opacity 240ms var(--ease-out),
+      visibility 0s;
   }
-  #mobile-nav[data-open="true"] .mobile-nav-link {
+
+  .mobile-nav-list {
+    transform: translateY(12px);
+    opacity: 0;
+    transition:
+      transform 240ms var(--ease-out),
+      opacity 240ms var(--ease-out);
+  }
+
+  #mobile-nav[data-open="true"] .mobile-nav-list {
+    transform: none;
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: calc(0.3s + var(--index, 0) * 0.1s);
+    transition-delay: 90ms;
   }
+
   .mobile-nav-button {
-    transition: transform 0.3s ease;
+    transition: transform var(--duration-press) var(--ease-out);
   }
-  .mobile-nav-button:hover {
-    transform: rotate(180deg);
-  }
+
   .mobile-nav-button:active {
-    transform: scale(0.9);
+    transform: scale(0.93);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #mobile-nav {
+      transform: none;
+      transition:
+        opacity 120ms ease,
+        visibility 0s linear 120ms;
+    }
+
+    #mobile-nav[data-open="true"] {
+      transform: none;
+      transition:
+        opacity 120ms ease,
+        visibility 0s;
+    }
+
+    .mobile-nav-list {
+      transform: none;
+    }
+
+    .mobile-nav-button:active {
+      transform: none;
+    }
   }
 </style>
-
-<script>
-  const nav = document.getElementById("mobile-nav");
-  const setOpen = (open: boolean) => nav?.setAttribute("data-open", String(open));
-
-  document.getElementById("mobile-nav-open")?.addEventListener("click", () => setOpen(true));
-  document.getElementById("mobile-nav-close")?.addEventListener("click", () => setOpen(false));
-</script>
