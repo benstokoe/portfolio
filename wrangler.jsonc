@@ -9,12 +9,11 @@
   "observability": {
     "enabled": true
   },
-  // Replace database_id with the id `wrangler d1 create portfolio-votes` prints.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "portfolio-votes",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID"
+      "database_id": "deabff56-77ff-478e-a5e7-1a5ae533fd06"
     }
   ]
 }

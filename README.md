@@ -32,19 +32,19 @@ ON CONFLICT (uid) DO UPDATE SET votes = votes + 1
 RETURNING votes
 ```
 
-1. Create the database (needs `pnpm exec wrangler login` once):
+1. The database already exists: `portfolio-votes` (`deabff56-77ff-478e-a5e7-1a5ae533fd06`), bound to the Worker as `DB` in `wrangler.jsonc`. A new environment needs it again:
 
    ```sh
-   pnpm exec wrangler d1 create portfolio-votes
+   pnpm exec wrangler login
+   pnpm exec wrangler d1 create portfolio-votes   # then put the printed id in wrangler.jsonc
    ```
 
-2. Copy the printed `database_id` into the `d1_databases[0].database_id` placeholder in `wrangler.jsonc`.
-
-3. Apply the schema (`migrations/0001_create_votes.sql`):
+2. Apply the schema (`migrations/0001_create_votes.sql`) to the deployed database:
 
    ```sh
+   pnpm build               # the scripts read the config the adapter writes to dist/server
    pnpm db:migrate:local    # local sqlite, for `wrangler dev`
-   pnpm db:migrate:remote   # the real database
+   pnpm db:migrate:remote   # the real database (needs `wrangler login`)
    ```
 
    Or run the statements directly:
@@ -63,7 +63,7 @@ The Worker entry is `dist/server/entry.mjs` and the static assets are in `dist/c
 
 1. In the Cloudflare dashboard go to **Workers & Pages → Create → Workers → Connect to Git**, and pick this repository.
 2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy -c dist/server/wrangler.json`.
-3. Add the D1 binding to the deployed Worker: **Settings → Bindings → D1 database**, variable name `DB`, database `portfolio-votes` (the id in `wrangler.jsonc` is a placeholder for local use).
+3. The D1 binding comes from `wrangler.jsonc` (`DB` → `portfolio-votes`); if you create the Worker from the dashboard instead, add it under **Settings → Bindings → D1 database** with variable name `DB`.
 4. The Astro adapter also declares a `SESSION` KV namespace binding for Astro sessions; the site does not use sessions, but leave the auto-provisioned namespace in place if Cloudflare asks for it.
 
 There are no secrets stored in the repository; nothing else needs to be configured.

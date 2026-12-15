@@ -13,8 +13,8 @@
     "build": "astro build",
     "preview": "pnpm build && wrangler dev -c dist/server/wrangler.json",
     "deploy": "pnpm build && wrangler deploy -c dist/server/wrangler.json",
-    "db:migrate:local": "wrangler d1 migrations apply portfolio-votes --local",
-    "db:migrate:remote": "wrangler d1 migrations apply portfolio-votes --remote",
+    "db:migrate:local": "wrangler d1 migrations apply portfolio-votes --local -c dist/server/wrangler.json",
+    "db:migrate:remote": "wrangler d1 migrations apply portfolio-votes --remote -c dist/server/wrangler.json",
     "check": "astro check",
     "astro": "astro",
     "lint": "eslint ."
