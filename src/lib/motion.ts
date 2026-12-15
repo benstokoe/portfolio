@@ -188,10 +188,21 @@ const initMobileNav = () => {
   if (!nav || !openButton || openButton.dataset.navReady) return;
   openButton.dataset.navReady = "true";
 
+  const backdrop = [document.getElementById("main"), document.getElementById("site-footer")].filter(
+    (element): element is HTMLElement => element !== null,
+  );
+
+  const focusables = () =>
+    Array.from(nav.querySelectorAll<HTMLElement>("a[href], button:not([disabled])")).filter(
+      (element) => element.getClientRects().length > 0,
+    );
+
   const setOpen = (open: boolean) => {
     nav.dataset.open = String(open);
     nav.toggleAttribute("inert", !open);
     openButton.setAttribute("aria-expanded", String(open));
+    backdrop.forEach((element) => element.toggleAttribute("inert", open));
+    document.documentElement.classList.toggle("nav-open", open);
   };
 
   openButton.addEventListener("click", () => {
@@ -202,6 +213,22 @@ const initMobileNav = () => {
   closeButton?.addEventListener("click", () => {
     setOpen(false);
     openButton.focus({ preventScroll: true });
+  });
+
+  nav.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab" || nav.dataset.open !== "true") return;
+    const items = focusables();
+    if (items.length === 0) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   document.addEventListener("keydown", (event) => {
@@ -246,22 +273,52 @@ const popVote = (button: HTMLButtonElement, counts: HTMLElement[]) => {
 };
 
 const initVotes = () => {
+  const status = document.querySelector<HTMLElement>("[data-vote-status]");
+
+  const announce = (message: string) => {
+    if (status) status.textContent = message;
+  };
+
+  const setLabel = (button: HTMLButtonElement, votes: number) => {
+    const title = button.dataset.voteTitle ?? "this post";
+    button.dataset.voteVotes = String(votes);
+    button.setAttribute(
+      "aria-label",
+      `Vote for “${title}” — ${votes} ${votes === 1 ? "vote" : "votes"}`,
+    );
+  };
+
   document.querySelectorAll<HTMLButtonElement>("[data-vote-uid]").forEach((button) => {
     if (button.dataset.voteReady) return;
     button.dataset.voteReady = "true";
 
     button.addEventListener("click", async () => {
-      const response = await fetch(`/api/vote/${button.dataset.voteUid}`, { method: "POST" });
-      if (!response.ok) return;
+      if (button.dataset.votePending === "true") return;
+      button.dataset.votePending = "true";
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
 
-      const { votes } = (await response.json()) as { votes: number };
-      const counts = Array.from(document.querySelectorAll<HTMLElement>("[data-vote-count]"));
+      try {
+        const response = await fetch(`/api/vote/${button.dataset.voteUid}`, { method: "POST" });
+        if (!response.ok) throw new Error(`Vote request failed: ${response.status}`);
 
-      counts.forEach((count) => {
-        count.textContent = String(votes);
-      });
+        const { votes } = (await response.json()) as { votes: number };
+        const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-vote-uid]"));
 
-      popVote(button, counts);
+        document
+          .querySelectorAll<HTMLElement>("[data-vote-count]")
+          .forEach((count) => (count.textContent = String(votes)));
+        buttons.forEach((item) => setLabel(item, votes));
+
+        popVote(button, Array.from(document.querySelectorAll<HTMLElement>("[data-vote-count]")));
+        announce("Vote saved. Thanks!");
+      } catch {
+        announce("Couldn't save your vote. Please try again.");
+      } finally {
+        button.dataset.votePending = "false";
+        button.disabled = false;
+        button.removeAttribute("aria-busy");
+      }
     });
   });
 };

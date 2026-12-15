@@ -9,7 +9,7 @@ import { getPage, getSite } from "@/lib/content";
 
 const page = await getPage("about");
 const site = await getSite();
-const { techStats, aboutTitle, aboutLinkText } = page.data;
+const { techStats, aboutTitle } = page.data;
 const { Content } = await render(page);
 const now = new Date();
 ---
@@ -22,9 +22,9 @@ const now = new Date();
       {
         techStats && (
           <div class="laptop:mt-20 mt-10">
-            <h2 class="mb-4 text-3xl text-info">{techStats.title}</h2>
+            <h2 class="mb-6 text-3xl text-info">{techStats.title}</h2>
 
-            <div class="stats shadow w-full stats-vertical laptop:stats-horizontal bg-base-300">
+            <div class="stats w-full stats-vertical laptop:stats-horizontal bg-base-300 rounded-xl">
               {techStats.stats.map((stat) => (
                 <div class="stat place-items-center" data-reveal>
                   <p class="stat-title">{stat.label}</p>
@@ -42,7 +42,6 @@ const now = new Date();
         <div class="rich-text">
           <Content />
         </div>
-        <a class="link-arrow text-accent" href="/about">{aboutLinkText}</a>
       </HomeSliceLayout>
     </div>
   </div>

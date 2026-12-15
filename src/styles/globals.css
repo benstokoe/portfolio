@@ -11,12 +11,85 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 120ms;
   --duration-hover: 180ms;
   --duration-enter: 320ms;
+  --focus-ring: #c4a7e7;
+  --measure: 70ch;
+}
+
+::selection {
+  background-color: rgb(196 167 231 / 0.28);
+  color: #e0def4;
+}
+
+@supports (scrollbar-color: auto) {
+  html {
+    scrollbar-color: #3e3a52 #191724;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background-color: var(--focus-ring);
+  color: #191724;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-200%);
+  transition:
+    opacity var(--duration-hover) var(--ease-out),
+    transform var(--duration-hover) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.metadata-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, #e0def4 70%, transparent);
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: color-mix(in srgb, #e0def4 70%, transparent);
+  transition: color var(--duration-hover) ease;
+}
+
+.back-link:hover {
+  color: #c4a7e7;
+}
+
+.prose-measure {
+  max-width: var(--measure);
+}
+
+html.nav-open,
+html.nav-open body {
+  overflow: hidden;
 }
 
 [data-bright-theme] ::selection {
@@ -33,13 +106,24 @@
 
 .rich-text p {
   margin-bottom: 1rem;
+  max-width: var(--measure);
+}
+
+.rich-text ul,
+.rich-text ol,
+.rich-text blockquote {
+  max-width: var(--measure);
+  margin-bottom: 1rem;
 }
 
 .rich-text h2 {
   font-size: 1.5rem;
   line-height: 2rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
   font-weight: 600;
+  max-width: var(--measure);
+  text-wrap: balance;
   @apply text-secondary;
 }
 
@@ -57,6 +141,11 @@
 
 .rich-text img {
   width: 100%;
+}
+
+/* Screenshots keep the full column width; only the prose is held to a measure. */
+.rich-text p:has(img) {
+  max-width: none;
 }
 
 .rich-text-hero em {

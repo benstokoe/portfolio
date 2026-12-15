@@ -1,6 +1,7 @@
 ---
 title: About
 colour: secondary
+metaDescription: "About Ben Stokoe, a freelance senior front-end developer in London working with React and Next.js."
 techStats:
   title: My tech stats.
   stats:

@@ -1,16 +1,20 @@
 ---
 interface Props {
   uid: string;
+  title: string;
   votes: number;
 }
 
-const { uid, votes } = Astro.props;
+const { uid, title, votes } = Astro.props;
 ---
 
 <button
   type="button"
   data-vote-uid={uid}
+  data-vote-title={title}
+  data-vote-votes={votes}
   class="vote-button rounded-full bg-accent text-black p-4 text-base hover:bg-secondary hover:text-black flex items-center gap-2 lg:gap-4"
+  aria-label={`Vote for “${title}” — ${votes} ${votes === 1 ? "vote" : "votes"}`}
 >
   <svg
     class="vote-icon w-6 h-6"
@@ -19,6 +23,7 @@ const { uid, votes } = Astro.props;
     viewBox="0 0 24 24"
     stroke-width="1.5"
     stroke="currentColor"
+    aria-hidden="true"
   >
     <path
       stroke-linecap="round"
