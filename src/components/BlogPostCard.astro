@@ -14,8 +14,8 @@ const { post, imagePriority } = Astro.props;
 const { title, image, imageAlt, publishDate, tags } = post.data;
 ---
 
-<a href={`/blog/${post.id}`}>
-  <div class="rounded-xl overflow-hidden hover:scale-105 transition-transform">
+<a href={`/blog/${post.id}`} class="group" data-reveal>
+  <div class="rounded-xl overflow-hidden card-media">
     <Image
       src={image}
       alt={imageAlt ?? ""}

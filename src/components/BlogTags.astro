@@ -8,7 +8,7 @@ const { tags } = Astro.props;
 
 {
   tags.map((tag) => (
-    <div class="rounded-full bg-neutral p-4 text-base hover:bg-primary hover:text-black whitespace-nowrap">
+    <div class="rounded-full bg-neutral p-4 text-base hover:bg-primary hover:text-black whitespace-nowrap transition-colors duration-150">
       {tag}
     </div>
   ))

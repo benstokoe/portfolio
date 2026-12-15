@@ -16,7 +16,7 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
 
 <Layout title={`${name} | ${site.data.name}`} description={description}>
   <div class="mt-10 laptop:mt-20">
-    <div class="mb-5 grid tablet:grid-cols-2 gap-8">
+    <div class="mb-5 grid tablet:grid-cols-2 gap-8 page-head">
       <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl text-bold text-primary">{name}</h1>
 
       <div class="flex flex-col gap-4">
@@ -39,9 +39,7 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
       </div>
     </div>
 
-    <div
-      class="mt-8 laptop:mt-24 relative rounded-lg overflow-hidden transition-all ease-out duration-300"
-    >
+    <div class="mt-8 laptop:mt-24 relative rounded-lg overflow-hidden">
       <Image
         src={image}
         alt={imageAlt ?? ""}
@@ -54,7 +52,7 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
       />
     </div>
 
-    <div class="mt-8 text-2xl">
+    <div class="mt-8 text-2xl article-body">
       <p>{project.body?.trim()}</p>
     </div>
   </div>
