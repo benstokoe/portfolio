@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from "astro:content";
+import { env } from "cloudflare:workers";
 import { format } from "date-fns";
 
 import BlogTags from "@/components/BlogTags.astro";
@@ -18,7 +19,7 @@ if (!post) {
 }
 
 const site = await getSite();
-const votes = await getVotes(post.id);
+const votes = await getVotes(env?.DB, post.id);
 const { title, publishDate, tags, metaDescription } = post.data;
 const { Content } = await render(post);
 ---
@@ -58,7 +59,7 @@ const { Content } = await render(post);
       const response = await fetch(`/api/vote/${button.dataset.voteUid}`, { method: "POST" });
       if (!response.ok) return;
 
-      const { votes } = await response.json();
+      const { votes } = (await response.json()) as { votes: number };
       document.querySelectorAll("[data-vote-count]").forEach((count) => {
         count.textContent = String(votes);
       });
