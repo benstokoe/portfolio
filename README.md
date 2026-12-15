@@ -42,10 +42,11 @@ RETURNING votes
 2. Apply the schema (`migrations/0001_create_votes.sql`) to the deployed database:
 
    ```sh
-   pnpm build               # the scripts read the config the adapter writes to dist/server
-   pnpm db:migrate:local    # local sqlite, for `wrangler dev`
+   pnpm db:migrate:local    # local sqlite in .wrangler/state, for `wrangler dev`
    pnpm db:migrate:remote   # the real database (needs `wrangler login`)
    ```
+
+   The migrations read `wrangler.jsonc` directly, so no build is needed first.
 
    Or run the statements directly:
 
@@ -57,12 +58,25 @@ When the `DB` binding is missing (for example a plain `astro dev` without wrangl
 
 ## Deploying
 
-The Worker entry is `dist/server/entry.mjs` and the static assets are in `dist/client`; the adapter writes the full deploy config to `dist/server/wrangler.json` during the build, which is why the scripts pass `-c dist/server/wrangler.json`.
+`wrangler.jsonc` at the repo root is the source of truth for the Worker name, compatibility date, vars and the `DB` binding. The Astro build adds the entry point and assets: it writes a complete deploy config to `dist/server/wrangler.json` (entry `entry.mjs`, assets `../client`, plus the `ASSETS` and `SESSION` bindings) and points `.wrangler/deploy/config.json` at it. That redirect is what lets plain `wrangler` commands run from the repo root, so both scripts are short:
+
+```sh
+pnpm preview            # pnpm build && wrangler dev
+pnpm deploy             # pnpm build && wrangler deploy
+```
+
+The redirect only exists after a build. Running `wrangler deploy` before `pnpm build` fails with "the redirected configuration path … does not exist"; build first, or use `pnpm deploy`, which builds.
+
+Don't add `main` or an `assets.directory` to `wrangler.jsonc`: the adapter resolves the config during the build (before `dist/` exists) and a root `main` pointing into `dist/` makes every clean build fail with "The provided Wrangler config main field … doesn't point to an existing file". Check the resolved Worker without deploying:
+
+```sh
+pnpm build && pnpm exec wrangler deploy --dry-run   # prints modules, assets count and bindings
+```
 
 ### Cloudflare Workers Builds (git integration)
 
 1. In the Cloudflare dashboard go to **Workers & Pages → Create → Workers → Connect to Git**, and pick this repository.
-2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy -c dist/server/wrangler.json`.
+2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy`.
 3. The D1 binding comes from `wrangler.jsonc` (`DB` → `portfolio-votes`); if you create the Worker from the dashboard instead, add it under **Settings → Bindings → D1 database** with variable name `DB`.
 4. The Astro adapter also declares a `SESSION` KV namespace binding for Astro sessions; the site does not use sessions, but leave the auto-provisioned namespace in place if Cloudflare asks for it.
 
