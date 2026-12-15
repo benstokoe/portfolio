@@ -11,32 +11,45 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const site = await getSite();
-const { name, description, role, technologies, image, imageAlt } = project.data;
+const { name, description, role, technologies, image, imageAlt, url } = project.data;
 ---
 
 <Layout title={`${name} | ${site.data.name}`} description={description}>
   <div class="mt-10 laptop:mt-20">
+    <a class="back-link" href="/work">← All work</a>
+
     <div class="mb-5 grid tablet:grid-cols-2 gap-8 page-head">
       <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl text-bold text-primary">{name}</h1>
 
-      <div class="flex flex-col gap-4">
+      <dl class="gap-4 grid tablet:grid-cols-2">
+        <div class="tablet:col-span-2">
+          <dt class="metadata-label">Description</dt>
+          <dd>{description}</dd>
+        </div>
+
         <div>
-          <h2 class="opacity-50 mb-2">DESCRIPTION</h2>
-          <p>{description}</p>
+          <dt class="metadata-label">Role</dt>
+          <dd>{role}</dd>
         </div>
 
-        <div class="gap-4 grid tablet:grid-cols-2">
-          <div>
-            <h2 class="opacity-50 mb-2">ROLE</h2>
-            <p>{role}</p>
-          </div>
-
-          <div>
-            <h2 class="opacity-50 mb-2">TECHNOLOGIES</h2>
-            <p>{technologies}</p>
-          </div>
+        <div>
+          <dt class="metadata-label">Technologies</dt>
+          <dd>{technologies}</dd>
         </div>
-      </div>
+
+        {
+          url && (
+            <div class="tablet:col-span-2">
+              <dt class="metadata-label">Live site</dt>
+              <dd>
+                <a class="link-arrow text-accent hover:text-primary" href={url} target="_blank" rel="noreferrer noopener">
+                  {new URL(url).hostname.replace(/^www\./, "")}
+                </a>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
     </div>
 
     <div
@@ -45,7 +58,7 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
     >
       <Image
         src={image}
-        alt={imageAlt ?? ""}
+        alt={imageAlt ?? `${name} website screenshot`}
         widths={[1024, 1920, 2880]}
         sizes="100vw"
         format="avif"
@@ -55,7 +68,7 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
       />
     </div>
 
-    <div class="mt-8 text-2xl article-body">
+    <div class="mt-8 text-2xl article-body prose-measure">
       <p>{project.body?.trim()}</p>
     </div>
   </div>

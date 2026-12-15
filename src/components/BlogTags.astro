@@ -1,15 +1,16 @@
 ---
 interface Props {
   tags: string[];
+  class?: string;
 }
 
-const { tags } = Astro.props;
+const { tags, class: className = "" } = Astro.props;
 ---
 
-{
-  tags.map((tag) => (
-    <div class="rounded-full bg-neutral p-4 text-base hover:bg-primary hover:text-black whitespace-nowrap transition-colors duration-150">
-      {tag}
-    </div>
-  ))
-}
+<div class={`flex flex-wrap gap-2 ${className}`}>
+  {
+    tags.map((tag) => (
+      <span class="rounded-full bg-base-300/70 px-3 py-1 text-sm text-base-content/80">{tag}</span>
+    ))
+  }
+</div>

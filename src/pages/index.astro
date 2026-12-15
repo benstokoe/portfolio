@@ -90,10 +90,15 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
   >
     {
       logos.map((project) => (
-        <a href={`/work/${projectSlug(project)}`} class="logo-link w-full" data-reveal>
+        <a
+          href={`/work/${projectSlug(project)}`}
+          class="logo-link w-full flex min-h-12 items-center justify-center"
+          data-reveal
+          aria-label={`${project.data.name} project`}
+        >
           <Image
             src={project.data.logo!}
-            alt={project.data.logoAlt ?? ""}
+            alt={project.data.logoAlt ?? `${project.data.name} logo`}
             width={120}
             loading="lazy"
             class="mx-auto max-w-auto max-h-auto max-h-16 object-contain w-full h-auto"

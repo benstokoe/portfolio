@@ -8,7 +8,7 @@ hero:
   taglineFour: based in London, England.
 workTitle: Latest Work
 blogTitle: Latest Blog Posts
-clientsTitle: Past CIients
+clientsTitle: Past Clients
 aboutTitle: About me
 aboutLinkText: Find out more about me
 ---

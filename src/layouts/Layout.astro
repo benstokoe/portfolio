@@ -3,15 +3,21 @@ import "@/styles/globals.css";
 
 import { ClientRouter } from "astro:transitions";
 
+import alloUrl from "@/assets/fonts/AlloVariable.woff2?url";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
 
 interface Props {
   title: string;
   description?: string;
+  type?: "website" | "article";
 }
 
-const { title, description } = Astro.props;
+const { title, description, type = "website" } = Astro.props;
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const canonicalPath = pathname === "/" ? "/" : `${pathname}/`;
+const canonical = Astro.site ? new URL(canonicalPath, Astro.site).href : canonicalPath;
+const isContact = pathname === "/contact";
 ---
 
 <!doctype html>
@@ -22,6 +28,18 @@ const { title, description } = Astro.props;
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
+    <meta name="author" content="Ben Stokoe" />
+    <meta name="theme-color" content="#191724" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content="Ben Stokoe" />
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    {description && <meta name="twitter:description" content={description} />}
+    <link rel="preload" href={alloUrl} as="font" type="font/woff2" crossorigin />
     <script is:inline>
       document.documentElement.dataset.motion = "";
       window.setTimeout(() => {
@@ -33,12 +51,16 @@ const { title, description } = Astro.props;
     <ClientRouter />
   </head>
   <body class="relative text-lg font-light">
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <Header />
 
     <div class="container mx-auto mb-10">
-      <slot />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
 
-      <Footer />
+      <Footer showHeading={!isContact} />
     </div>
 
     <script>

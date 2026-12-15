@@ -1,6 +1,6 @@
 module.exports = {
   content: ["./src/**/*.{astro,html,js,ts,md}"],
-  safelist: ["text-primary", "text-secondary", "text-accent", "text-info"],
+  safelist: ["text-primary", "text-secondary", "text-accent", "text-info", "text-error"],
   theme: {
     screens: {
       mob: "375px",

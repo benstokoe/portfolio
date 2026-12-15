@@ -3,11 +3,22 @@ import { getSite } from "@/lib/content";
 
 import Contact from "./Contact.astro";
 
+interface Props {
+  showHeading?: boolean;
+}
+
+const { showHeading = true } = Astro.props;
 const site = await getSite();
 ---
 
-<div class="mt-40">
-  <h2 class="text-4xl text-bold text-accent" data-split>{site.data.contact.title}</h2>
+<footer id="site-footer" class={showHeading ? "mt-40" : "mt-16"}>
+  {
+    showHeading && (
+      <h2 class="text-4xl text-bold text-accent" data-split>
+        {site.data.contact.title}
+      </h2>
+    )
+  }
 
   <Contact />
-</div>
+</footer>

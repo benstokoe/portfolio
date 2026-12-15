@@ -1,0 +1,24 @@
+---
+import PageTitle from "@/components/PageTitle.astro";
+import Layout from "@/layouts/Layout.astro";
+import { getSite } from "@/lib/content";
+
+const site = await getSite();
+---
+
+<Layout
+  title={`Page not found | ${site.data.name}`}
+  description="That page does not exist. Head back to the work or the blog."
+>
+  <div class="laptop:mt-20 mt-10">
+    <PageTitle title="404" colour="error" />
+
+    <p class="mt-6 text-2xl laptop:w-3/5">That page doesn't exist — the link may be out of date.</p>
+
+    <div class="mt-8 flex flex-wrap gap-6 text-xl">
+      <a class="link-arrow text-primary hover:text-accent" href="/work">See the work</a>
+      <a class="link-arrow text-accent hover:text-secondary" href="/blog">Read the blog</a>
+      <a class="link-arrow text-info hover:text-primary" href="/">Go home</a>
+    </div>
+  </div>
+</Layout>

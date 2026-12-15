@@ -1,6 +1,9 @@
 import { getCollection, getEntry } from "astro:content";
+import { format } from "date-fns";
 
 export const getSite = async () => (await getEntry("site", "site"))!;
+
+export const formatDate = (date: Date) => format(date, "d MMM yyyy");
 
 export const getPage = async (id: string) => {
   const page = await getEntry("pages", id);

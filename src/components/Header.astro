@@ -20,46 +20,17 @@ const textColour: Record<string, string> = {
 const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 ---
 
-<div class="container flex items-center justify-between my-2 tablet:hidden">
-  <a href="/" class="font-medium text-3xl text-primary">{name}.</a>
+<header class="tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
+  <div class="container flex items-center justify-between my-2 tablet:hidden">
+    <a href="/" class="font-medium text-3xl text-primary">{name}.</a>
 
-  <button
-    type="button"
-    id="mobile-nav-open"
-    class="mobile-nav-button text-xl bg-neutral text-white p-4 rounded-full"
-    aria-label="Open Menu"
-    aria-controls="mobile-nav"
-    aria-expanded="false"
-  >
-    <svg
-      stroke="currentColor"
-      fill="none"
-      stroke-width="2"
-      viewBox="0 0 24 24"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      height="1em"
-      width="1em"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
-    </svg>
-  </button>
-
-  <nav
-    id="mobile-nav"
-    class="fixed top-0 z-50 bottom-0 w-screen bg-neutral"
-    data-open="false"
-    aria-label="Menu"
-    inert
-  >
     <button
       type="button"
-      id="mobile-nav-close"
-      class="mobile-nav-button text-xl bg-base-100 text-white p-4 rounded-full absolute top-2 right-8"
-      aria-label="Close Menu"
+      id="mobile-nav-open"
+      class="mobile-nav-button text-xl bg-neutral text-white p-4 rounded-full"
+      aria-label="Open Menu"
+      aria-controls="mobile-nav"
+      aria-expanded="false"
     >
       <svg
         stroke="currentColor"
@@ -71,43 +42,81 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
         height="1em"
         width="1em"
         xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
       >
-        <line x1="18" y1="6" x2="6" y2="18"></line>
-        <line x1="6" y1="6" x2="18" y2="18"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="6" x2="21" y2="6"></line>
+        <line x1="3" y1="18" x2="21" y2="18"></line>
       </svg>
     </button>
-    <div class="mobile-nav-list flex flex-col gap-4 absolute bottom-8 left-8 right-8">
+
+    <nav
+      id="mobile-nav"
+      class="fixed top-0 z-50 bottom-0 w-screen bg-neutral"
+      data-open="false"
+      aria-label="Menu"
+      role="dialog"
+      aria-modal="true"
+      inert
+    >
+      <button
+        type="button"
+        id="mobile-nav-close"
+        class="mobile-nav-button text-xl bg-base-100 text-white p-4 rounded-full absolute top-2 right-8"
+        aria-label="Close Menu"
+      >
+        <svg
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          height="1em"
+          width="1em"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="mobile-nav-list flex flex-col gap-4 absolute bottom-8 left-8 right-8">
+        {
+          nav.map((link, index) => (
+            <a
+              href={link.href}
+              class="mobile-nav-item"
+              style={`--i: ${index}`}
+              aria-current={isCurrent(link.href) ? "page" : undefined}
+            >
+              <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
+                {link.label}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+  </div>
+
+  <div class="container hidden flex-row items-center justify-between text-white tablet:flex py-4">
+    <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-primary">{name}</a>
+    <div class="flex gap-6 text-2xl">
       {
-        nav.map((link, index) => (
-          <a href={link.href} class="mobile-nav-item" style={`--i: ${index}`}>
-            <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
-              {link.label}
-            </span>
+        nav.map((link) => (
+          <a
+            href={link.href}
+            class={`link-underline ${hoverColour[link.colour]}`}
+            aria-current={isCurrent(link.href) ? "page" : undefined}
+          >
+            {link.label}
           </a>
         ))
       }
     </div>
-  </nav>
-</div>
-
-<div
-  class="container hidden flex-row items-center justify-between sticky text-white top-0 z-10 tablet:flex bg-base-100 py-4"
->
-  <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-primary">{name}</a>
-  <div class="flex gap-6 text-2xl">
-    {
-      nav.map((link) => (
-        <a
-          href={link.href}
-          class={`link-underline ${hoverColour[link.colour]}`}
-          aria-current={isCurrent(link.href) ? "page" : undefined}
-        >
-          {link.label}
-        </a>
-      ))
-    }
   </div>
-</div>
+</header>
 
 <style is:global>
   #mobile-nav {

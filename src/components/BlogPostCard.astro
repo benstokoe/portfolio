@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { format } from "date-fns";
 
+import { formatDate } from "@/lib/content";
+
 import BlogTags from "./BlogTags.astro";
 
 interface Props {
@@ -32,9 +34,9 @@ const { title, image, imageAlt, publishDate, tags } = post.data;
     </div>
   </div>
 
-  <p class="font-semibold text-xl mt-4">{title}</p>
-  <p class="mt-2 text-sm">{format(publishDate, "MMM d, yyyy")}</p>
-  <div class="mt-4 flex gap-2 flex-wrap">
-    <BlogTags tags={tags} />
-  </div>
+  <h2 class="font-semibold text-xl mt-4">{title}</h2>
+  <p class="mt-2 text-sm">
+    <time datetime={format(publishDate, "yyyy-MM-dd")}>{formatDate(publishDate)}</time>
+  </p>
+  {tags.length > 0 && <BlogTags tags={tags} class="mt-4" />}
 </a>

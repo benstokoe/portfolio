@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import BlogTags from "@/components/BlogTags.astro";
 import BlogVotes from "@/components/BlogVotes.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getSite } from "@/lib/content";
+import { formatDate, getSite } from "@/lib/content";
 import { getVotes } from "@/lib/votes";
 
 export const prerender = false;
@@ -21,26 +21,38 @@ if (!post) {
 const site = await getSite();
 const votes = await getVotes(env?.DB, post.id);
 const { title, publishDate, tags, metaDescription } = post.data;
+const excerpt = (post.body ?? "")
+  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+  .replace(/[#*_`>]/g, "")
+  .replace(/\s+/g, " ")
+  .trim();
+const description = metaDescription ?? (excerpt.length > 155 ? `${excerpt.slice(0, 152).trimEnd()}…` : excerpt);
 const { Content } = await render(post);
 ---
 
-<Layout title={`${title} | Blog | ${site.data.name}`} description={metaDescription}>
+<Layout title={`${title} | Blog | ${site.data.name}`} description={description} type="article">
   <div class="read-progress" data-read-progress aria-hidden="true"></div>
   <div class="mt-10 laptop:mt-20">
+    <a class="back-link" href="/blog">← All posts</a>
+
     <div class="page-head">
       <h1
         class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl text-bold w-4/5 mob:w-full laptop:w-4/5"
       >
         {title}
       </h1>
-      <p class="text-accent text-base mt-2">{format(publishDate, "MMM d, yyyy")}</p>
+      <p class="text-accent text-base mt-2">
+        <time datetime={format(publishDate, "yyyy-MM-dd")}>{formatDate(publishDate)}</time>
+      </p>
     </div>
 
-    <div class="mt-10 flex gap-2 flex-wrap">
-      <BlogVotes uid={post.id} votes={votes} />
-
-      <BlogTags tags={tags} />
+    <div class="mt-10 flex flex-wrap items-center gap-2">
+      <BlogVotes uid={post.id} title={title} votes={votes} />
+      {tags.length > 0 && <BlogTags tags={tags} />}
     </div>
+
+    <p class="sr-only" role="status" data-vote-status></p>
 
     <div class="mt-10 laptop:mt-20 article-body">
       <section class="mb-4 rich-text">
@@ -48,10 +60,9 @@ const { Content } = await render(post);
       </section>
     </div>
 
-    <div class="mt-10 flex gap-2 flex-wrap">
-      <BlogVotes uid={post.id} votes={votes} />
-
-      <BlogTags tags={tags} />
+    <div class="mt-10 flex flex-wrap items-center gap-2">
+      <BlogVotes uid={post.id} title={title} votes={votes} />
+      {tags.length > 0 && <BlogTags tags={tags} />}
     </div>
   </div>
 </Layout>
