@@ -78,8 +78,8 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
     </button>
     <div class="mobile-nav-list flex flex-col gap-4 absolute bottom-8 left-8 right-8">
       {
-        nav.map((link) => (
-          <a href={link.href}>
+        nav.map((link, index) => (
+          <a href={link.href} class="mobile-nav-item" style={`--i: ${index}`}>
             <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
               {link.label}
             </span>
@@ -134,18 +134,29 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       visibility 0s;
   }
 
-  .mobile-nav-list {
-    transform: translateY(12px);
+  .mobile-nav-item {
+    transform: translateX(40px);
     opacity: 0;
     transition:
-      transform 240ms var(--ease-out),
-      opacity 240ms var(--ease-out);
+      transform 200ms var(--ease-out),
+      opacity 160ms var(--ease-out);
   }
 
-  #mobile-nav[data-open="true"] .mobile-nav-list {
+  #mobile-nav[data-open="true"] .mobile-nav-item {
     transform: none;
     opacity: 1;
-    transition-delay: 90ms;
+    transition:
+      transform 480ms var(--ease-out) calc(120ms + var(--i, 0) * 55ms),
+      opacity 320ms var(--ease-out) calc(120ms + var(--i, 0) * 55ms);
+  }
+
+  .mobile-nav-item:active .mobile-nav-link {
+    transform: translateX(-6px) scale(0.97);
+  }
+
+  .mobile-nav-link {
+    transform-origin: right center;
+    transition: transform var(--duration-press) var(--ease-out);
   }
 
   .mobile-nav-button {
@@ -171,7 +182,14 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
         visibility 0s;
     }
 
-    .mobile-nav-list {
+    .mobile-nav-item,
+    #mobile-nav[data-open="true"] .mobile-nav-item {
+      transform: none;
+      transition: opacity 120ms ease;
+      transition-delay: 0ms;
+    }
+
+    .mobile-nav-item:active .mobile-nav-link {
       transform: none;
     }
 

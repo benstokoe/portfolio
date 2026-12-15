@@ -30,7 +30,10 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
 <Layout title={page.data.metaTitle!} description={page.data.metaDescription}>
   {
     hero && (
-      <div class="laptop:mt-20 mt-10">
+      <div class="laptop:mt-20 mt-10 relative isolate">
+        <div class="hero-glow-scroll" aria-hidden="true">
+          <div class="hero-glow"></div>
+        </div>
         <span
           class={`${heroSize} w-4/5 mob:w-full laptop:w-4/5 hero-line`}
           style="--hero-order: 0">{hero.taglineOne}</span
@@ -65,7 +68,7 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
       ))
     }
     <div slot="link" class="mt-10 flex flex-1 justify-center">
-      <a href="/work" class="btn hover:bg-primary hover:text-neutral w-full laptop:w-1/2">View all</a>
+      <a href="/work" class="btn btn-arrow hover:bg-primary hover:text-neutral w-full laptop:w-1/2" data-magnetic>View all</a>
     </div>
   </HomeSliceLayout>
 
@@ -76,7 +79,7 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
   >
     {posts.map((post) => <BlogPostCard post={post} />)}
     <div slot="link" class="mt-10 flex flex-1 justify-center">
-      <a href="/blog" class="btn hover:bg-primary hover:text-neutral w-full laptop:w-1/2">View all</a>
+      <a href="/blog" class="btn btn-arrow hover:bg-primary hover:text-neutral w-full laptop:w-1/2" data-magnetic>View all</a>
     </div>
   </HomeSliceLayout>
 
@@ -87,7 +90,7 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
   >
     {
       logos.map((project) => (
-        <a href={`/work/${projectSlug(project)}`} class="w-full grayscale hover:grayscale-0">
+        <a href={`/work/${projectSlug(project)}`} class="logo-link w-full" data-reveal>
           <Image
             src={project.data.logo!}
             alt={project.data.logoAlt ?? ""}
@@ -104,6 +107,6 @@ const heroSize = "text-5xl tablet:text-6xl laptop:text-7xl laptopl:text-8xl text
     <div class="rich-text">
       <Content />
     </div>
-    <a class="text-accent" href="/about">{aboutLinkText}</a>
+    <a class="link-arrow text-accent" href="/about">{aboutLinkText}</a>
   </HomeSliceLayout>
 </Layout>

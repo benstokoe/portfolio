@@ -39,7 +39,10 @@ const { name, description, role, technologies, image, imageAlt } = project.data;
       </div>
     </div>
 
-    <div class="mt-8 laptop:mt-24 relative rounded-lg overflow-hidden">
+    <div
+      class="mt-8 laptop:mt-24 relative rounded-lg overflow-hidden"
+      style={`view-transition-name: work-${projectSlug(project)}`}
+    >
       <Image
         src={image}
         alt={imageAlt ?? ""}

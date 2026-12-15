@@ -25,6 +25,7 @@ const { Content } = await render(post);
 ---
 
 <Layout title={`${title} | Blog | ${site.data.name}`} description={metaDescription}>
+  <div class="read-progress" data-read-progress aria-hidden="true"></div>
   <div class="mt-10 laptop:mt-20">
     <div class="page-head">
       <h1
