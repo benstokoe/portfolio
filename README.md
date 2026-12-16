@@ -21,6 +21,11 @@ Everything except `/blog/[uid]` and `POST /api/vote/[uid]` is prerendered at bui
 - `pnpm deploy` – build, then `wrangler deploy`
 - `pnpm check` – type/content check
 - `pnpm lint` – ESLint
+- `pnpm og:image` – re-render `public/og-image.png` (1200×630) from `design/og-image.html`
+
+## Social card
+
+`public/og-image.png` is generated, not hand-drawn: `design/og-image.html` is the source (Allo from `src/assets/fonts`, Rosé Pine palette, name + role + host), and `scripts/og-image.mjs` serves the repo over a throwaway localhost port, screenshots the page at exactly 1200×630 with a local headless Chrome and writes the PNG. The script uses `CHROME_PATH`, then a Playwright Chromium from the ms-playwright cache, then system Chrome. Edit the HTML, run `pnpm og:image`, commit the PNG.
 
 ## Blog votes (Cloudflare D1)
 
