@@ -26,12 +26,11 @@ Twelve years in tech and nine in React, "since the very first betas", delivered 
 - Content is authored as markdown in the repo under `src/content/` (`site.md`, `pages/`, `projects/`, `blog/`), so the site is updated by editing files and redeploying, not through a CMS.
 - Project entries carry a real screenshot, client name, description, role, technologies, and date; blog posts carry a cover image, date, and tags.
 - Visitors compare projects quickly, scan role and technology labels, and look for a direct email address.
-- Blog posts carry a vote button (Cloudflare D1) as a small engagement signal.
 
 ## Capabilities and Constraints
 
-- Astro 7 with content collections; `@astrojs/cloudflare` on Cloudflare Workers, D1 for blog votes.
-- Routes: `/`, `/work`, `/work/[slug]`, `/about`, `/blog`, `/blog/[uid]`, `/contact`, `POST /api/vote/[uid]`. Everything except the blog post route and the vote API is prerendered.
+- Astro 7 with content collections; `@astrojs/cloudflare` on Cloudflare Workers.
+- Routes: `/`, `/work`, `/work/[slug]`, `/about`, `/blog`, `/blog/[uid]`, `/contact`. Everything except the blog post route is prerendered.
 - `/contact` exists as a route but is intentionally a single contact block (the footer contact section is the whole page).
 - Images are build-time optimised to AVIF via `astro:assets`; the Allo variable font is self-hosted.
 - pnpm, ESLint, `astro check`. No CMS, no analytics, no newsletter, no comments.
@@ -42,7 +41,7 @@ Twelve years in tech and nine in React, "since the very first betas", delivered 
 - Rosé Pine dark palette (primary `#c4a7e7`, secondary `#ebbcba`, accent `#9ccfd8`, info `#f6c177`, base `#191724`), mapped through daisyUI semantic tokens.
 - Allo variable typeface throughout; no second family.
 - Voice: first person, warm, plain, understated British. Short sentences. No corporate filler, no exclamation-heavy sales copy.
-- Motion is Ben-approved and delivered over two rounds (hero entrance, scroll reveals, hover/press, vote count roll, route crossfades, mobile menu). It is identity, not decoration to be removed.
+- Motion is Ben-approved and delivered over two rounds (hero entrance, scroll reveals, hover/press, route crossfades, mobile menu). It is identity, not decoration to be removed.
 - The existing composition (oversized light-weight display type, card grid with browser-chrome styling, colourful section headings) is the design. Refinement only; no redesign, no palette or font swap.
 
 ## Evidence on Hand

@@ -1,13 +1,10 @@
 ---
 import { getEntry, render } from "astro:content";
-import { env } from "cloudflare:workers";
 import { format } from "date-fns";
 
 import BlogTags from "@/components/BlogTags.astro";
-import BlogVotes from "@/components/BlogVotes.astro";
 import Layout from "@/layouts/Layout.astro";
 import { formatDate, getSite } from "@/lib/content";
-import { getVotes } from "@/lib/votes";
 
 export const prerender = false;
 
@@ -19,7 +16,6 @@ if (!post) {
 }
 
 const site = await getSite();
-const votes = await getVotes(env?.DB, post.id);
 const { title, publishDate, tags, metaDescription } = post.data;
 const excerpt = (post.body ?? "")
   .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
@@ -47,12 +43,7 @@ const { Content } = await render(post);
       </p>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center gap-2">
-      <BlogVotes uid={post.id} title={title} votes={votes} />
-      {tags.length > 0 && <BlogTags tags={tags} />}
-    </div>
-
-    <p class="sr-only" role="status" data-vote-status></p>
+    {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
 
     <div class="mt-10 laptop:mt-20 article-body">
       <section class="mb-4 rich-text">
@@ -60,9 +51,6 @@ const { Content } = await render(post);
       </section>
     </div>
 
-    <div class="mt-10 flex flex-wrap items-center gap-2">
-      <BlogVotes uid={post.id} title={title} votes={votes} />
-      {tags.length > 0 && <BlogTags tags={tags} />}
-    </div>
+    {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
   </div>
 </Layout>
