@@ -106,10 +106,15 @@ const structuredData = {
     </div>
 
     <script>
+      import { initContactForm } from "@/lib/contact-form";
       import { initMotion } from "@/lib/motion";
 
       initMotion();
-      document.addEventListener("astro:page-load", () => initMotion());
+      initContactForm();
+      document.addEventListener("astro:page-load", () => {
+        initMotion();
+        initContactForm();
+      });
     </script>
   </body>
 </html>

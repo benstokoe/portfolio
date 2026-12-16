@@ -1,5 +1,7 @@
 ---
 title: Contact
 colour: info
-metaDescription: Contact Ben Stokoe.
+metaDescription: Send Ben Stokoe a message about contract or freelance web development work, or email mail@benstokoe.co.uk directly.
 ---
+
+I take on contract and freelance front-end work, usually alongside an existing product team. Tell me what you are building, roughly when you need it, and what is already in place — I read every message and reply by email, normally within two working days.

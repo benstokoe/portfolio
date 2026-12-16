@@ -15,5 +15,19 @@
       "database_name": "portfolio-votes",
       "database_id": "deabff56-77ff-478e-a5e7-1a5ae533fd06"
     }
-  ]
+  ],
+  // Contact form (POST /api/contact), sent with Cloudflare Email Routing.
+  // CONTACT_FROM must be an address on a zone in this account with Email Routing
+  // enabled. CONTACT_TO must be a verified destination address, and the same
+  // address has to be listed in allowed_destination_addresses below.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_destination_addresses": ["mail@benstokoe.co.uk"]
+    }
+  ],
+  "vars": {
+    "CONTACT_FROM": "website@benstokoe.co.uk",
+    "CONTACT_TO": "mail@benstokoe.co.uk"
+  }
 }
