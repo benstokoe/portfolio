@@ -6,18 +6,47 @@ import { ClientRouter } from "astro:transitions";
 import alloUrl from "@/assets/fonts/AlloVariable.woff2?url";
 import Footer from "@/components/Footer.astro";
 import Header from "@/components/Header.astro";
+import { getSite } from "@/lib/content";
 
 interface Props {
   title: string;
   description?: string;
   type?: "website" | "article";
+  robots?: string;
 }
 
-const { title, description, type = "website" } = Astro.props;
+const { title, description, type = "website", robots = "index, follow" } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
-const canonicalPath = pathname === "/" ? "/" : `${pathname}/`;
-const canonical = Astro.site ? new URL(canonicalPath, Astro.site).href : canonicalPath;
+const canonical = Astro.site ? new URL(pathname, Astro.site).href : pathname;
 const isContact = pathname === "/contact";
+const indexable = !robots.includes("noindex");
+
+const site = await getSite();
+const homeUrl = Astro.site ? new URL("/", Astro.site).href : "/";
+const personId = `${homeUrl}#person`;
+const websiteId = `${homeUrl}#website`;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.data.name,
+      url: homeUrl,
+      jobTitle: "Senior web developer",
+      sameAs: site.data.socials.map((social) => social.link),
+      knowsAbout: ["React", "Next.js", "Front-end development"],
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: homeUrl,
+      name: site.data.name,
+      inLanguage: "en",
+      publisher: { "@id": personId },
+    },
+  ],
+};
 ---
 
 <!doctype html>
@@ -26,11 +55,14 @@ const isContact = pathname === "/contact";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <meta name="author" content="Ben Stokoe" />
     <meta name="theme-color" content="#191724" />
-    <link rel="canonical" href={canonical} />
+    {indexable && <link rel="canonical" href={canonical} />}
+    <meta name="robots" content={robots} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Ben Stokoe" />
     <meta property="og:title" content={title} />
@@ -40,6 +72,7 @@ const isContact = pathname === "/contact";
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}
     <link rel="preload" href={alloUrl} as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <script is:inline>
       document.documentElement.dataset.motion = "";
       window.setTimeout(() => {
