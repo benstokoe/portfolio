@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Ben Stokoe — og:image card</title>
+    <style>
+      @font-face {
+        font-family: "Allo";
+        src: url("../src/assets/fonts/AlloVariable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+
+      :root {
+        --base: #191724;
+        --surface: #1f1d2e;
+        --text: #e0def4;
+        --muted: #908caa;
+        --iris: #c4a7e7;
+        --rose: #ebbcba;
+        --foam: #9ccfd8;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background-color: var(--base);
+        font-family: "Allo", system-ui, sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        position: relative;
+        isolation: isolate;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 96px 96px 88px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: var(--base);
+      }
+
+      .glow {
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            ellipse 46% 48% at 26% 44%,
+            rgb(196 167 231 / 0.22) 0%,
+            rgb(212 172 214 / 0.13) 34%,
+            rgb(235 188 186 / 0.05) 64%,
+            transparent 96%
+          ),
+          radial-gradient(ellipse 34% 34% at 88% 92%, rgb(156 207 216 / 0.07) 0%, transparent 70%);
+      }
+
+      .rule {
+        width: 64px;
+        height: 4px;
+        border-radius: 999px;
+        margin-bottom: 30px;
+        background: linear-gradient(90deg, var(--iris), var(--rose));
+      }
+
+      .name {
+        margin: 0;
+        font-size: 148px;
+        font-weight: 700;
+        line-height: 0.96;
+        letter-spacing: -0.026em;
+        color: var(--text);
+      }
+
+      .role {
+        margin: 28px 0 0;
+        font-size: 38px;
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.004em;
+        color: var(--iris);
+      }
+
+      .host {
+        position: absolute;
+        left: 96px;
+        right: 96px;
+        bottom: 74px;
+        margin: 0;
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: 0.055em;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="rule" aria-hidden="true"></div>
+      <h1 class="name">Ben Stokoe</h1>
+      <p class="role">Senior web developer, London</p>
+      <p class="host">ben-stokoe-portfolio.benstokoe.workers.dev</p>
+    </main>
+  </body>
+</html>

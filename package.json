@@ -17,7 +17,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply portfolio-votes --remote",
     "check": "astro check",
     "astro": "astro",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "og:image": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",
