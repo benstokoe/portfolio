@@ -317,10 +317,10 @@ html[data-motion] [data-reveal][data-revealed] {
 
 @keyframes glow-drift {
   from {
-    transform: translate3d(-6%, -4%, 0) scale(1);
+    transform: translate3d(-5%, -3%, 0) scale(1);
   }
   to {
-    transform: translate3d(8%, 6%, 0) scale(1.18);
+    transform: translate3d(5%, 4%, 0) scale(1.1);
   }
 }
 
@@ -363,7 +363,7 @@ html[data-motion] [data-reveal][data-revealed] {
 
 .hero-glow-scroll {
   position: absolute;
-  inset: -3rem -1rem 0;
+  inset: -4rem -2rem 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -371,14 +371,14 @@ html[data-motion] [data-reveal][data-revealed] {
 
 .hero-glow {
   position: absolute;
-  top: -10%;
-  right: -5%;
-  width: min(70vw, 720px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 40%, rgb(196 167 231 / 0.2), transparent 60%),
-    radial-gradient(circle at 70% 65%, rgb(235 188 186 / 0.14), transparent 55%);
+  inset: 0;
+  background: radial-gradient(
+    ellipse 44% 42% at 55% 46%,
+    rgb(196 167 231 / 0.2) 0%,
+    rgb(212 172 214 / 0.12) 32%,
+    rgb(235 188 186 / 0.05) 62%,
+    transparent 92%
+  );
   will-change: transform;
 }
 
