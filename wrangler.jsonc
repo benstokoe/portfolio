@@ -9,13 +9,6 @@
   "observability": {
     "enabled": true
   },
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "portfolio-votes",
-      "database_id": "deabff56-77ff-478e-a5e7-1a5ae533fd06"
-    }
-  ],
   // Contact form (POST /api/contact), sent with Cloudflare Email Routing.
   // CONTACT_FROM must be an address on a zone in this account with Email Routing
   // enabled. CONTACT_TO must be a verified destination address, and the same

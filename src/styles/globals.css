@@ -258,17 +258,6 @@ html[data-motion] [data-reveal][data-revealed] {
   transition: transform 220ms var(--ease-out);
 }
 
-.vote-button {
-  transition:
-    transform var(--duration-press) var(--ease-out),
-    background-color 160ms ease,
-    color 160ms ease;
-}
-
-.vote-button:active {
-  transform: scale(0.96);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .link-underline:hover::after {
     transform: scaleX(1);
@@ -301,14 +290,12 @@ html[data-motion] [data-reveal][data-revealed] {
 
   .link-underline::after,
   .card-media,
-  .btn,
-  .vote-button {
+  .btn {
     transition-duration: 1ms;
   }
 
   .group:hover .card-media,
-  .btn:active,
-  .vote-button:active {
+  .btn:active {
     transform: none;
   }
 }
@@ -505,10 +492,6 @@ html[data-motion] [data-split][data-revealed] .word > span {
     transform 90ms linear,
     background-color 160ms ease,
     color 160ms ease;
-}
-
-.vote-button .vote-icon {
-  transform-origin: 30% 80%;
 }
 
 ::view-transition-group(*) {

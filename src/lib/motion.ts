@@ -1,6 +1,5 @@
 const REVEAL_STAGGER_MS = 60;
 const REVEAL_STAGGER_STEPS = 3;
-const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -240,96 +239,12 @@ const initMobileNav = () => {
   setOpen(false);
 };
 
-const popVote = (button: HTMLButtonElement, counts: HTMLElement[]) => {
-  if (prefersReducedMotion()) return;
-
-  if (button.getAnimations().length === 0) {
-    button.animate(
-      [{ transform: "scale(0.96)" }, { transform: "scale(1.05)" }, { transform: "scale(1)" }],
-      { duration: 320, easing: EASE_OUT },
-    );
-    button
-      .querySelector(".vote-icon")
-      ?.animate(
-        [
-          { transform: "rotate(0deg)" },
-          { transform: "rotate(-22deg) translateY(-2px)", offset: 0.35 },
-          { transform: "rotate(6deg)", offset: 0.7 },
-          { transform: "rotate(0deg)" },
-        ],
-        { duration: 480, easing: EASE_OUT },
-      );
-  }
-
-  counts.forEach((count) => {
-    count.animate(
-      [
-        { opacity: 0.4, transform: "translateY(6px)" },
-        { opacity: 1, transform: "translateY(0)" },
-      ],
-      { duration: 240, easing: EASE_OUT },
-    );
-  });
-};
-
-const initVotes = () => {
-  const status = document.querySelector<HTMLElement>("[data-vote-status]");
-
-  const announce = (message: string) => {
-    if (status) status.textContent = message;
-  };
-
-  const setLabel = (button: HTMLButtonElement, votes: number) => {
-    const title = button.dataset.voteTitle ?? "this post";
-    button.dataset.voteVotes = String(votes);
-    button.setAttribute(
-      "aria-label",
-      `Vote for “${title}” — ${votes} ${votes === 1 ? "vote" : "votes"}`,
-    );
-  };
-
-  document.querySelectorAll<HTMLButtonElement>("[data-vote-uid]").forEach((button) => {
-    if (button.dataset.voteReady) return;
-    button.dataset.voteReady = "true";
-
-    button.addEventListener("click", async () => {
-      if (button.dataset.votePending === "true") return;
-      button.dataset.votePending = "true";
-      button.disabled = true;
-      button.setAttribute("aria-busy", "true");
-
-      try {
-        const response = await fetch(`/api/vote/${button.dataset.voteUid}`, { method: "POST" });
-        if (!response.ok) throw new Error(`Vote request failed: ${response.status}`);
-
-        const { votes } = (await response.json()) as { votes: number };
-        const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-vote-uid]"));
-
-        document
-          .querySelectorAll<HTMLElement>("[data-vote-count]")
-          .forEach((count) => (count.textContent = String(votes)));
-        buttons.forEach((item) => setLabel(item, votes));
-
-        popVote(button, Array.from(document.querySelectorAll<HTMLElement>("[data-vote-count]")));
-        announce("Vote saved. Thanks!");
-      } catch {
-        announce("Couldn't save your vote. Please try again.");
-      } finally {
-        button.dataset.votePending = "false";
-        button.disabled = false;
-        button.removeAttribute("aria-busy");
-      }
-    });
-  });
-};
-
 export const initMotion = () => {
   document.documentElement.dataset.motion = "";
   document.documentElement.dataset.motionReady = "1";
   initReveals();
   initSplit();
   initMobileNav();
-  initVotes();
   initMagnetic();
   initCardGlow();
   initReadProgress();

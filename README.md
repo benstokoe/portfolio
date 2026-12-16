@@ -11,11 +11,11 @@ Schemas are in `src/content.config.ts`. Images referenced by content live in `sr
 
 This is a pnpm project: `packageManager` pins pnpm 12 and Node 22.23.4+ is required (`engines`). pnpm blocks dependency build scripts by default, so `pnpm-workspace.yaml` lists the ones that are allowed (`allowBuilds`: esbuild, workerd) — keep that list when upgrading them.
 
-Everything except `/blog/[uid]`, `POST /api/vote/[uid]` and `POST /api/contact` is prerendered at build time.
+Everything except `/blog/[uid]` and `POST /api/contact` is prerendered at build time.
 
 ## Commands
 
-- `pnpm dev` – Astro dev server (votes show 0 unless a local D1 database is set up, see below)
+- `pnpm dev` – Astro dev server
 - `pnpm build` – production build into `dist/`
 - `pnpm preview` – build, then serve the Worker locally with `wrangler dev`
 - `pnpm deploy` – build, then `wrangler deploy`
@@ -26,40 +26,6 @@ Everything except `/blog/[uid]`, `POST /api/vote/[uid]` and `POST /api/contact` 
 ## Social card
 
 `public/og-image.png` is generated, not hand-drawn: `design/og-image.html` is the source (Allo from `src/assets/fonts`, Rosé Pine palette, name + role + host), and `scripts/og-image.mjs` serves the repo over a throwaway localhost port, screenshots the page at exactly 1200×630 with a local headless Chrome and writes the PNG. The script uses `CHROME_PATH`, then a Playwright Chromium from the ms-playwright cache, then system Chrome. Edit the HTML, run `pnpm og:image`, commit the PNG.
-
-## Blog votes (Cloudflare D1)
-
-Votes are stored in D1 and incremented with a single statement so concurrent votes cannot be lost:
-
-```sql
-INSERT INTO votes (uid, votes) VALUES (?, 1)
-ON CONFLICT (uid) DO UPDATE SET votes = votes + 1
-RETURNING votes
-```
-
-1. The database already exists: `portfolio-votes` (`deabff56-77ff-478e-a5e7-1a5ae533fd06`), bound to the Worker as `DB` in `wrangler.jsonc`. A new environment needs it again:
-
-   ```sh
-   pnpm exec wrangler login
-   pnpm exec wrangler d1 create portfolio-votes   # then put the printed id in wrangler.jsonc
-   ```
-
-2. Apply the schema (`migrations/0001_create_votes.sql`) to the deployed database:
-
-   ```sh
-   pnpm db:migrate:local    # local sqlite in .wrangler/state, for `wrangler dev`
-   pnpm db:migrate:remote   # the real database (needs `wrangler login`)
-   ```
-
-   The migrations read `wrangler.jsonc` directly, so no build is needed first.
-
-   Or run the statements directly:
-
-   ```sh
-   pnpm exec wrangler d1 execute portfolio-votes --remote --file=./migrations/0001_create_votes.sql
-   ```
-
-When the `DB` binding is missing (for example a plain `astro dev` without wrangler), pages render 0 votes and the vote endpoint returns `{ "votes": 0 }` instead of failing.
 
 ## Contact form (Cloudflare Email Routing)
 
@@ -123,7 +89,7 @@ keeps the page's `mailto:` link visible. Nothing throws.
 
 ## Deploying
 
-`wrangler.jsonc` at the repo root is the source of truth for the Worker name, compatibility date, vars and the `DB` binding. The Astro build adds the entry point and assets: it writes a complete deploy config to `dist/server/wrangler.json` (entry `entry.mjs`, assets `../client`, plus the `ASSETS` and `SESSION` bindings) and points `.wrangler/deploy/config.json` at it. That redirect is what lets plain `wrangler` commands run from the repo root, so both scripts are short:
+`wrangler.jsonc` at the repo root is the source of truth for the Worker name, compatibility date, vars and bindings. The Astro build adds the entry point and assets: it writes a complete deploy config to `dist/server/wrangler.json` (entry `entry.mjs`, assets `../client`, plus the `ASSETS` binding) and points `.wrangler/deploy/config.json` at it. That redirect is what lets plain `wrangler` commands run from the repo root, so both scripts are short:
 
 ```sh
 pnpm preview            # pnpm build && wrangler dev
@@ -142,7 +108,6 @@ pnpm build && pnpm exec wrangler deploy --dry-run   # prints modules, assets cou
 
 1. In the Cloudflare dashboard go to **Workers & Pages → Create → Workers → Connect to Git**, and pick this repository.
 2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy`.
-3. The D1 binding comes from `wrangler.jsonc` (`DB` → `portfolio-votes`); if you create the Worker from the dashboard instead, add it under **Settings → Bindings → D1 database** with variable name `DB`.
-4. The Astro adapter also declares a `SESSION` KV namespace binding for Astro sessions; the site does not use sessions, but leave the auto-provisioned namespace in place if Cloudflare asks for it.
+3. The `EMAIL` binding and both `CONTACT_*` vars come from `wrangler.jsonc`, so a Worker created from the dashboard needs nothing added by hand.
 
 There are no secrets stored in the repository; nothing else needs to be configured.
