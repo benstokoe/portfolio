@@ -35,15 +35,36 @@ const shell = (title: string, heading: string, body: string) => `<!doctype html>
     <meta name="robots" content="noindex" />
     <title>${title} | Ben Stokoe</title>
     <style>
-      :root { color-scheme: dark; }
+      :root {
+        color-scheme: dark;
+        --page: #191724;
+        --panel: #1f1d2e;
+        --edge: #26233a;
+        --ink: #e0def4;
+        --heading: #f6c177;
+        --link: #c4a7e7;
+        --back: #9ccfd8;
+      }
+      @media (prefers-color-scheme: light) {
+        :root {
+          color-scheme: light;
+          --page: #faf4ed;
+          --panel: #fffaf3;
+          --edge: #e2d7cb;
+          --ink: #575279;
+          --heading: #a65e00;
+          --link: #7c6794;
+          --back: #3a7883;
+        }
+      }
       body {
         margin: 0;
         min-height: 100vh;
         display: grid;
         place-items: center;
         padding: 2rem 1rem;
-        background: #191724;
-        color: #e0def4;
+        background: var(--page);
+        color: var(--ink);
         font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
         font-weight: 300;
         line-height: 1.6;
@@ -51,16 +72,16 @@ const shell = (title: string, heading: string, body: string) => `<!doctype html>
       main {
         width: 100%;
         max-width: 34rem;
-        background: #1f1d2e;
-        border: 1px solid #26233a;
+        background: var(--panel);
+        border: 1px solid var(--edge);
         border-radius: 1.25rem;
         padding: 2rem;
       }
-      h1 { margin: 0 0 0.75rem; font-size: 1.9rem; line-height: 1.2; font-weight: 700; color: #f6c177; }
+      h1 { margin: 0 0 0.75rem; font-size: 1.9rem; line-height: 1.2; font-weight: 700; color: var(--heading); }
       p { margin: 0 0 1rem; }
       ul { margin: 0 0 1rem; padding-left: 1.25rem; }
-      a { color: #c4a7e7; }
-      .back { display: inline-block; margin-top: 0.5rem; color: #9ccfd8; font-weight: 500; }
+      a { color: var(--link); }
+      .back { display: inline-block; margin-top: 0.5rem; color: var(--back); font-weight: 500; }
     </style>
   </head>
   <body>

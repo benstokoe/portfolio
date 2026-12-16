@@ -14,7 +14,7 @@ const { Content } = await render(page);
 <Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
   <PageTitle title={page.data.title!} colour={page.data.colour} />
 
-  <div class="contact-intro mt-6 laptop:w-3/5 opacity-80">
+  <div class="contact-intro mt-6 laptop:w-3/5 text-ink-dim">
     <Content />
   </div>
 

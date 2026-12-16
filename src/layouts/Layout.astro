@@ -56,13 +56,34 @@ const structuredData = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#191724" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const readStored = () => {
+          try {
+            return window.localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        };
+        const stored = readStored();
+        const light =
+          stored === "light" ||
+          (stored !== "dark" && window.matchMedia("(prefers-color-scheme: light)").matches);
+        root.dataset.theme = light ? "rose-pine-dawn" : "rose-pine";
+        root.style.colorScheme = light ? "light" : "dark";
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", light ? "#faf4ed" : "#191724");
+      })();
+    </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <meta name="author" content="Ben Stokoe" />
-    <meta name="theme-color" content="#191724" />
     {indexable && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={robots} />
     <meta property="og:type" content={type} />
@@ -108,10 +129,14 @@ const structuredData = {
     <script>
       import { initContactForm } from "@/lib/contact-form";
       import { initMotion } from "@/lib/motion";
+      import { initTheme, watchSystemTheme } from "@/lib/theme";
 
+      initTheme();
       initMotion();
       initContactForm();
+      watchSystemTheme();
       document.addEventListener("astro:page-load", () => {
+        initTheme();
         initMotion();
         initContactForm();
       });

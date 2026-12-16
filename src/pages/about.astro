@@ -22,7 +22,7 @@ const now = new Date();
       {
         techStats && (
           <div class="laptop:mt-20 mt-10">
-            <h2 class="mb-6 text-3xl font-bold text-info">{techStats.title}</h2>
+            <h2 class="mb-6 text-3xl font-bold text-ink-info">{techStats.title}</h2>
 
             <div class="stats w-full stats-vertical laptop:stats-horizontal bg-base-300 rounded-xl">
               {techStats.stats.map((stat) => (
@@ -38,7 +38,7 @@ const now = new Date();
         )
       }
 
-      <HomeSliceLayout title={aboutTitle} titleColour="text-secondary" class="laptop:w-3/5">
+      <HomeSliceLayout title={aboutTitle} titleColour="text-ink-secondary" class="laptop:w-3/5">
         <div class="rich-text">
           <Content />
         </div>

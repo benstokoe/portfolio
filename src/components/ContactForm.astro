@@ -14,12 +14,12 @@ const { email } = Astro.props;
   data-contact
   data-reveal
 >
-  <h2 id="contact-form-heading" class="text-3xl tablet:text-5xl font-bold text-primary">
+  <h2 id="contact-form-heading" class="text-3xl tablet:text-5xl font-bold text-ink-primary">
     Send a message
   </h2>
-  <p class="contact-lead mt-3 opacity-80">
+  <p class="contact-lead mt-3 text-ink-dim">
     Tell me about the work — what it is, roughly when, and anything already in place. Prefer email?{" "}
-    <a class="link-underline text-info" href={`mailto:${email}`}>{email}</a>.
+    <a class="link-underline text-ink-info" href={`mailto:${email}`}>{email}</a>.
   </p>
 
   <p class="sr-only" role="status" aria-live="polite" data-contact-status></p>
@@ -32,7 +32,7 @@ const { email } = Astro.props;
     data-contact-summary
     hidden
   >
-    <h3 id="contact-summary-heading" class="text-base font-bold text-error">Check the form</h3>
+    <h3 id="contact-summary-heading" class="text-base font-bold text-ink-error">Check the form</h3>
     <ul class="contact-summary-list mt-2 list-disc pl-5" data-contact-summary-list></ul>
   </div>
 
@@ -100,16 +100,16 @@ const { email } = Astro.props;
 
     <div class="flex flex-col gap-4 mob:flex-row mob:items-center mob:justify-between">
       <button class="contact-submit" type="submit" data-contact-submit>Send message</button>
-      <p class="text-sm opacity-60">Your email is only used to reply.</p>
+      <p class="text-sm text-ink-dim">Your email is only used to reply.</p>
     </div>
   </form>
 
   <div class="contact-success" role="status" tabindex="-1" data-contact-success hidden>
-    <h3 class="text-2xl font-bold text-accent">Message sent</h3>
-    <p class="mt-3 opacity-80" data-contact-success-message>
+    <h3 class="text-2xl font-bold text-ink-accent">Message sent</h3>
+    <p class="mt-3 text-ink-dim" data-contact-success-message>
       Thanks, your message is on its way.
     </p>
-    <p class="mt-2 opacity-80">I'll reply by email, usually within two working days.</p>
+    <p class="mt-2 text-ink-dim">I'll reply by email, usually within two working days.</p>
   </div>
 </section>
 
@@ -131,11 +131,11 @@ const { email } = Astro.props;
   .contact-input {
     width: 100%;
     scroll-margin-top: 6rem;
-    border: 1px solid #3e3a52;
+    border: 1px solid var(--field-border);
     border-radius: 1rem;
-    background-color: #1f1d2e;
+    background-color: var(--field-bg);
     padding: 0.85rem 1.1rem;
-    color: #e0def4;
+    color: var(--field-text);
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
@@ -145,12 +145,12 @@ const { email } = Astro.props;
   }
 
   .contact-input:hover {
-    border-color: #565167;
+    border-color: var(--field-border-hover);
   }
 
   .contact-input:focus {
-    border-color: #c4a7e7;
-    background-color: #26233a;
+    border-color: var(--field-border-focus);
+    background-color: var(--field-bg-focus);
     outline: none;
   }
 
@@ -160,7 +160,7 @@ const { email } = Astro.props;
   }
 
   .contact-input[aria-invalid="true"] {
-    border-color: #eb6f92;
+    border-color: var(--ink-error);
   }
 
   .contact-textarea {
@@ -171,14 +171,14 @@ const { email } = Astro.props;
   .contact-error {
     margin-top: 0.45rem;
     font-size: 0.9rem;
-    color: #eb6f92;
+    color: var(--ink-error);
   }
 
   .contact-summary {
     margin-top: 1.5rem;
-    border: 1px solid rgb(235 111 146 / 0.45);
+    border: 1px solid var(--error-border);
     border-radius: 1rem;
-    background-color: rgb(235 111 146 / 0.08);
+    background-color: var(--error-bg);
     padding: 1rem 1.25rem;
   }
 
@@ -198,11 +198,11 @@ const { email } = Astro.props;
   .contact-submit {
     align-self: flex-start;
     white-space: nowrap;
-    border: 1px solid #c4a7e7;
+    border: 1px solid var(--field-border-focus);
     border-radius: 999px;
-    background-color: #1f1d2e;
+    background-color: var(--field-bg);
     padding: 0.85rem 2rem;
-    color: #c4a7e7;
+    color: var(--ink-primary);
     font-size: 1.05rem;
     font-weight: 500;
     transition:
@@ -212,8 +212,8 @@ const { email } = Astro.props;
   }
 
   .contact-submit:hover {
-    background-color: #c4a7e7;
-    color: #191724;
+    background-color: var(--ink-primary);
+    color: var(--ink-on-accent);
   }
 
   .contact-submit:active {
@@ -227,9 +227,9 @@ const { email } = Astro.props;
 
   .contact-success {
     margin-top: 2rem;
-    border: 1px solid rgb(156 207 216 / 0.35);
+    border: 1px solid var(--success-border);
     border-radius: 1.25rem;
-    background-color: rgb(156 207 216 / 0.06);
+    background-color: var(--success-bg);
     padding: 1.5rem 1.75rem;
   }
 

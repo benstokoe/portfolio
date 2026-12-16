@@ -11,25 +11,125 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 120ms;
   --duration-hover: 180ms;
   --duration-enter: 320ms;
-  --focus-ring: #c4a7e7;
   --measure: 70ch;
 }
 
+/*
+ * Theme tokens. `:root` carries Rosé Pine (dark, the default); the Dawn block
+ * below overrides every one of them. Nothing outside this file should name a
+ * colour: components ask for a token and the token flips.
+ *
+ * `--ink-*` are the text-safe tints of the palette. Dawn's raw accents
+ * (iris #907aa9, rose #d7827e, foam #56949f, gold #ea9d34, love #b4637a)
+ * measure 2.0–3.8:1 on cream, so the text tints are those hues deepened in
+ * OKLCH (hue and chroma kept, lightness lowered) until they clear 4.5:1 on
+ * both base-100 and base-200. The raw accents still drive fills, glows and
+ * the progress bar.
+ */
+:root {
+  color-scheme: dark;
+  --ink: #e0def4;
+  --ink-dim: #a8a2b6;
+  --ink-primary: #c4a7e7;
+  --ink-secondary: #ebbcba;
+  --ink-accent: #9ccfd8;
+  --ink-info: #f6c177;
+  --ink-error: #eb6f92;
+  --focus-ring: #c4a7e7;
+  --skip-link-bg: #c4a7e7;
+  --skip-link-fg: #191724;
+  --ink-on-accent: #191724;
+  --selection-bg: rgb(196 167 231 / 0.28);
+  --selection-fg: #e0def4;
+  --scrollbar-thumb: #3e3a52;
+  --scrollbar-track: #191724;
+  --field-bg: #1f1d2e;
+  --field-bg-focus: #26233a;
+  --field-text: #e0def4;
+  --field-border: #3e3a52;
+  --field-border-hover: #565167;
+  --field-border-focus: #c4a7e7;
+  --error-border: rgb(235 111 146 / 0.45);
+  --error-bg: rgb(235 111 146 / 0.08);
+  --success-border: rgb(156 207 216 / 0.35);
+  --success-bg: rgb(156 207 216 / 0.06);
+  --hero-glow-1: rgb(196 167 231 / 0.2);
+  --hero-glow-2: rgb(212 172 214 / 0.12);
+  --hero-glow-3: rgb(235 188 186 / 0.05);
+  --card-glow: rgb(196 167 231 / 0.28);
+  --progress-1: #c4a7e7;
+  --progress-2: #ebbcba;
+  --progress-3: #9ccfd8;
+  --code-bg: #1f1d2e;
+  --code-fg: #e0def4;
+  --code-border: #26233a;
+  --code-bar-bg: #191724;
+  --code-tab-bg: #1f1d2e;
+  --code-tab-fg: #c4a7e7;
+  --code-tab-border: #26233a;
+  --code-line-number: #9893a5;
+  --toggle-hover-bg: #26233a;
+}
+
+[data-theme="rose-pine-dawn"] {
+  color-scheme: light;
+  --ink: #575279;
+  --ink-dim: #686380;
+  --ink-primary: #7c6794;
+  --ink-secondary: #a85855;
+  --ink-accent: #3a7883;
+  --ink-info: #a65e00;
+  --ink-error: #a6576e;
+  --focus-ring: #907aa9;
+  --skip-link-bg: #7c6794;
+  --skip-link-fg: #faf4ed;
+  --ink-on-accent: #faf4ed;
+  --selection-bg: rgb(144 122 169 / 0.22);
+  --selection-fg: #3f3a5c;
+  --scrollbar-thumb: #cdbfb2;
+  --scrollbar-track: #f2e9e1;
+  --field-bg: #fffaf3;
+  --field-bg-focus: #fffdf9;
+  --field-text: #575279;
+  --field-border: #8a8179;
+  --field-border-hover: #6f675f;
+  --field-border-focus: #7c6794;
+  --error-border: rgb(180 99 122 / 0.5);
+  --error-bg: rgb(180 99 122 / 0.09);
+  --success-border: rgb(40 105 131 / 0.45);
+  --success-bg: rgb(40 105 131 / 0.07);
+  --hero-glow-1: rgb(144 122 169 / 0.16);
+  --hero-glow-2: rgb(215 176 168 / 0.14);
+  --hero-glow-3: rgb(215 130 126 / 0.07);
+  --card-glow: rgb(144 122 169 / 0.14);
+  --progress-1: #907aa9;
+  --progress-2: #d7827e;
+  --progress-3: #56949f;
+  --code-bg: #fffaf3;
+  --code-fg: #575279;
+  --code-border: #f2e9e1;
+  --code-bar-bg: #faf4ed;
+  --code-tab-bg: #fffaf3;
+  --code-tab-fg: #7c6794;
+  --code-tab-border: #f2e9e1;
+  --code-line-number: #686380;
+  --toggle-hover-bg: #f2e9e1;
+}
+
 ::selection {
-  background-color: rgb(196 167 231 / 0.28);
-  color: #e0def4;
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
 }
 
 @supports (scrollbar-color: auto) {
   html {
-    scrollbar-color: #3e3a52 #191724;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
   }
 }
 
@@ -45,8 +145,8 @@
   z-index: 100;
   padding: 0.6rem 1.1rem;
   border-radius: 999px;
-  background-color: var(--focus-ring);
-  color: #191724;
+  background-color: var(--skip-link-bg);
+  color: var(--skip-link-fg);
   font-weight: 500;
   opacity: 0;
   pointer-events: none;
@@ -68,19 +168,19 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: color-mix(in srgb, #e0def4 70%, transparent);
+  color: var(--ink-dim);
 }
 
 .back-link {
   display: inline-block;
   margin-bottom: 1.5rem;
   font-size: 1rem;
-  color: color-mix(in srgb, #e0def4 70%, transparent);
+  color: var(--ink-dim);
   transition: color var(--duration-hover) ease;
 }
 
 .back-link:hover {
-  color: #c4a7e7;
+  color: var(--ink-primary);
 }
 
 .prose-measure {
@@ -92,16 +192,92 @@ html.nav-open body {
   overflow: hidden;
 }
 
-[data-bright-theme] ::selection {
-  background-color: var(--selection-background);
+/* Code blocks (rendered by src/lib/remark-code-blocks.mjs). Each token carries
+   its dark and light colour as custom properties; the theme picks one. */
+.code-block {
+  margin: 1em 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: var(--code-bg);
+  color: var(--code-fg);
 }
 
-[data-bright-theme] [data-bright-ln] {
-  color: var(--line-number-color);
-  margin-right: 1.5ch;
+.code-tabbar {
+  position: relative;
+  display: flex;
+  background-color: var(--code-bar-bg);
+}
+
+.code-tabbar::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--code-tab-border);
+}
+
+.code-tab {
+  position: relative;
   display: inline-block;
+  padding: 0.5em 1em;
+  border-right: 1px solid var(--code-tab-border);
+  background-color: var(--code-tab-bg);
+  color: var(--code-tab-fg);
+  font-family: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  font-size: 13px;
+}
+
+.code-tab::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--code-tab-fg);
+}
+
+.code-pre {
+  margin: 0;
+  padding: 1em 0;
+  overflow: auto;
+  background-color: var(--code-bg);
+  color: var(--code-fg);
+}
+
+.code-body {
+  display: block;
+  min-width: fit-content;
+}
+
+.code-line {
+  padding: 0 1em;
+}
+
+.code-line-number {
+  display: inline-block;
+  margin-right: 1.5ch;
   text-align: right;
   user-select: none;
+  color: var(--code-line-number);
+}
+
+.code-token {
+  color: var(--token-dark);
+  font-style: var(--token-dark-style, normal);
+  font-weight: var(--token-dark-weight, inherit);
+}
+
+[data-theme="rose-pine-dawn"] .code-block ::selection {
+  background-color: var(--selection-bg);
+}
+
+[data-theme="rose-pine-dawn"] .code-token {
+  color: var(--token-light);
+  font-style: var(--token-light-style, normal);
+  font-weight: var(--token-light-weight, inherit);
 }
 
 .rich-text p {
@@ -361,9 +537,9 @@ html[data-motion] [data-reveal][data-revealed] {
   inset: 0;
   background: radial-gradient(
     ellipse 44% 42% at 55% 46%,
-    rgb(196 167 231 / 0.2) 0%,
-    rgb(212 172 214 / 0.12) 32%,
-    rgb(235 188 186 / 0.05) 62%,
+    var(--hero-glow-1) 0%,
+    var(--hero-glow-2) 32%,
+    var(--hero-glow-3) 62%,
     transparent 92%
   );
   will-change: transform;
@@ -412,7 +588,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   height: 360px;
   margin: -180px 0 0 -180px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(196 167 231 / 0.28), transparent 65%);
+  background: radial-gradient(circle, var(--card-glow), transparent 65%);
   opacity: 0;
   pointer-events: none;
   transform: translate3d(var(--gx, 50%), var(--gy, 50%), 0);
@@ -426,7 +602,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #c4a7e7, #ebbcba, #9ccfd8);
+  background: linear-gradient(90deg, var(--progress-1), var(--progress-2), var(--progress-3));
   transform: scaleX(0);
   transform-origin: left center;
   pointer-events: none;
@@ -577,4 +753,72 @@ html[data-motion] [data-split][data-revealed] .word > span {
   .logo-link {
     transition-duration: 1ms;
   }
+}
+
+/* Theme toggle */
+
+.theme-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink-dim);
+  transition:
+    color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    background-color var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--field-border-hover);
+  background-color: var(--toggle-hover-bg);
+  color: var(--ink);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle-icon {
+  position: absolute;
+  width: 1.15em;
+  height: 1.15em;
+  opacity: 0;
+  transform: scale(0.7) rotate(-25deg);
+  transition:
+    opacity var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-out);
+}
+
+.theme-toggle[aria-pressed="true"] .theme-toggle-sun,
+.theme-toggle[aria-pressed="false"] .theme-toggle-moon {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle-icon {
+    transition-duration: 1ms;
+  }
+
+  .theme-toggle:active {
+    transform: none;
+  }
+}
+
+/* daisyUI parts whose defaults dim text below AA */
+
+.stat-title {
+  color: var(--ink-dim);
+}
+
+.stat-value {
+  color: var(--ink);
 }
