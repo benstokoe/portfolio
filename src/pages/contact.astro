@@ -1,12 +1,29 @@
 ---
+import { render } from "astro:content";
+
+import ContactForm from "@/components/ContactForm.astro";
 import PageTitle from "@/components/PageTitle.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getSite } from "@/lib/content";
 
 const page = await getPage("contact");
 const site = await getSite();
+const { Content } = await render(page);
 ---
 
 <Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
   <PageTitle title={page.data.title!} colour={page.data.colour} />
+
+  <div class="contact-intro mt-6 laptop:w-3/5 opacity-80">
+    <Content />
+  </div>
+
+  <ContactForm email={site.data.email} />
 </Layout>
+
+<style is:global>
+  .contact-intro p {
+    margin-top: 1rem;
+    max-width: var(--measure);
+  }
+</style>

@@ -11,7 +11,7 @@ Schemas are in `src/content.config.ts`. Images referenced by content live in `sr
 
 This is a pnpm project: `packageManager` pins pnpm 12 and Node 22.23.4+ is required (`engines`). pnpm blocks dependency build scripts by default, so `pnpm-workspace.yaml` lists the ones that are allowed (`allowBuilds`: esbuild, workerd) — keep that list when upgrading them.
 
-Everything except `/blog/[uid]` and `POST /api/vote/[uid]` is prerendered at build time.
+Everything except `/blog/[uid]`, `POST /api/vote/[uid]` and `POST /api/contact` is prerendered at build time.
 
 ## Commands
 
@@ -55,6 +55,66 @@ RETURNING votes
    ```
 
 When the `DB` binding is missing (for example a plain `astro dev` without wrangler), pages render 0 votes and the vote endpoint returns `{ "votes": 0 }` instead of failing.
+
+## Contact form (Cloudflare Email Routing)
+
+`/contact` posts to `POST /api/contact`, which validates the submission server-side and sends it
+through the Worker's `send_email` binding (`EMAIL` in `wrangler.jsonc`) with `env.EMAIL.send()`,
+including both a plain-text and an HTML part. The form enhances with `fetch` when JavaScript is
+available and falls back to a plain form post (the endpoint returns a small HTML result page) when
+it is not.
+
+### Who has to do what (Ben, in the Cloudflare dashboard)
+
+1. **Have a zone in the same Cloudflare account as the Worker.** Email Routing can only send from
+   an address on a domain in your account, so a `workers.dev` sender is not possible. If
+   `benstokoe.co.uk` lives in this account, that zone is all you need.
+2. **Enable Email Routing on it:** **Compute → Email Service → Email Routing → Onboard Domain**,
+   pick the domain and let Cloudflare add the MX, SPF and DKIM records (5–15 minutes to resolve).
+3. **Add and verify a destination address:** **Email Routing → Destination Addresses**, enter the
+   inbox you want the messages in (`mail@benstokoe.co.uk` today), then open the verification email
+   Cloudflare sends and click **Verify email address**. Unverified destinations are rejected.
+4. **Set the sender** in `wrangler.jsonc`: `CONTACT_FROM` must be an address on the routed zone
+   (`website@benstokoe.co.uk` by default). No mailbox is needed to send from it, but add an Email
+   Routing rule for it if you want replies to that address to reach you.
+5. **Keep the binding allowlist in step** with `CONTACT_TO`: `allowed_destination_addresses` in the
+   `EMAIL` binding must list the same address, or sends fail with `E_RECIPIENT_NOT_ALLOWED`.
+6. **Deploy** (`pnpm deploy`, or a Workers Builds deploy): the binding and both vars come from
+   `wrangler.jsonc`, so nothing needs adding in the dashboard.
+7. **Check it:** submit the form on `/contact` once, then look for the message in the destination
+   inbox. Errors are logged in **Workers → Logs** with their `E_*` code.
+
+### Restrictions the docs put on this (Dec 2026)
+
+- The sender must be an address on a domain in this account with Email Routing (or Email Sending)
+  enabled. The Worker itself runs fine on `workers.dev`; only the sender is tied to the zone.
+- On the Workers Free plan sends are limited to **verified destination addresses** in the account —
+  which is what this form does, to one address, and those sends do not count toward daily limits.
+  Sending to anyone else needs a Workers Paid plan plus an onboarded Email Sending domain
+  (`E_RECIPIENT_PLAN_RESTRICTED` otherwise).
+- Per-account daily limits (`E_DAILY_LIMIT_EXCEEDED`), 50 recipients per message, 25 MiB per message.
+- Source: <https://developers.cloudflare.com/email-service/api/send-emails/workers-api/> and
+  <https://developers.cloudflare.com/email-service/configuration/send-bindings/>.
+
+### Local dev and preview
+
+`pnpm preview` (or `wrangler dev`) simulates the binding: the send resolves with a fake message id
+and nothing is delivered. To send real mail from a local Worker, add `"remote": true` to the
+`EMAIL` binding or run `wrangler dev --remote` (needs `pnpm exec wrangler login`).
+
+When `EMAIL`, `CONTACT_FROM` or `CONTACT_TO` is missing — a plain `astro dev`, or a preview without
+the binding — the route logs the payload, returns a 503 with a message naming the fallback email and
+keeps the page's `mailto:` link visible. Nothing throws.
+
+### Limits on the endpoint itself
+
+- 3 submissions per 10 minutes per IP, counted in Worker isolate memory: best effort, reset when the
+  isolate is recycled, not shared between isolates or colos. There is no D1 table and no dependency.
+- Honeypot field (`website`) and a 2-second minimum fill time drop bot posts silently.
+- Length limits: name 80, email 254, message 10–4000 characters; email shape is checked server-side.
+  Only `application/x-www-form-urlencoded` and `multipart/form-data` are accepted (415 otherwise),
+  `GET` returns 405.
+- No Turnstile: adding it needs site keys from Ben's Cloudflare account.
 
 ## Deploying
 
