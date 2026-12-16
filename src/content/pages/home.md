@@ -1,6 +1,6 @@
 ---
 metaTitle: Senior web developer, London | Ben Stokoe
-metaDescription: Senior web developer in London, UK. React and NextJS specialist.
+metaDescription: Senior web developer in London with 12 years in tech, 9 of them in React. Contract and freelance front-end work for some of the biggest names in the UK.
 hero:
   taglineOne: Hello 👋
   taglineTwo: I'm *Ben Stokoe* -

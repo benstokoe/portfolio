@@ -9,6 +9,7 @@ const site = await getSite();
 <Layout
   title={`Page not found | ${site.data.name}`}
   description="That page does not exist. Head back to the work or the blog."
+  robots="noindex"
 >
   <div class="laptop:mt-20 mt-10">
     <PageTitle title="404" colour="error" />
