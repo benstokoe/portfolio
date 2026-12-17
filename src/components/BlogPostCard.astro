@@ -35,7 +35,7 @@ const { title, image, imageAlt, publishDate, tags } = post.data;
   </div>
 
   <h2 class="font-semibold text-xl mt-4">{title}</h2>
-  <p class="mt-2 text-sm">
+  <p class="mt-2 text-sm text-ink-dim">
     <time datetime={format(publishDate, "yyyy-MM-dd")}>{formatDate(publishDate)}</time>
   </p>
   {tags.length > 0 && <BlogTags tags={tags} class="mt-4" />}

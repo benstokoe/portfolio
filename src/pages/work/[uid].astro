@@ -19,7 +19,7 @@ const { name, description, role, technologies, image, imageAlt, url } = project.
     <a class="back-link" href="/work">← All work</a>
 
     <div class="mb-5 grid tablet:grid-cols-2 gap-8 page-head">
-      <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl font-bold text-primary">{name}</h1>
+      <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl font-bold text-ink-primary">{name}</h1>
 
       <dl class="gap-4 grid tablet:grid-cols-2">
         <div class="tablet:col-span-2">
@@ -42,7 +42,7 @@ const { name, description, role, technologies, image, imageAlt, url } = project.
             <div class="tablet:col-span-2">
               <dt class="metadata-label">Live site</dt>
               <dd>
-                <a class="link-arrow text-accent hover:text-primary" href={url} target="_blank" rel="noreferrer noopener">
+                <a class="link-arrow text-ink-accent hover:text-ink-primary" href={url} target="_blank" rel="noreferrer noopener">
                   {new URL(url).hostname.replace(/^www\./, "")}
                 </a>
               </dd>

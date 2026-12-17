@@ -11,20 +11,20 @@ const { Content } = await render(site);
 ---
 
 <div class="mt-10 laptop:w-3/5">
-  <h2 class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl font-bold text-primary">
+  <h2 class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl font-bold text-ink-primary">
     {contact.headingOne}
   </h2>
-  <h2 class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl font-bold text-secondary">
+  <h2 class="text-3xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl font-bold text-ink-secondary">
     {contact.headingTwo}
   </h2>
 
-  <div class="contact-copy opacity-80">
+  <div class="contact-copy text-ink-dim">
     <Content />
   </div>
 
   <a
     href={`mailto:${email}`}
-    class="link-arrow mb-6 text-3xl tablet:text-5xl font-bold hover:text-accent"
+    class="link-arrow mb-6 text-3xl tablet:text-5xl font-bold hover:text-ink-accent"
   >
     {email}
   </a>

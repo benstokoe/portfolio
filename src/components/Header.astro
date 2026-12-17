@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from "@/components/ThemeToggle.astro";
 import { getSite } from "@/lib/content";
 
 const { pathname } = Astro.url;
@@ -6,53 +7,57 @@ const site = await getSite();
 const { name, nav } = site.data;
 
 const hoverColour: Record<string, string> = {
-  primary: "hover:text-primary",
-  accent: "hover:text-accent",
-  secondary: "hover:text-secondary",
-  info: "hover:text-info",
+  primary: "hover:text-ink-primary",
+  accent: "hover:text-ink-accent",
+  secondary: "hover:text-ink-secondary",
+  info: "hover:text-ink-info",
 };
 const textColour: Record<string, string> = {
-  primary: "text-primary",
-  accent: "text-accent",
-  secondary: "text-secondary",
-  info: "text-info",
+  primary: "text-ink-primary",
+  accent: "text-ink-accent",
+  secondary: "text-ink-secondary",
+  info: "text-ink-info",
 };
 const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 ---
 
 <header class="tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
   <div class="container flex items-center justify-between my-2 tablet:hidden">
-    <a href="/" class="font-medium text-3xl text-primary">{name}.</a>
+    <a href="/" class="font-medium text-3xl text-ink-primary">{name}.</a>
 
-    <button
-      type="button"
-      id="mobile-nav-open"
-      class="mobile-nav-button text-xl bg-neutral text-white p-4 rounded-full"
-      aria-label="Open Menu"
-      aria-controls="mobile-nav"
-      aria-expanded="false"
-    >
-      <svg
-        stroke="currentColor"
-        fill="none"
-        stroke-width="2"
-        viewBox="0 0 24 24"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        height="1em"
-        width="1em"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
+    <div class="flex items-center gap-3">
+      <ThemeToggle />
+
+      <button
+        type="button"
+        id="mobile-nav-open"
+        class="mobile-nav-button text-xl bg-neutral text-neutral-content p-4 rounded-full"
+        aria-label="Open Menu"
+        aria-controls="mobile-nav"
+        aria-expanded="false"
       >
-        <line x1="3" y1="12" x2="21" y2="12"></line>
-        <line x1="3" y1="6" x2="21" y2="6"></line>
-        <line x1="3" y1="18" x2="21" y2="18"></line>
-      </svg>
-    </button>
+        <svg
+          stroke="currentColor"
+          fill="none"
+          stroke-width="2"
+          viewBox="0 0 24 24"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          height="1em"
+          width="1em"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
 
     <nav
       id="mobile-nav"
-      class="fixed top-0 z-50 bottom-0 w-screen bg-neutral"
+      class="fixed top-0 z-50 bottom-0 w-screen bg-base-300"
       data-open="false"
       aria-label="Menu"
       role="dialog"
@@ -62,7 +67,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       <button
         type="button"
         id="mobile-nav-close"
-        class="mobile-nav-button text-xl bg-base-100 text-white p-4 rounded-full absolute top-2 right-8"
+        class="mobile-nav-button text-xl bg-base-100 text-base-content border border-[color:var(--field-border)] p-4 rounded-full absolute top-2 right-8"
         aria-label="Close Menu"
       >
         <svg
@@ -96,13 +101,14 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
             </a>
           ))
         }
+        <ThemeToggle class="self-end mt-2" />
       </div>
     </nav>
   </div>
 
-  <div class="container hidden flex-row items-center justify-between text-white tablet:flex py-4">
-    <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-primary">{name}</a>
-    <div class="flex gap-6 text-2xl">
+  <div class="container hidden flex-row items-center justify-between text-base-content tablet:flex py-4">
+    <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-ink-primary">{name}</a>
+    <div class="flex items-center gap-6 text-2xl">
       {
         nav.map((link) => (
           <a
@@ -114,6 +120,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
           </a>
         ))
       }
+      <ThemeToggle />
     </div>
   </div>
 </header>

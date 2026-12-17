@@ -38,15 +38,15 @@ const { name, description, technologies, date, image, imageAlt } = project.data;
     </div>
   </div>
   <div class="mt-5 flex items-baseline justify-between gap-4">
-    <h2 class="card-title-arrow text-xl font-medium group-hover:text-primary transition-colors duration-150">
+    <h2 class="card-title-arrow text-xl font-medium group-hover:text-ink-primary transition-colors duration-150">
       {name}
     </h2>
-    {date && <p class="shrink-0 text-sm tabular-nums text-base-content/70">{format(date, "yyyy")}</p>}
+    {date && <p class="shrink-0 text-sm tabular-nums text-ink-dim">{format(date, "yyyy")}</p>}
   </div>
   <p class="mt-2">{description}</p>
 
   {technologies && (
-    <h3 class="mt-4 text-sm text-info group-hover:text-accent transition-colors duration-150">
+    <h3 class="mt-4 text-sm text-ink-info group-hover:text-ink-accent transition-colors duration-150">
       {technologies}
     </h3>
   )}
