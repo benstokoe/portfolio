@@ -1,15 +1,15 @@
 ---
-import { getEntry, render } from "astro:content";
+import { render } from "astro:content";
 import { format } from "date-fns";
 
 import BlogTags from "@/components/BlogTags.astro";
 import Layout from "@/layouts/Layout.astro";
-import { formatDate, getSite } from "@/lib/content";
+import { formatDate, getPost, getSite } from "@/lib/content";
 
 export const prerender = false;
 
 const { uid } = Astro.params;
-const post = uid ? await getEntry("blog", uid) : undefined;
+const post = uid ? await getPost(uid) : undefined;
 
 if (!post) {
   return new Response(null, { status: 404 });

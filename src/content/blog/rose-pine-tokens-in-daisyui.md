@@ -1,6 +1,6 @@
 ---
 title: "Rosé Pine tokens in daisyUI, and the class names Tailwind can't see"
-publishDate: "2026-12-11"
+publishDate: "2026-12-17"
 image: "../../assets/blog/rose-pine-tokens-in-daisyui-cover.jpg"
 imageAlt: "soft teal and purple glows on a dark background"
 tags:

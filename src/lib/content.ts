@@ -22,10 +22,20 @@ export const getProjectsByDate = async () =>
 export const getProjectsByOrder = async () =>
   (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 
+const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+
+export const isPublished = (post: { data: { publishDate: Date } }) =>
+  isoDay(post.data.publishDate) <= __PUBLISH_CUTOFF__;
+
 export const getPostsByDate = async () =>
-  (await getCollection("blog")).sort(
+  (await getCollection("blog", isPublished)).sort(
     (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
   );
+
+export const getPost = async (id: string) => {
+  const post = await getEntry("blog", id);
+  return post && isPublished(post) ? post : undefined;
+};
 
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
