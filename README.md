@@ -13,6 +13,12 @@ This is a pnpm project: `packageManager` pins pnpm 12 and Node 22.23.4+ is requi
 
 Everything except `/blog/[uid]` and `POST /api/contact` is prerendered at build time.
 
+## Scheduled blog posts
+
+A post is published when its `publishDate` (a date, compared in UTC) is on or before the date of the build. `astro.config.mjs` freezes that cutoff into the bundle as `__PUBLISH_CUTOFF__`, and `getPostsByDate` / `getPost` in `src/lib/content.ts` apply it, so a future-dated post is missing from `/blog`, the home page, `sitemap.xml` and the cards, and `/blog/<slug>` returns 404 until a build runs on or after its date. Use those helpers for any new blog query rather than calling `getCollection("blog")` directly.
+
+Nothing rebuilds the site by itself, so a post goes live on the first deploy after its date, not at midnight. For exact-day publication add a daily rebuild: a Cloudflare Cron Trigger on a small Worker that calls a Workers Builds deploy hook, or a scheduled GitHub Action that triggers the same hook. Not set up here.
+
 ## Commands
 
 - `pnpm dev` – Astro dev server
