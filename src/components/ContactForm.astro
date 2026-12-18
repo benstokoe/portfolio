@@ -27,6 +27,21 @@ const { email } = Astro.props;
   <div
     class="contact-summary"
     role="alert"
+    aria-labelledby="contact-notice-heading"
+    tabindex="-1"
+    data-contact-notice
+    hidden
+  >
+    <h3 id="contact-notice-heading" class="text-base font-bold text-ink-error">Message not sent</h3>
+    <p class="mt-2" data-contact-notice-message></p>
+    <p class="mt-2 text-ink-dim">
+      Prefer email? <a class="link-underline text-ink-info" href={`mailto:${email}`}>{email}</a>.
+    </p>
+  </div>
+
+  <div
+    class="contact-summary"
+    role="alert"
     aria-labelledby="contact-summary-heading"
     tabindex="-1"
     data-contact-summary
@@ -96,7 +111,7 @@ const { email } = Astro.props;
       <input id="contact-website" name="website" type="text" tabindex="-1" autocomplete="off" />
     </div>
 
-    <input type="hidden" name="startedAt" value="" data-contact-started />
+    <input type="hidden" name="elapsedMs" value="" data-contact-elapsed />
 
     <div class="flex flex-col gap-4 mob:flex-row mob:items-center mob:justify-between">
       <button class="contact-submit" type="submit" data-contact-submit>Send message</button>
