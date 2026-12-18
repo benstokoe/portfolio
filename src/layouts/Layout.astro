@@ -102,7 +102,10 @@ const structuredData = {
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={ogImageAlt} />
     <link rel="preload" href={alloUrl} as="font" type="font/woff2" crossorigin />
-    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+    />
     <script is:inline>
       document.documentElement.dataset.motion = "";
       window.setTimeout(() => {

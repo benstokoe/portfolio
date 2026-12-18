@@ -542,11 +542,11 @@ html[data-motion] [data-reveal][data-revealed] {
     var(--hero-glow-3) 62%,
     transparent 92%
   );
-  will-change: transform;
 }
 
 html[data-motion] .hero-glow {
   animation: glow-drift 14s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 html[data-motion] .hero-support a {
@@ -573,10 +573,6 @@ html[data-motion] [data-split][data-split-ready] .word > span {
 html[data-motion] [data-split][data-revealed] .word > span {
   transform: none;
   transition: transform 560ms var(--ease-out) calc(var(--w, 0) * 45ms);
-}
-
-.card-parallax {
-  will-change: auto;
 }
 
 .card-glow {
@@ -657,10 +653,6 @@ html[data-motion] [data-split][data-revealed] .word > span {
 
 [data-magnetic]:active {
   --mag-s: 0.96;
-}
-
-[data-magnetic]:active {
-  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(var(--mag-s, 1));
 }
 
 [data-magnetic].is-tracking {
@@ -796,8 +788,8 @@ html[data-motion] [data-split][data-revealed] .word > span {
     transform var(--duration-hover) var(--ease-out);
 }
 
-.theme-toggle[aria-pressed="true"] .theme-toggle-sun,
-.theme-toggle[aria-pressed="false"] .theme-toggle-moon {
+html[data-theme="rose-pine-dawn"] .theme-toggle-sun,
+html:not([data-theme="rose-pine-dawn"]) .theme-toggle-moon {
   opacity: 1;
   transform: none;
 }
