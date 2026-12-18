@@ -5,6 +5,7 @@ import {
   buildEmail,
   clientIp,
   type ContactErrors,
+  escapeHtml,
   isLikelyBot,
   readSubmission,
   recordSubmission,
@@ -15,6 +16,10 @@ import { getSite } from "@/lib/content";
 export const prerender = false;
 
 const HTML_TYPES = ["application/x-www-form-urlencoded", "multipart/form-data"];
+
+// 4000-char message plus name, email and envelope: 32 KB is comfortably above
+// any honest submission and well below anything worth buffering.
+const MAX_BODY_BYTES = 32 * 1024;
 
 const wantsJson = (request: Request) =>
   (request.headers.get("accept") ?? "").includes("application/json");
@@ -33,7 +38,7 @@ const shell = (title: string, heading: string, body: string) => `<!doctype html>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>${title} | Ben Stokoe</title>
+    <title>${escapeHtml(title)} | Ben Stokoe</title>
     <style>
       :root {
         color-scheme: dark;
@@ -86,7 +91,7 @@ const shell = (title: string, heading: string, body: string) => `<!doctype html>
   </head>
   <body>
     <main>
-      <h1>${heading}</h1>
+      <h1>${escapeHtml(heading)}</h1>
       ${body}
       <a class="back" href="/contact">Back to contact</a>
     </main>
@@ -102,31 +107,95 @@ const respond = async (request: Request, payload: Payload, status: number) => {
   }
 
   const { email } = (await getSite()).data;
+  const mailto = `<a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`;
 
   if (payload.ok) {
     return new Response(
       shell(
         "Message sent",
         "Message sent",
-        `<p>${payload.message}</p><p>I'll reply by email, usually within two working days.</p>`,
+        `<p>${escapeHtml(payload.message)}</p><p>I'll reply by email, usually within two working days.</p>`,
       ),
       { status, headers: { ...noStore, "content-type": "text/html; charset=utf-8" } },
     );
   }
 
   const list = Object.values(payload.errors ?? {})
-    .map((error) => `<li>${error}</li>`)
+    .map((error) => `<li>${escapeHtml(error)}</li>`)
     .join("");
 
   return new Response(
     shell(
       "Message not sent",
       "Message not sent",
-      `<p>${payload.message}</p>${list ? `<ul>${list}</ul>` : ""}
-      <p>You can also email me directly at <a href="mailto:${email}">${email}</a>.</p>`,
+      `<p>${escapeHtml(payload.message)}</p>${list ? `<ul>${list}</ul>` : ""}
+      <p>You can also email me directly at ${mailto}.</p>`,
     ),
     { status, headers: { ...noStore, "content-type": "text/html; charset=utf-8" } },
   );
+};
+
+/*
+ * Browsers always send Sec-Fetch-Site, and an Origin on a cross-site POST, so a
+ * same-origin visitor passes and another site's page does not. A direct request
+ * from curl or a test script sends neither header and is allowed through, which
+ * is how the contact route is exercised by hand.
+ */
+const isCrossSite = (request: Request) => {
+  const site = request.headers.get("sec-fetch-site");
+  if (site !== null && site !== "same-origin" && site !== "none") return true;
+
+  const origin = request.headers.get("origin");
+  if (origin !== null && origin !== new URL(request.url).origin) return true;
+
+  return false;
+};
+
+type FormRead = { ok: true; form: FormData } | { ok: false; status: 400 | 413 };
+
+/*
+ * request.formData() buffers whatever it is given, so the body is read here in
+ * capped chunks first. The content-length check turns away the common case
+ * before a byte is read; the running total catches a chunked upload.
+ */
+const readLimitedForm = async (request: Request): Promise<FormRead> => {
+  const declared = Number(request.headers.get("content-length") ?? "");
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) return { ok: false, status: 413 };
+
+  const body = request.body;
+  if (!body) return { ok: false, status: 400 };
+
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel().catch(() => undefined);
+      return { ok: false, status: 413 };
+    }
+    chunks.push(value);
+  }
+
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+
+  try {
+    const contentType = request.headers.get("content-type") ?? "";
+    return {
+      ok: true,
+      form: await new Response(bytes, { headers: { "content-type": contentType } }).formData(),
+    };
+  } catch {
+    return { ok: false, status: 400 };
+  }
 };
 
 export const GET: APIRoute = () =>
@@ -135,17 +204,30 @@ export const GET: APIRoute = () =>
 export const POST: APIRoute = async ({ request }) => {
   const { email } = (await getSite()).data;
 
-  const contentType = (request.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (isCrossSite(request)) {
+    return respond(request, { ok: false, message: "Cross-site form posts are not accepted." }, 403);
+  }
+
+  const contentType = (request.headers.get("content-type") ?? "")
+    .split(";")[0]
+    .trim()
+    .toLowerCase();
   if (!HTML_TYPES.includes(contentType)) {
     return respond(request, { ok: false, message: "Unsupported content type." }, 415);
   }
 
-  let form: FormData;
-  try {
-    form = await request.formData();
-  } catch {
-    return respond(request, { ok: false, message: "Could not read that form." }, 400);
+  const read = await readLimitedForm(request);
+  if (!read.ok) {
+    return read.status === 413
+      ? respond(
+          request,
+          { ok: false, message: "That form was too large to send. Please keep it under 32 KB." },
+          413,
+        )
+      : respond(request, { ok: false, message: "Could not read that form." }, 400);
   }
+
+  const form = read.form;
 
   if (isLikelyBot(form)) {
     console.warn("contact: submission dropped by spam checks");
@@ -169,7 +251,10 @@ export const POST: APIRoute = async ({ request }) => {
   if (!rate.allowed) {
     return respond(
       request,
-      { ok: false, message: "That's a few messages in a short space of time. Try again in ten minutes." },
+      {
+        ok: false,
+        message: "That's a few messages in a short space of time. Try again in ten minutes.",
+      },
       429,
     );
   }
@@ -179,12 +264,16 @@ export const POST: APIRoute = async ({ request }) => {
   const from = env?.CONTACT_FROM;
 
   if (!binding || !to || !from) {
-    console.warn("[contact] Email sending is not configured; payload was", {
+    // Field lengths only: the payload itself is the visitor's, and Workers logs
+    // are retained.
+    console.warn("[contact] Email sending is not configured; submission dropped", {
       to: to ?? null,
       from: from ?? null,
-      name: submission.name,
-      email: submission.email,
-      message: submission.message.slice(0, 200),
+      lengths: {
+        name: submission.name.length,
+        email: submission.email.length,
+        message: submission.message.length,
+      },
     });
 
     return respond(
