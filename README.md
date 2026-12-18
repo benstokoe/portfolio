@@ -15,7 +15,7 @@ Everything except `/blog/[uid]` and `POST /api/contact` is prerendered at build 
 
 ## Scheduled blog posts
 
-A post is published when its `publishDate` (a date, compared in UTC) is on or before the date of the build. `astro.config.mjs` freezes that cutoff into the bundle as `__PUBLISH_CUTOFF__`, and `getPostsByDate` / `getPost` in `src/lib/content.ts` apply it, so a future-dated post is missing from `/blog`, the home page, `sitemap.xml` and the cards, and `/blog/<slug>` returns 404 until a build runs on or after its date. Use those helpers for any new blog query rather than calling `getCollection("blog")` directly.
+A post is published when its `publishDate` (a date, compared in Europe/London — editor time) is on or before the date of the build. `astro.config.mjs` freezes that cutoff into the bundle as `__PUBLISH_CUTOFF__`, and `getPostsByDate` / `getPost` in `src/lib/content.ts` apply it, so a future-dated post is missing from `/blog`, the home page, `sitemap.xml` and the cards, and `/blog/<slug>` returns 404 until a build runs on or after its date. Use those helpers for any new blog query rather than calling `getCollection("blog")` directly.
 
 Nothing rebuilds the site by itself, so a post goes live on the first deploy after its date, not at midnight. For exact-day publication add a daily rebuild: a Cloudflare Cron Trigger on a small Worker that calls a Workers Builds deploy hook, or a scheduled GitHub Action that triggers the same hook. Not set up here.
 
@@ -153,4 +153,7 @@ pnpm build && pnpm exec wrangler deploy --dry-run   # prints modules, assets cou
 2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy`.
 3. The `EMAIL` binding and both `CONTACT_*` vars come from `wrangler.jsonc`, so a Worker created from the dashboard needs nothing added by hand.
 
-There are no secrets stored in the repository; nothing else needs to be configured.
+There are no secrets stored in the repository, but one build variable matters:
+
+- **`SITE_URL`** (for example `https://benstokoe.co.uk`) sets canonicals, `og:url`, the JSON-LD `@id`s, `sitemap.xml` and `robots.txt`. Without it the build falls back to the `workers.dev` origin and prints a loud warning; nothing points at the wrong host silently.
+- Set `REQUIRE_SITE_URL=1` alongside it to turn that warning into a failed build. Only do that once `SITE_URL` is set in Workers Builds, or deploys will stop.

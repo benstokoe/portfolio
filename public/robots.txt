@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://ben-stokoe-portfolio.benstokoe.workers.dev/sitemap.xml
