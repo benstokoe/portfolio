@@ -21,16 +21,22 @@ export interface ContactSubmission {
   message: string;
 }
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Quotes, angle brackets, commas, semicolons and backslashes are excluded from
+// both sides so a header-safe address cannot be rejected when it is routed.
+const emailPattern = /^[^\s@"'<>,;:\\]+@[^\s@"'<>,;:\\]+\.[^\s@"'<>,;:\\]{2,}$/;
 
 const singleLine = (value: FormDataEntryValue | null) =>
   typeof value === "string" ? value.replace(/[\r\n\t]+/g, " ").trim() : "";
 
-export const readSubmission = (form: FormData): ContactSubmission => ({
-  name: singleLine(form.get("name")),
-  email: singleLine(form.get("email")),
-  message: typeof form.get("message") === "string" ? (form.get("message") as string).trim() : "",
-});
+export const readSubmission = (form: FormData): ContactSubmission => {
+  const message = form.get("message");
+
+  return {
+    name: singleLine(form.get("name")),
+    email: singleLine(form.get("email")),
+    message: typeof message === "string" ? message.trim() : "",
+  };
+};
 
 export const validateSubmission = (submission: ContactSubmission) => {
   const errors: ContactErrors = {};
@@ -58,18 +64,23 @@ export const isLikelyBot = (form: FormData) => {
   const trap = form.get("website");
   if (typeof trap === "string" && trap.trim() !== "") return true;
 
-  const startedAt = Number(form.get("startedAt"));
-  if (!Number.isFinite(startedAt) || startedAt <= 0) return false;
+  // The page reports how long the form was open, measured with performance.now
+  // at submit minus page load, so a visitor's wall clock (or a skewed one) never
+  // decides this. It is a soft signal only: recordSubmission's sliding window is
+  // the limit that actually holds.
+  const elapsedMs = Number(form.get("elapsedMs"));
+  if (!Number.isFinite(elapsedMs) || elapsedMs <= 0) return false;
 
-  return Date.now() - startedAt < MIN_FILL_MS;
+  return elapsedMs < MIN_FILL_MS;
 };
 
-const escapeHtml = (text: string) =>
+export const escapeHtml = (text: string) =>
   text
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 
 const oneLine = (text: string) => text.replace(/[\r\n]+/g, " ");
 
@@ -122,35 +133,33 @@ export const clientIp = (request: Request) =>
   request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
   "local";
 
-interface Window {
-  windowStart: number;
-  count: number;
+interface RateBucket {
+  stamps: number[];
 }
 
-const windows = new Map<string, Window>();
+const buckets = new Map<string, RateBucket>();
 
-const pruneWindows = (now: number) => {
-  windows.forEach((window, key) => {
-    if (now - window.windowStart >= RATE_LIMIT.windowMs) windows.delete(key);
-  });
-};
-
-// Best effort: the counter lives in the Worker isolate, so limits are per
-// isolate rather than per account. Honeypot and timing checks cover the rest.
+// Best effort: the bucket lives in the Worker isolate, so limits are per isolate
+// rather than per account. Honeypot and timing checks cover the rest.
+//
+// A sliding window, not a fixed one: every timestamp older than the window is
+// dropped, so three at 09:59 and three at 10:00 still total six in ten minutes.
 export const recordSubmission = async (ip: string) => {
   const now = Date.now();
-  const windowStart = Math.floor(now / RATE_LIMIT.windowMs) * RATE_LIMIT.windowMs;
 
-  if (windows.size > 500) pruneWindows(now);
-
-  const key = await hashIp(ip);
-  const window = windows.get(key);
-
-  if (!window || window.windowStart !== windowStart) {
-    windows.set(key, { windowStart, count: 1 });
-    return { allowed: true };
+  if (buckets.size > 500) {
+    buckets.forEach((bucket, key) => {
+      bucket.stamps = bucket.stamps.filter((stamp) => now - stamp < RATE_LIMIT.windowMs);
+      if (bucket.stamps.length === 0) buckets.delete(key);
+    });
   }
 
-  window.count += 1;
-  return { allowed: window.count <= RATE_LIMIT.max };
+  const key = await hashIp(ip);
+  const stamps = (buckets.get(key)?.stamps ?? []).filter(
+    (stamp) => now - stamp < RATE_LIMIT.windowMs,
+  );
+  stamps.push(now);
+  buckets.set(key, { stamps });
+
+  return { allowed: stamps.length <= RATE_LIMIT.max };
 };

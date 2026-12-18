@@ -22,7 +22,16 @@ export const getProjectsByDate = async () =>
 export const getProjectsByOrder = async () =>
   (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 
-const isoDay = (date: Date) => date.toISOString().slice(0, 10);
+// Editor time is Europe/London, so compare London calendar days rather than UTC
+// ones: a build at 00:30 BST is still the previous day in UTC.
+const londonDay = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/London",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
+const isoDay = (date: Date) => londonDay.format(date);
 
 export const isPublished = (post: { data: { publishDate: Date } }) =>
   isoDay(post.data.publishDate) <= __PUBLISH_CUTOFF__;

@@ -3,6 +3,21 @@ const REVEAL_STAGGER_STEPS = 3;
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+let revealObserver: IntersectionObserver | null = null;
+let splitObserver: IntersectionObserver | null = null;
+
+/*
+ * Everything below is attached to document or window, so it has to survive
+ * ClientRouter navigations exactly once: observers are module-level and dropped
+ * on swap, and every listener is registered behind a one-shot guard.
+ */
+const disconnectObservers = () => {
+  revealObserver?.disconnect();
+  revealObserver = null;
+  splitObserver?.disconnect();
+  splitObserver = null;
+};
+
 const initReveals = () => {
   const pending = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]")).filter(
     (element) => !element.hasAttribute("data-revealed"),
@@ -19,20 +34,33 @@ const initReveals = () => {
     return;
   }
 
+  // Stagger by document order rather than the order entries arrive in a batch.
+  const order = new Map(pending.map((element, index) => [element, index]));
+  let remaining = pending.length;
+
+  revealObserver?.disconnect();
   const observer = new IntersectionObserver(
     (entries) => {
       entries
         .filter((entry) => entry.isIntersecting)
-        .forEach((entry, index) => {
-          const element = entry.target as HTMLElement;
+        .map((entry) => entry.target as HTMLElement)
+        .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0))
+        .forEach((element, index) => {
           const step = Math.min(index, REVEAL_STAGGER_STEPS);
           element.style.setProperty("--reveal-delay", `${step * REVEAL_STAGGER_MS}ms`);
           reveal(element);
           observer.unobserve(element);
+          remaining -= 1;
         });
+
+      if (remaining <= 0) {
+        observer.disconnect();
+        if (revealObserver === observer) revealObserver = null;
+      }
     },
     { rootMargin: "0px 0px -12% 0px" },
   );
+  revealObserver = observer;
 
   pending.forEach((element) => observer.observe(element));
 };
@@ -67,16 +95,27 @@ const initSplit = () => {
 
   if (reduced) return;
 
+  let remaining = headings.length;
+
+  splitObserver?.disconnect();
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         entry.target.setAttribute("data-revealed", "");
         observer.unobserve(entry.target);
+        remaining -= 1;
       });
+
+      if (remaining <= 0) {
+        observer.disconnect();
+        if (splitObserver === observer) splitObserver = null;
+      }
     },
     { rootMargin: "0px 0px -10% 0px" },
   );
+  splitObserver = observer;
+
   headings.forEach((heading) => observer.observe(heading));
 };
 
@@ -122,39 +161,83 @@ const initCardGlow = () => {
   });
 };
 
+/*
+ * One scroll listener for the whole document, not one per article visited.
+ * scrollHeight is read on resize and page load instead of inside the frame, so
+ * scrolling costs no layout.
+ */
+const progressBars = new Set<HTMLElement>();
+let progressFrame = 0;
+let progressBound = false;
+let documentHeight = 0;
+
+const measureDocument = () => {
+  documentHeight = document.documentElement.scrollHeight;
+};
+
+const updateProgress = () => {
+  progressFrame = 0;
+
+  if (documentHeight === 0) measureDocument();
+
+  const max = documentHeight - window.innerHeight;
+  const scale = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+
+  progressBars.forEach((bar) => {
+    if (!bar.isConnected) {
+      progressBars.delete(bar);
+      return;
+    }
+    bar.style.transform = `scaleX(${scale})`;
+  });
+};
+
+const onProgressScroll = () => {
+  if (!progressFrame) progressFrame = requestAnimationFrame(updateProgress);
+};
+
 const initReadProgress = () => {
   const bar = document.querySelector<HTMLElement>("[data-read-progress]");
-  if (!bar || prefersReducedMotion() || supportsScrollTimeline() || bar.dataset.progressReady)
-    return;
+  if (!bar || prefersReducedMotion() || supportsScrollTimeline()) return;
+
   bar.dataset.progressReady = "true";
+  progressBars.add(bar);
+  measureDocument();
+  updateProgress();
 
-  let frame = 0;
-  const update = () => {
-    frame = 0;
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(window.scrollY / max, 1) : 0})`;
-  };
+  if (progressBound) return;
+  progressBound = true;
 
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    },
-    { passive: true },
-  );
-  update();
+  window.addEventListener("scroll", onProgressScroll, { passive: true });
+  window.addEventListener("resize", measureDocument, { passive: true });
 };
 
 const initCounts = () => {
-  document.querySelectorAll<HTMLElement>("[data-count]").forEach((element) => {
-    if (element.dataset.countReady) return;
+  const pending = Array.from(document.querySelectorAll<HTMLElement>("[data-count]")).filter(
+    (element) => !element.dataset.countReady,
+  );
+
+  if (pending.length === 0 || prefersReducedMotion() || typeof IntersectionObserver === "undefined")
+    return;
+
+  const animated = pending.flatMap((element) => {
     element.dataset.countReady = "true";
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") return;
 
     const target = Number(element.textContent);
-    if (!Number.isFinite(target)) return;
+    if (!Number.isFinite(target)) return [];
+
     element.style.display = "inline-block";
-    element.style.minWidth = `${element.offsetWidth}px`;
+    return [{ element, target }];
+  });
+
+  if (animated.length === 0) return;
+
+  // Read every width before writing any of them back, so the loop settles in one
+  // layout instead of forcing a reflow per element.
+  const widths = animated.map(({ element }) => element.offsetWidth);
+
+  animated.forEach(({ element, target }, index) => {
+    element.style.minWidth = `${widths[index]}px`;
     element.style.textAlign = "right";
     element.style.fontVariantNumeric = "tabular-nums";
     element.textContent = "0";
@@ -179,13 +262,20 @@ const initCounts = () => {
   });
 };
 
+/*
+ * The drawer's own listeners live on elements that ClientRouter replaces, but
+ * Escape has to be caught on document. One listener, pointed at whichever nav is
+ * current.
+ */
+let closeCurrentNav: (() => void) | null = null;
+let navKeydownBound = false;
+
 const initMobileNav = () => {
   const nav = document.getElementById("mobile-nav");
   const openButton = document.getElementById("mobile-nav-open");
   const closeButton = document.getElementById("mobile-nav-close");
 
-  if (!nav || !openButton || openButton.dataset.navReady) return;
-  openButton.dataset.navReady = "true";
+  if (!nav || !openButton) return;
 
   const backdrop = [document.getElementById("main"), document.getElementById("site-footer")].filter(
     (element): element is HTMLElement => element !== null,
@@ -230,14 +320,31 @@ const initMobileNav = () => {
     }
   });
 
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || nav.dataset.open !== "true") return;
+  closeCurrentNav = () => {
+    if (!nav.isConnected || nav.dataset.open !== "true") return;
     setOpen(false);
     openButton.focus({ preventScroll: true });
-  });
+  };
+
+  if (!navKeydownBound) {
+    navKeydownBound = true;
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      closeCurrentNav?.();
+    });
+  }
 
   setOpen(false);
 };
+
+document.addEventListener("astro:before-swap", () => {
+  disconnectObservers();
+  progressBars.clear();
+  closeCurrentNav = null;
+  documentHeight = 0;
+});
+
+document.addEventListener("astro:page-load", measureDocument);
 
 export const initMotion = () => {
   document.documentElement.dataset.motion = "";

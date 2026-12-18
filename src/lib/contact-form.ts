@@ -15,6 +15,33 @@ const setStatus = (root: HTMLElement, message: string) => {
   if (status) status.textContent = message;
 };
 
+const clearNotice = (root: HTMLElement) => {
+  const notice = root.querySelector<HTMLElement>("[data-contact-notice]");
+  if (notice) notice.hidden = true;
+
+  const message = root.querySelector<HTMLElement>("[data-contact-notice-message]");
+  if (message) message.textContent = "";
+};
+
+/*
+ * Server failures with no field errors (429, 500, 503, a dropped connection)
+ * used to land only in the sr-only live region, so a sighted visitor saw the
+ * form reset with no result. The notice is the visible half; the live region
+ * still carries the announcement.
+ */
+const showNotice = (root: HTMLElement, message: string) => {
+  const notice = root.querySelector<HTMLElement>("[data-contact-notice]");
+  const body = root.querySelector<HTMLElement>("[data-contact-notice-message]");
+
+  if (body) body.textContent = message;
+  setStatus(root, message);
+
+  if (notice) {
+    notice.hidden = false;
+    notice.focus();
+  }
+};
+
 const clearErrors = (root: HTMLElement) => {
   root.querySelectorAll<HTMLElement>("[data-contact-summary]").forEach((summary) => {
     summary.hidden = true;
@@ -31,6 +58,8 @@ const clearErrors = (root: HTMLElement) => {
   root.querySelectorAll<HTMLElement>("[data-contact-field]").forEach((field) => {
     field.removeAttribute("aria-invalid");
   });
+
+  clearNotice(root);
 };
 
 const showErrors = (root: HTMLElement, errors: Record<string, string>) => {
@@ -86,16 +115,16 @@ const showErrors = (root: HTMLElement, errors: Record<string, string>) => {
 const init = () => {
   document.querySelectorAll<HTMLFormElement>("[data-contact-form-el]").forEach((form) => {
     if (form.dataset.contactReady) return;
-    form.dataset.contactReady = "true";
 
     const root = form.closest<HTMLElement>("[data-contact]");
     if (!root) return;
 
+    form.dataset.contactReady = "true";
+
     const submit = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
     const success = root.querySelector<HTMLElement>("[data-contact-success]");
-    const startedAt = form.querySelector<HTMLInputElement>("[data-contact-started]");
-
-    if (startedAt && !startedAt.value) startedAt.value = String(Date.now());
+    const elapsed = form.querySelector<HTMLInputElement>("[data-contact-elapsed]");
+    const openedAt = performance.now();
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -106,6 +135,7 @@ const init = () => {
       if (submit) submit.disabled = true;
       form.setAttribute("aria-busy", "true");
       setStatus(root, "Sending your message…");
+      if (elapsed) elapsed.value = String(Math.round(performance.now() - openedAt));
 
       try {
         const response = await fetch(form.action, {
@@ -118,7 +148,8 @@ const init = () => {
 
         if (response.ok && payload?.ok) {
           const message = root.querySelector<HTMLElement>("[data-contact-success-message]");
-          if (message) message.textContent = payload.message ?? "Thanks, your message is on its way.";
+          if (message)
+            message.textContent = payload.message ?? "Thanks, your message is on its way.";
 
           form.hidden = true;
           setStatus(root, "");
@@ -136,12 +167,12 @@ const init = () => {
           return;
         }
 
-        setStatus(
+        showNotice(
           root,
           payload?.message ?? "Something went wrong sending that. Please try again, or email me.",
         );
       } catch {
-        setStatus(root, "Couldn't reach the server. Check your connection, or email me instead.");
+        showNotice(root, "Couldn't reach the server. Check your connection, or email me instead.");
       } finally {
         form.dataset.contactPending = "false";
         form.removeAttribute("aria-busy");
