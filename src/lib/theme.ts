@@ -48,11 +48,19 @@ const applyTheme = (theme: Theme) => {
   });
 };
 
+/*
+ * The astro:after-swap and media-query listeners belong to document and window,
+ * and <html> is replaced on a ClientRouter navigation, so their once-only guard
+ * has to live in module scope or every navigation adds another listener.
+ */
+let documentBound = false;
+let systemBound = false;
+
 export const initTheme = () => {
   applyTheme(resolveTheme());
 
-  if (!document.documentElement.dataset.themeReady) {
-    document.documentElement.dataset.themeReady = "1";
+  if (!documentBound) {
+    documentBound = true;
     document.addEventListener("astro:after-swap", () => applyTheme(resolveTheme()));
   }
 
@@ -73,8 +81,8 @@ export const initTheme = () => {
 };
 
 export const watchSystemTheme = () => {
-  if (document.documentElement.dataset.themeListening) return;
-  document.documentElement.dataset.themeListening = "true";
+  if (systemBound) return;
+  systemBound = true;
 
   window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
     if (storedTheme() === null) applyTheme(systemTheme());
