@@ -10,17 +10,24 @@
     "enabled": true
   },
   // Contact form (POST /api/contact), sent with Cloudflare Email Routing.
-  // CONTACT_FROM must be an address on a zone in this account with Email Routing
-  // enabled. CONTACT_TO must be a verified destination address, and the same
-  // address has to be listed in allowed_destination_addresses below.
+  // Email Routing is live on benstokoe.co.uk (MX, SPF and DKIM in place), and
+  // benstokoe1@googlemail.com is a verified destination address there. A routing
+  // rule forwards mail@benstokoe.co.uk to that inbox, so replies to the form land
+  // in the same place as the messages themselves.
+  //
+  // CONTACT_FROM only has to be an address on the routed zone: sending needs the
+  // zone, not a mailbox or a routing rule, so website@benstokoe.co.uk is fine.
+  // CONTACT_TO must be a verified destination address, and the same address has to
+  // be listed in allowed_destination_addresses below, or sends fail with
+  // E_RECIPIENT_NOT_ALLOWED (a routing-rule address like mail@ is not a destination).
   "send_email": [
     {
       "name": "EMAIL",
-      "allowed_destination_addresses": ["mail@benstokoe.co.uk"]
+      "allowed_destination_addresses": ["benstokoe1@googlemail.com"]
     }
   ],
   "vars": {
     "CONTACT_FROM": "website@benstokoe.co.uk",
-    "CONTACT_TO": "mail@benstokoe.co.uk"
+    "CONTACT_TO": "benstokoe1@googlemail.com"
   }
 }
