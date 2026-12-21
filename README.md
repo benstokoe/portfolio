@@ -78,24 +78,30 @@ including both a plain-text and an HTML part. The form enhances with `fetch` whe
 available and falls back to a plain form post (the endpoint returns a small HTML result page) when
 it is not.
 
-### Who has to do what (Ben, in the Cloudflare dashboard)
+### What is configured
 
-1. **Have a zone in the same Cloudflare account as the Worker.** Email Routing can only send from
-   an address on a domain in your account, so a `workers.dev` sender is not possible. If
-   `benstokoe.co.uk` lives in this account, that zone is all you need.
-2. **Enable Email Routing on it:** **Compute → Email Service → Email Routing → Onboard Domain**,
-   pick the domain and let Cloudflare add the MX, SPF and DKIM records (5–15 minutes to resolve).
-3. **Add and verify a destination address:** **Email Routing → Destination Addresses**, enter the
-   inbox you want the messages in (`mail@benstokoe.co.uk` today), then open the verification email
-   Cloudflare sends and click **Verify email address**. Unverified destinations are rejected.
-4. **Set the sender** in `wrangler.jsonc`: `CONTACT_FROM` must be an address on the routed zone
-   (`website@benstokoe.co.uk` by default). No mailbox is needed to send from it, but add an Email
-   Routing rule for it if you want replies to that address to reach you.
-5. **Keep the binding allowlist in step** with `CONTACT_TO`: `allowed_destination_addresses` in the
-   `EMAIL` binding must list the same address, or sends fail with `E_RECIPIENT_NOT_ALLOWED`.
-6. **Deploy** (`pnpm deploy`, or a Workers Builds deploy): the binding and both vars come from
-   `wrangler.jsonc`, so nothing needs adding in the dashboard.
-7. **Check it:** submit the form on `/contact` once, then look for the message in the destination
+| Piece | Value |
+| --- | --- |
+| Routed zone | `benstokoe.co.uk`, Email Routing on (MX, SPF, DKIM created by Cloudflare) |
+| Verified destination | `benstokoe1@googlemail.com` |
+| Routing rule | `mail@benstokoe.co.uk` → `benstokoe1@googlemail.com`, so replies reach the same inbox |
+| Sender (`CONTACT_FROM`) | `website@benstokoe.co.uk` |
+| Recipient (`CONTACT_TO`) | `benstokoe1@googlemail.com` |
+| Binding allowlist | `allowed_destination_addresses: ["benstokoe1@googlemail.com"]` |
+
+The sender only has to sit on the routed zone. Sending does not need a mailbox, a routing rule or a
+verified destination for `website@benstokoe.co.uk` itself; the zone with Email Routing on is enough.
+Add a routing rule for it only if replies to that address should reach Ben.
+
+### Moving the destination to another inbox
+
+1. **Verify the new address:** **Email Routing → Destination Addresses**, add it, then open the
+   verification email Cloudflare sends and click **Verify email address**. Unverified destinations
+   are rejected.
+2. **Point the routing rule at it** if replies to `mail@benstokoe.co.uk` should follow.
+3. **Change two lines in `wrangler.jsonc` together:** `vars.CONTACT_TO` and the `EMAIL` binding's
+   `allowed_destination_addresses`. If they disagree, sends fail with `E_RECIPIENT_NOT_ALLOWED`.
+4. **Deploy and check:** submit the form on `/contact` once and look for the message in the new
    inbox. Errors are logged in **Workers → Logs** with their `E_*` code.
 
 ### Restrictions the docs put on this (Dec 2026)
