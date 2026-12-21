@@ -25,6 +25,30 @@ export interface ContactSubmission {
 // both sides so a header-safe address cannot be rejected when it is routed.
 const emailPattern = /^[^\s@"'<>,;:\\]+@[^\s@"'<>,;:\\]+\.[^\s@"'<>,;:\\]{2,}$/;
 
+// Must also be listed in the EMAIL binding's allowed_destination_addresses, and
+// the only address guaranteed to be verified, so parsing falls back to it.
+export const VERIFIED_DESTINATION = "benstokoe1@googlemail.com";
+
+// CONTACT_TO is a comma-separated list. Anything that is not a single address is
+// dropped, and an empty or wholly unusable value fails closed to the one verified
+// destination rather than sending nowhere.
+export const parseRecipients = (value: string | undefined | null): string[] => {
+  const seen = new Set<string>();
+  const recipients: string[] = [];
+
+  for (const entry of (value ?? "").split(/[,\s]+/)) {
+    if (!emailPattern.test(entry)) continue;
+
+    const key = entry.toLowerCase();
+    if (seen.has(key)) continue;
+
+    seen.add(key);
+    recipients.push(entry);
+  }
+
+  return recipients.length > 0 ? recipients : [VERIFIED_DESTINATION];
+};
+
 const singleLine = (value: FormDataEntryValue | null) =>
   typeof value === "string" ? value.replace(/[\r\n\t]+/g, " ").trim() : "";
 

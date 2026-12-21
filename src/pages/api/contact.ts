@@ -7,6 +7,7 @@ import {
   type ContactErrors,
   escapeHtml,
   isLikelyBot,
+  parseRecipients,
   readSubmission,
   recordSubmission,
   validateSubmission,
@@ -260,14 +261,14 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const binding = env?.EMAIL;
-  const to = env?.CONTACT_TO;
   const from = env?.CONTACT_FROM;
+  const recipients = parseRecipients(env?.CONTACT_TO);
 
-  if (!binding || !to || !from) {
+  if (!binding || !from) {
     // Field lengths only: the payload itself is the visitor's, and Workers logs
     // are retained.
     console.warn("[contact] Email sending is not configured; submission dropped", {
-      to: to ?? null,
+      recipients: recipients.length,
       from: from ?? null,
       lengths: {
         name: submission.name.length,
@@ -286,24 +287,8 @@ export const POST: APIRoute = async ({ request }) => {
     );
   }
 
-  try {
-    const { subject, text, html } = buildEmail(submission);
-    const result = await binding.send({
-      to,
-      from,
-      replyTo: { email: submission.email, name: submission.name },
-      subject,
-      text,
-      html,
-    });
-
-    console.warn("contact: message sent", { messageId: result.messageId });
-    return respond(request, { ok: true, message: "Thanks, your message is on its way." }, 200);
-  } catch (error) {
-    const code = error instanceof Error && "code" in error ? String(error.code) : "unknown";
-    console.error("contact: send failed", code, error instanceof Error ? error.message : error);
-
-    return respond(
+  const failed = () =>
+    respond(
       request,
       {
         ok: false,
@@ -311,5 +296,54 @@ export const POST: APIRoute = async ({ request }) => {
       },
       500,
     );
+
+  try {
+    const { subject, text, html } = buildEmail(submission);
+    const message = {
+      from,
+      replyTo: { email: submission.email, name: submission.name },
+      subject,
+      text,
+      html,
+    };
+
+    // One message per recipient rather than a single send with an array, so an
+    // unverified destination fails only its own delivery instead of the whole
+    // submission. The request succeeds only when every send does.
+    const results = await Promise.allSettled(
+      recipients.map((recipient) => binding.send({ ...message, to: recipient })),
+    );
+
+    const failures = results.flatMap((result, index) =>
+      result.status === "rejected"
+        ? [
+            {
+              index,
+              code:
+                result.reason instanceof Error && "code" in result.reason
+                  ? String(result.reason.code)
+                  : "unknown",
+            },
+          ]
+        : [],
+    );
+
+    if (failures.length > 0) {
+      // Recipient indexes and error codes only: addresses never reach the log.
+      console.error("contact: send failed", { recipients: recipients.length, failures });
+      return failed();
+    }
+
+    console.warn("contact: message sent", {
+      messages: results.length,
+      messageIds: results.flatMap((result) =>
+        result.status === "fulfilled" ? [result.value.messageId] : [],
+      ),
+    });
+    return respond(request, { ok: true, message: "Thanks, your message is on its way." }, 200);
+  } catch (error) {
+    const code = error instanceof Error && "code" in error ? String(error.code) : "unknown";
+    console.error("contact: send failed", code, error instanceof Error ? error.message : error);
+    return failed();
   }
 };

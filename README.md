@@ -83,11 +83,23 @@ it is not.
 | Piece | Value |
 | --- | --- |
 | Routed zone | `benstokoe.co.uk`, Email Routing on (MX, SPF, DKIM created by Cloudflare) |
-| Verified destination | `benstokoe1@googlemail.com` |
+| Verified destinations | `benstokoe1@googlemail.com`, `mail@benstokoe.co.uk` |
 | Routing rule | `mail@benstokoe.co.uk` → `benstokoe1@googlemail.com`, so replies reach the same inbox |
 | Sender (`CONTACT_FROM`) | `website@benstokoe.co.uk` |
-| Recipient (`CONTACT_TO`) | `benstokoe1@googlemail.com` |
-| Binding allowlist | `allowed_destination_addresses: ["benstokoe1@googlemail.com"]` |
+| Recipients (`CONTACT_TO`) | `benstokoe1@googlemail.com,mail@benstokoe.co.uk` |
+| Binding allowlist | `allowed_destination_addresses: ["benstokoe1@googlemail.com", "mail@benstokoe.co.uk"]` |
+
+Both recipients have to be verified destination addresses: a routing rule on `mail@benstokoe.co.uk`
+does not count, the address has to be added under **Email Routing → Destination Addresses** and
+verified from the email Cloudflare sends. Until then, sends to it fail with
+`E_RECIPIENT_NOT_ALLOWED`.
+
+`CONTACT_TO` is a comma-separated list, and the route sends one message per recipient rather than
+one message with several recipients: an unverified or rejected address then loses only its own copy.
+The form reports success only when every send succeeds; a partial failure logs the failing
+recipient's index and error code (never the address) and shows the visitor the usual failure panel
+with the `mailto:` fallback, so the message may already have arrived in the other inbox. Invalid
+entries are dropped, and an empty `CONTACT_TO` falls back to `benstokoe1@googlemail.com`.
 
 The sender only has to sit on the routed zone. Sending does not need a mailbox, a routing rule or a
 verified destination for `website@benstokoe.co.uk` itself; the zone with Email Routing on is enough.
@@ -109,7 +121,7 @@ Add a routing rule for it only if replies to that address should reach Ben.
 - The sender must be an address on a domain in this account with Email Routing (or Email Sending)
   enabled. The Worker itself runs fine on `workers.dev`; only the sender is tied to the zone.
 - On the Workers Free plan sends are limited to **verified destination addresses** in the account —
-  which is what this form does, to one address, and those sends do not count toward daily limits.
+  which is what this form does, to two addresses, and those sends do not count toward daily limits.
   Sending to anyone else needs a Workers Paid plan plus an onboarded Email Sending domain
   (`E_RECIPIENT_PLAN_RESTRICTED` otherwise).
 - Per-account daily limits (`E_DAILY_LIMIT_EXCEEDED`), 50 recipients per message, 25 MiB per message.
@@ -122,9 +134,10 @@ Add a routing rule for it only if replies to that address should reach Ben.
 and nothing is delivered. To send real mail from a local Worker, add `"remote": true` to the
 `EMAIL` binding or run `wrangler dev --remote` (needs `pnpm exec wrangler login`).
 
-When `EMAIL`, `CONTACT_FROM` or `CONTACT_TO` is missing — a plain `astro dev`, or a preview without
-the binding — the route logs the payload, returns a 503 with a message naming the fallback email and
-keeps the page's `mailto:` link visible. Nothing throws.
+When `EMAIL` or `CONTACT_FROM` is missing — a plain `astro dev`, or a preview without the binding —
+the route logs the payload, returns a 503 with a message naming the fallback email and keeps the
+page's `mailto:` link visible. Nothing throws. A missing or empty `CONTACT_TO` is not fatal: it falls
+back to `benstokoe1@googlemail.com`.
 
 ### Limits on the endpoint itself
 
@@ -157,7 +170,7 @@ pnpm build && pnpm exec wrangler deploy --dry-run   # prints modules, assets cou
 
 1. In the Cloudflare dashboard go to **Workers & Pages → Create → Workers → Connect to Git**, and pick this repository.
 2. Build command: `pnpm build`. Deploy command: `pnpm exec wrangler deploy`.
-3. The `EMAIL` binding and both `CONTACT_*` vars come from `wrangler.jsonc`, so a Worker created from the dashboard needs nothing added by hand.
+3. The `EMAIL` binding and both `CONTACT_*` vars come from `wrangler.jsonc`, so a Worker created from the dashboard needs nothing added by hand. Both destinations must be verified on the account before a deploy sends to them.
 
 There are no secrets stored in the repository, but one build variable matters:
 

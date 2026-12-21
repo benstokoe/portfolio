@@ -10,24 +10,31 @@
     "enabled": true
   },
   // Contact form (POST /api/contact), sent with Cloudflare Email Routing.
-  // Email Routing is live on benstokoe.co.uk (MX, SPF and DKIM in place), and
-  // benstokoe1@googlemail.com is a verified destination address there. A routing
-  // rule forwards mail@benstokoe.co.uk to that inbox, so replies to the form land
-  // in the same place as the messages themselves.
+  // Email Routing is live on benstokoe.co.uk (MX, SPF and DKIM in place). Both
+  // recipients below must be verified destination addresses on the account:
+  // benstokoe1@googlemail.com already is, and mail@benstokoe.co.uk is being
+  // verified. A routing rule forwards mail@benstokoe.co.uk to the Gmail and is
+  // not a substitute for that verification: routing rules do not make an address
+  // a destination.
   //
   // CONTACT_FROM only has to be an address on the routed zone: sending needs the
   // zone, not a mailbox or a routing rule, so website@benstokoe.co.uk is fine.
-  // CONTACT_TO must be a verified destination address, and the same address has to
-  // be listed in allowed_destination_addresses below, or sends fail with
-  // E_RECIPIENT_NOT_ALLOWED (a routing-rule address like mail@ is not a destination).
+  // CONTACT_TO is a comma-separated list; the route sends one message per
+  // recipient so an unverified address fails only its own delivery. Every address
+  // in CONTACT_TO must also appear in allowed_destination_addresses below, or its
+  // send fails with E_RECIPIENT_NOT_ALLOWED. An empty CONTACT_TO falls back to
+  // benstokoe1@googlemail.com.
   "send_email": [
     {
       "name": "EMAIL",
-      "allowed_destination_addresses": ["benstokoe1@googlemail.com"]
+      "allowed_destination_addresses": [
+        "benstokoe1@googlemail.com",
+        "mail@benstokoe.co.uk"
+      ]
     }
   ],
   "vars": {
     "CONTACT_FROM": "website@benstokoe.co.uk",
-    "CONTACT_TO": "benstokoe1@googlemail.com"
+    "CONTACT_TO": "benstokoe1@googlemail.com,mail@benstokoe.co.uk"
   }
 }
