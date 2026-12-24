@@ -45,9 +45,10 @@ const { class: className = "" } = Astro.props;
   (() => {
     const button = document.currentScript?.previousElementSibling;
     if (!button || !button.hasAttribute("data-theme-toggle")) return;
+    const theme = document.documentElement.dataset.theme;
     button.setAttribute(
       "aria-pressed",
-      String(document.documentElement.dataset.theme === "rose-pine-dawn"),
+      String(theme === "rose-pine-dawn" || theme === "catppuccin-latte"),
     );
   })();
 </script>

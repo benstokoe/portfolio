@@ -61,21 +61,51 @@ const structuredData = {
     <script is:inline>
       (() => {
         const root = document.documentElement;
-        const readStored = () => {
+        const read = (key) => {
           try {
-            return window.localStorage.getItem("theme");
+            return window.localStorage.getItem(key);
           } catch {
             return null;
           }
         };
-        const stored = readStored();
+        const write = (key, value) => {
+          try {
+            window.localStorage.setItem(key, value);
+          } catch {
+            // Private mode or storage disabled: the choice just does not persist.
+          }
+        };
+        const isPalette = (value) => value === "rose-pine" || value === "catppuccin";
+        const queryPalette = new URLSearchParams(window.location.search).get("palette");
+        let palette = read("palette");
+        if (isPalette(queryPalette)) {
+          palette = queryPalette;
+          write("palette", palette);
+        }
+        if (!isPalette(palette)) palette = "rose-pine";
+        const stored = read("theme");
         const light =
           stored === "light" ||
           (stored !== "dark" && window.matchMedia("(prefers-color-scheme: light)").matches);
-        root.dataset.theme = light ? "rose-pine-dawn" : "rose-pine";
+        const theme =
+          palette === "catppuccin"
+            ? light
+              ? "catppuccin-latte"
+              : "catppuccin-mocha"
+            : light
+              ? "rose-pine-dawn"
+              : "rose-pine";
+        root.dataset.palette = palette;
+        root.dataset.theme = theme;
         root.style.colorScheme = light ? "light" : "dark";
+        const themeColors = {
+          "rose-pine": "#191724",
+          "rose-pine-dawn": "#faf4ed",
+          "catppuccin-mocha": "#1e1e2e",
+          "catppuccin-latte": "#eff1f5",
+        };
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", light ? "#faf4ed" : "#191724");
+        if (meta) meta.setAttribute("content", themeColors[theme]);
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />

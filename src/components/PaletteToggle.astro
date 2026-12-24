@@ -1,0 +1,31 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<button
+  type="button"
+  class={`palette-toggle ${className}`}
+  data-palette-toggle
+  aria-pressed="false"
+  aria-label="Switch to Catppuccin palette"
+  title="Switch to Catppuccin palette"
+>
+  <span class="palette-toggle-dots" aria-hidden="true">
+    <i></i><i></i><i></i><i></i>
+  </span>
+</button>
+<script is:inline>
+  (() => {
+    const button = document.currentScript?.previousElementSibling;
+    if (!button || !button.hasAttribute("data-palette-toggle")) return;
+    const catppuccin = document.documentElement.dataset.palette === "catppuccin";
+    const target = catppuccin ? "Rosé Pine" : "Catppuccin";
+    button.setAttribute("aria-pressed", String(catppuccin));
+    button.setAttribute("aria-label", `Switch to ${target} palette`);
+    button.setAttribute("title", `Switch to ${target} palette`);
+  })();
+</script>

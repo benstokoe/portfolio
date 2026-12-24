@@ -3,10 +3,41 @@ import { visit } from "unist-util-visit";
 
 const darkTheme = "rose-pine";
 const lightTheme = "rose-pine-dawn";
+const catppuccinDarkTheme = "catppuccin-mocha";
+const catppuccinLightTheme = "catppuccin-latte";
 
 const darkCodeBackground = "#1f1d2e";
 const lightCodeBackground = "#fffaf3";
+const catppuccinDarkCodeBackground = "#181825";
+const catppuccinLightCodeBackground = "#e6e9ef";
 const minimumContrast = 4.5;
+
+const themeSpecs = [
+  {
+    suffix: "rose-pine",
+    source: "rose",
+    mode: "dark",
+    background: darkCodeBackground,
+  },
+  {
+    suffix: "rose-pine-dawn",
+    source: "rose",
+    mode: "light",
+    background: lightCodeBackground,
+  },
+  {
+    suffix: "catppuccin-mocha",
+    source: "catppuccin",
+    mode: "dark",
+    background: catppuccinDarkCodeBackground,
+  },
+  {
+    suffix: "catppuccin-latte",
+    source: "catppuccin",
+    mode: "light",
+    background: catppuccinLightCodeBackground,
+  },
+];
 
 const escapeHtml = (text) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -98,19 +129,22 @@ const themeFontWeight = (t, suffix) => {
   return (t.fontStyle ?? 0) & 2 ? "bold" : null;
 };
 
-const styleValue = (token, background, suffix) => {
-  const parts = [`--token-${suffix}:${readable(themeColour(token, suffix), background)}`];
-  if (themeFontStyle(token, suffix)) parts.push(`--token-${suffix}-style:italic`);
-  if (themeFontWeight(token, suffix)) parts.push(`--token-${suffix}-weight:bold`);
+const styleValue = (token, { suffix, mode, background }) => {
+  const parts = [
+    `--token-${suffix}:${readable(themeColour(token, mode), background)}`,
+  ];
+  if (themeFontStyle(token, mode)) parts.push(`--token-${suffix}-style:italic`);
+  if (themeFontWeight(token, mode)) parts.push(`--token-${suffix}-weight:bold`);
   return parts.join(";");
 };
 
-const token = (t) =>
-  `<span class="code-token" style="${styleValue(t, darkCodeBackground, "dark")};${styleValue(
-    t,
-    lightCodeBackground,
-    "light",
-  )}">${escapeHtml(t.content)}</span>`;
+const token = (roseToken, catppuccinToken) => {
+  const sources = { rose: roseToken, catppuccin: catppuccinToken };
+  const style = themeSpecs
+    .map((spec) => styleValue(sources[spec.source], spec))
+    .join(";");
+  return `<span class="code-token" style="${style}">${escapeHtml(roseToken.content)}</span>`;
+};
 
 const tabBar = (title) =>
   `<div class="code-tabbar"><span class="code-tab">${escapeHtml(title)}</span></div>`;
@@ -119,7 +153,7 @@ let highlighterPromise;
 
 const getHighlighter = () =>
   (highlighterPromise ??= createHighlighter({
-    themes: [darkTheme, lightTheme],
+    themes: [darkTheme, lightTheme, catppuccinDarkTheme, catppuccinLightTheme],
     langs: ["javascript", "js", "css", "html", "jsx", "ts", "tsx", "json", "bash", "text"],
   }));
 
@@ -133,16 +167,23 @@ export default function remarkCodeBlocks() {
     for (const { node, index, parent } of nodes) {
       const lang = highlighter.getLoadedLanguages().includes(node.lang) ? node.lang : "text";
       const title = /title="([^"]*)"/.exec(node.meta ?? "")?.[1];
-      const { tokens } = highlighter.codeToTokens(node.value, {
+      const { tokens: roseTokens } = highlighter.codeToTokens(node.value, {
         lang,
         themes: { light: lightTheme, dark: darkTheme },
       });
-      const width = String(tokens.length).length;
-      const lines = tokens
-        .map(
-          (line, i) =>
-            `<div class="code-line"><span class="code-line-number" style="width:${width}ch">${i + 1}</span>${line.map(token).join("")}<br></div>`,
-        )
+      const { tokens: catppuccinTokens } = highlighter.codeToTokens(node.value, {
+        lang,
+        themes: { light: catppuccinLightTheme, dark: catppuccinDarkTheme },
+      });
+      const width = String(roseTokens.length).length;
+      const lines = roseTokens
+        .map((line, i) => {
+          const catppuccinLine = catppuccinTokens[i] ?? line;
+          const spans = line
+            .map((roseToken, j) => token(roseToken, catppuccinLine[j] ?? roseToken))
+            .join("");
+          return `<div class="code-line"><span class="code-line-number" style="width:${width}ch">${i + 1}</span>${spans}<br></div>`;
+        })
         .join("");
 
       parent.children[index] = {

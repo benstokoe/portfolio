@@ -122,6 +122,103 @@
   --toggle-hover-bg: #f2e9e1;
 }
 
+/*
+ * Catppuccin (Mocha dark, Latte light). Raw Mocha accents all clear 4.5:1 on
+ * the dark base. Latte's raw accents are pale on #eff1f5 (2.1–4.8:1), so the
+ * text tokens and the daisyUI accent tokens are deepened in OKLCH (hue and
+ * chroma kept) until they clear 4.5:1 on base-100, base-200 and base-300.
+ * Raw Latte accents still drive glows and the progress bar.
+ */
+[data-theme="catppuccin-mocha"] {
+  color-scheme: dark;
+  --ink: #cdd6f4;
+  --ink-dim: #a6adc8;
+  --ink-primary: #cba6f7;
+  --ink-secondary: #f5c2e7;
+  --ink-accent: #94e2d5;
+  --ink-info: #f9e2af;
+  --ink-error: #f38ba8;
+  --focus-ring: #cba6f7;
+  --skip-link-bg: #cba6f7;
+  --skip-link-fg: #1e1e2e;
+  --ink-on-accent: #1e1e2e;
+  --selection-bg: rgb(203 166 247 / 0.28);
+  --selection-fg: #cdd6f4;
+  --scrollbar-thumb: #585b70;
+  --scrollbar-track: #1e1e2e;
+  --field-bg: #313244;
+  --field-bg-focus: #45475a;
+  --field-text: #cdd6f4;
+  --field-border: #7f849c;
+  --field-border-hover: #9399b2;
+  --field-border-focus: #cba6f7;
+  --error-border: rgb(243 139 168 / 0.45);
+  --error-bg: rgb(243 139 168 / 0.08);
+  --success-border: rgb(166 227 161 / 0.35);
+  --success-bg: rgb(166 227 161 / 0.06);
+  --hero-glow-1: rgb(203 166 247 / 0.2);
+  --hero-glow-2: rgb(245 194 231 / 0.12);
+  --hero-glow-3: rgb(137 180 250 / 0.06);
+  --card-glow: rgb(203 166 247 / 0.28);
+  --progress-1: #cba6f7;
+  --progress-2: #f5c2e7;
+  --progress-3: #94e2d5;
+  --code-bg: #181825;
+  --code-fg: #cdd6f4;
+  --code-border: #313244;
+  --code-bar-bg: #11111b;
+  --code-tab-bg: #181825;
+  --code-tab-fg: #cba6f7;
+  --code-tab-border: #313244;
+  --code-line-number: #9399b2;
+  --toggle-hover-bg: #313244;
+}
+
+[data-theme="catppuccin-latte"] {
+  color-scheme: light;
+  --ink: #4c4f69;
+  --ink-dim: #555870;
+  --ink-primary: #781fdb;
+  --ink-secondary: #992980;
+  --ink-accent: #006269;
+  --ink-info: #8e4300;
+  --ink-error: #b50022;
+  --focus-ring: #781fdb;
+  --skip-link-bg: #781fdb;
+  --skip-link-fg: #eff1f5;
+  --ink-on-accent: #eff1f5;
+  --selection-bg: rgb(136 57 239 / 0.22);
+  --selection-fg: #4c4f69;
+  --scrollbar-thumb: #bcc0cc;
+  --scrollbar-track: #eff1f5;
+  --field-bg: #ffffff;
+  --field-bg-focus: #ffffff;
+  --field-text: #4c4f69;
+  --field-border: #7c7f93;
+  --field-border-hover: #6c6f85;
+  --field-border-focus: #781fdb;
+  --error-border: rgb(181 0 34 / 0.5);
+  --error-bg: rgb(181 0 34 / 0.09);
+  --success-border: rgb(0 103 0 / 0.45);
+  --success-bg: rgb(0 103 0 / 0.07);
+  --hero-glow-1: rgb(136 57 239 / 0.14);
+  --hero-glow-2: rgb(234 118 203 / 0.12);
+  --hero-glow-3: rgb(23 146 153 / 0.06);
+  --card-glow: rgb(136 57 239 / 0.14);
+  --progress-1: #8839ef;
+  --progress-2: #ea76cb;
+  --progress-3: #179299;
+  --code-bg: #e6e9ef;
+  --code-fg: #4c4f69;
+  --code-border: #ccd0da;
+  --code-bar-bg: #dce0e8;
+  --code-tab-bg: #e6e9ef;
+  --code-tab-fg: #781fdb;
+  --code-tab-border: #ccd0da;
+  --code-line-number: #5c5f77;
+  --toggle-hover-bg: #dce0e8;
+}
+
 ::selection {
   background-color: var(--selection-bg);
   color: var(--selection-fg);
@@ -265,19 +362,32 @@ html.nav-open body {
 }
 
 .code-token {
-  color: var(--token-dark);
-  font-style: var(--token-dark-style, normal);
-  font-weight: var(--token-dark-weight, inherit);
+  color: var(--token-rose-pine);
+  font-style: var(--token-rose-pine-style, normal);
+  font-weight: var(--token-rose-pine-weight, inherit);
 }
 
-[data-theme="rose-pine-dawn"] .code-block ::selection {
+[data-theme="rose-pine-dawn"] .code-block ::selection,
+[data-theme="catppuccin-latte"] .code-block ::selection {
   background-color: var(--selection-bg);
 }
 
 [data-theme="rose-pine-dawn"] .code-token {
-  color: var(--token-light);
-  font-style: var(--token-light-style, normal);
-  font-weight: var(--token-light-weight, inherit);
+  color: var(--token-rose-pine-dawn);
+  font-style: var(--token-rose-pine-dawn-style, normal);
+  font-weight: var(--token-rose-pine-dawn-weight, inherit);
+}
+
+[data-theme="catppuccin-mocha"] .code-token {
+  color: var(--token-catppuccin-mocha);
+  font-style: var(--token-catppuccin-mocha-style, normal);
+  font-weight: var(--token-catppuccin-mocha-weight, inherit);
+}
+
+[data-theme="catppuccin-latte"] .code-token {
+  color: var(--token-catppuccin-latte);
+  font-style: var(--token-catppuccin-latte-style, normal);
+  font-weight: var(--token-catppuccin-latte-weight, inherit);
 }
 
 .rich-text p {
@@ -789,9 +899,79 @@ html[data-motion] [data-split][data-revealed] .word > span {
 }
 
 html[data-theme="rose-pine-dawn"] .theme-toggle-sun,
-html:not([data-theme="rose-pine-dawn"]) .theme-toggle-moon {
+html[data-theme="catppuccin-latte"] .theme-toggle-sun,
+html:not([data-theme="rose-pine-dawn"]):not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   opacity: 1;
   transform: none;
+}
+
+/* Palette toggle (Catppuccin preview) */
+
+.palette-toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--field-border);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink-dim);
+  transition:
+    color var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    background-color var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.palette-toggle:hover {
+  border-color: var(--field-border-hover);
+  background-color: var(--toggle-hover-bg);
+  color: var(--ink);
+}
+
+.palette-toggle:active {
+  transform: scale(0.94);
+}
+
+.palette-toggle-dots {
+  display: grid;
+  grid-template-columns: repeat(2, 0.42rem);
+  gap: 0.18rem;
+}
+
+.palette-toggle-dots i {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background-color: var(--dot);
+}
+
+.palette-toggle-dots i:nth-child(1) {
+  --dot: var(--ink-primary);
+}
+
+.palette-toggle-dots i:nth-child(2) {
+  --dot: var(--ink-secondary);
+}
+
+.palette-toggle-dots i:nth-child(3) {
+  --dot: var(--ink-accent);
+}
+
+.palette-toggle-dots i:nth-child(4) {
+  --dot: var(--ink-info);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .palette-toggle {
+    transition-duration: 1ms;
+  }
+
+  .palette-toggle:active {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
