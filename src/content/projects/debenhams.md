@@ -1,5 +1,6 @@
 ---
 name: "Debenhams"
+metaTitle: "Debenhams: Next.js storefront | Ben Stokoe"
 description: "Brand new website for the Debenhams brand under Boohoo, built with the latest technologies."
 role: "Full Stack Software Engineer"
 technologies: "React, Next.js, GraphQL, Apollo, Commerce Tools"

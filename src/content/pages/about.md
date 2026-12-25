@@ -1,5 +1,6 @@
 ---
 title: About
+metaTitle: "About Ben Stokoe, senior web developer in London"
 colour: secondary
 metaDescription: "About Ben Stokoe, a freelance senior front-end developer in London working with React and Next.js."
 techStats:

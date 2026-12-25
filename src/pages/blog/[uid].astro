@@ -4,7 +4,16 @@ import { format } from "date-fns";
 
 import BlogTags from "@/components/BlogTags.astro";
 import Layout from "@/layouts/Layout.astro";
-import { formatDate, getPost, getSite } from "@/lib/content";
+import {
+  formatDate,
+  getAdjacentPosts,
+  getPost,
+  getRelatedProjects,
+  getSite,
+  postDescription,
+  projectSlug,
+} from "@/lib/content";
+import { blogPosting, breadcrumbList } from "@/lib/schema";
 
 export const prerender = false;
 
@@ -16,18 +25,31 @@ if (!post) {
 }
 
 const site = await getSite();
-const { title, publishDate, tags, metaDescription } = post.data;
-const excerpt = (post.body ?? "")
-  .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-  .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-  .replace(/[#*_`>]/g, "")
-  .replace(/\s+/g, " ")
-  .trim();
-const description = metaDescription ?? (excerpt.length > 155 ? `${excerpt.slice(0, 152).trimEnd()}…` : excerpt);
+const { title, publishDate, tags, metaTitle } = post.data;
+const description = postDescription(post);
 const { Content } = await render(post);
+
+const canonical = Astro.site ? new URL(`/blog/${post.id}`, Astro.site).href : `/blog/${post.id}`;
+const schema = Astro.site
+  ? [
+      blogPosting(Astro.site, canonical, post, description),
+      breadcrumbList(Astro.site, canonical, [
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: title, path: `/blog/${post.id}` },
+      ]),
+    ]
+  : [];
+const relatedProjects = await getRelatedProjects(tags);
+const { newer, older } = await getAdjacentPosts(post.id);
 ---
 
-<Layout title={`${title} | Blog | ${site.data.name}`} description={description} type="article">
+<Layout
+  title={`${metaTitle ?? title} | Blog | ${site.data.name}`}
+  description={description}
+  type="article"
+  schema={schema}
+>
   <div class="read-progress" data-read-progress aria-hidden="true"></div>
   <div class="mt-10 laptop:mt-20">
     <a class="back-link" href="/blog">← All posts</a>
@@ -52,5 +74,44 @@ const { Content } = await render(post);
     </div>
 
     {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
+
+    {
+      relatedProjects.length > 0 && (
+        <section class="mt-16" aria-labelledby="related-work">
+          <h2 id="related-work" class="text-2xl font-semibold text-secondary">
+            Related work
+          </h2>
+          <ul class="mt-4 flex flex-col gap-2 text-xl">
+            {relatedProjects.map((project) => (
+              <li>
+                <a
+                  class="link-arrow text-ink-accent hover:text-ink-primary"
+                  href={`/work/${projectSlug(project)}`}
+                >
+                  {project.data.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      (newer || older) && (
+        <nav class="mt-16 flex flex-wrap gap-x-10 gap-y-4" aria-label="More posts">
+          {newer && (
+            <a class="back-link" href={`/blog/${newer.id}`}>
+              ← Newer: {newer.data.title}
+            </a>
+          )}
+          {older && (
+            <a class="back-link" href={`/blog/${older.id}`}>
+              Older: {older.data.title} →
+            </a>
+          )}
+        </nav>
+      )
+    }
   </div>
 </Layout>

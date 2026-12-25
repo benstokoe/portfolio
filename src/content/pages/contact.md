@@ -1,5 +1,6 @@
 ---
 title: Contact
+metaTitle: "Contact Ben Stokoe | Contract front-end work"
 colour: info
 metaDescription: Send Ben Stokoe a message about contract or freelance web development work, or email mail@benstokoe.co.uk directly.
 ---

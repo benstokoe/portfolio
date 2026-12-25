@@ -48,6 +48,55 @@ export const getPost = async (id: string) => {
   return post && isPublished(post) ? post : undefined;
 };
 
+export const postDescription = (post: {
+  data: { metaDescription?: string };
+  body?: string;
+}) => {
+  if (post.data.metaDescription) return post.data.metaDescription;
+  const excerpt = (post.body ?? "")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/[#*_`>]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return excerpt.length > 155 ? `${excerpt.slice(0, 152).trimEnd()}…` : excerpt;
+};
+
+const sharedTechnologies = (a: string[], b: string[]) => {
+  const keys = new Set(b.map((value) => value.trim().toLowerCase()));
+  return a.filter((value) => keys.has(value.trim().toLowerCase())).length;
+};
+
+export const getRelatedProjects = async (tags: string[], limit = 4) => {
+  if (tags.length === 0) return [];
+  const projects = await getProjectsByOrder();
+  return projects
+    .map((project, order) => ({
+      project,
+      order,
+      shared: sharedTechnologies(tags, project.data.technologies.split(",")),
+    }))
+    .filter(({ shared }) => shared > 0)
+    .sort((a, b) => b.shared - a.shared || a.order - b.order)
+    .slice(0, limit)
+    .map(({ project }) => project);
+};
+
+export const getRelatedPosts = async (technologies: string, limit = 3) => {
+  const techs = technologies.split(",");
+  const posts = await getPostsByDate();
+  return posts.filter((post) => sharedTechnologies(techs, post.data.tags) > 0).slice(0, limit);
+};
+
+export const getAdjacentPosts = async (id: string) => {
+  const posts = await getPostsByDate();
+  const index = posts.findIndex((post) => post.id === id);
+  return {
+    newer: index > 0 ? posts[index - 1] : undefined,
+    older: index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined,
+  };
+};
+
 const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 

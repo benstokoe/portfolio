@@ -1,5 +1,6 @@
 ---
 name: "Laura Ashley"
+metaTitle: "Laura Ashley: site replatform | Ben Stokoe"
 description: "Leading the replatforming of Laura Ashley to a new Oracle cloud based system."
 role: "Lead Frontend Developer"
 technologies: "React, Knockout"

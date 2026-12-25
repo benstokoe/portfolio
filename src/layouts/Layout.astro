@@ -13,15 +13,18 @@ interface Props {
   description?: string;
   type?: "website" | "article";
   robots?: string;
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, type = "website", robots = "index, follow" } = Astro.props;
+const { title, description, type = "website", robots = "index, follow", schema = [] } = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonical = Astro.site ? new URL(pathname, Astro.site).href : pathname;
 const ogImage = Astro.site ? new URL("/og-image.png", Astro.site).href : "/og-image.png";
 const ogImageAlt = "Ben Stokoe, senior web developer, London";
 const isContact = pathname === "/contact";
 const indexable = !robots.includes("noindex");
+
+const rssUrl = Astro.site ? new URL("/rss.xml", Astro.site).href : "/rss.xml";
 
 const site = await getSite();
 const homeUrl = Astro.site ? new URL("/", Astro.site).href : "/";
@@ -47,6 +50,7 @@ const structuredData = {
       inLanguage: "en",
       publisher: { "@id": personId },
     },
+    ...schema,
   ],
 };
 ---
@@ -85,6 +89,7 @@ const structuredData = {
     {description && <meta name="description" content={description} />}
     <meta name="author" content="Ben Stokoe" />
     {indexable && <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="Ben Stokoe | Blog" href={rssUrl} />
     <meta name="robots" content={robots} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content="Ben Stokoe" />

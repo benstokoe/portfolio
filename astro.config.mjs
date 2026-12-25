@@ -1,6 +1,7 @@
 import cloudflare from "@astrojs/cloudflare";
 import { defineConfig } from "astro/config";
 
+import rehypeImagePriority from "./src/lib/rehype-image-priority.mjs";
 import remarkCodeBlocks from "./src/lib/remark-code-blocks.mjs";
 
 /*
@@ -51,5 +52,6 @@ export default defineConfig({
     syntaxHighlight: false,
     smartypants: false,
     remarkPlugins: [remarkCodeBlocks],
+    rehypePlugins: [rehypeImagePriority],
   },
 });
