@@ -21,105 +21,105 @@
 }
 
 /*
- * Theme tokens. `:root` carries Rosé Pine (dark, the default); the Dawn block
- * below overrides every one of them. Nothing outside this file should name a
- * colour: components ask for a token and the token flips.
+ * Theme tokens. `:root` and `[data-theme="catppuccin-mocha"]` carry Catppuccin
+ * Mocha (dark, the default); the Latte block below overrides every one of
+ * them. Nothing outside this file should name a colour: components ask for a
+ * token and the token flips.
  *
- * `--ink-*` are the text-safe tints of the palette. Dawn's raw accents
- * (iris #907aa9, rose #d7827e, foam #56949f, gold #ea9d34, love #b4637a)
- * measure 2.0–3.8:1 on cream, so the text tints are those hues deepened in
- * OKLCH (hue and chroma kept, lightness lowered) until they clear 4.5:1 on
- * both base-100 and base-200. The raw accents still drive fills, glows and
- * the progress bar.
+ * `--ink-*` are the text-safe tints of the palette. Latte's raw accents
+ * (mauve #8839ef, pink #ea76cb, teal #179299, yellow #df8e1d, green #40a02b,
+ * red #d20f39) measure 2.1–4.8:1 on #eff1f5, so the text tints and the daisyUI
+ * accent tokens are those hues deepened in OKLCH (hue and chroma kept,
+ * lightness lowered) until they clear 4.5:1 on base-100 and base-200. The raw
+ * accents still drive glows and the progress bar.
  */
-:root {
+:root,
+[data-theme="catppuccin-mocha"] {
   color-scheme: dark;
-  --ink: #e0def4;
-  --ink-dim: #a8a2b6;
-  --ink-primary: #c4a7e7;
-  --ink-secondary: #ebbcba;
-  --ink-accent: #9ccfd8;
-  --ink-info: #f6c177;
-  --ink-error: #eb6f92;
-  --focus-ring: #c4a7e7;
-  --skip-link-bg: #c4a7e7;
-  --skip-link-fg: #191724;
-  --ink-on-accent: #191724;
-  --selection-bg: rgb(196 167 231 / 0.28);
-  --selection-fg: #e0def4;
-  --scrollbar-thumb: #3e3a52;
-  --scrollbar-track: #191724;
-  --field-bg: #1f1d2e;
-  --field-bg-focus: #26233a;
-  --field-text: #e0def4;
-  --field-border: #3e3a52;
-  --field-border-hover: #565167;
-  --field-border-focus: #c4a7e7;
-  --error-border: rgb(235 111 146 / 0.45);
-  --error-bg: rgb(235 111 146 / 0.08);
-  --success-border: rgb(156 207 216 / 0.35);
-  --success-bg: rgb(156 207 216 / 0.06);
-  --hero-glow-1: rgb(196 167 231 / 0.2);
-  --hero-glow-2: rgb(212 172 214 / 0.12);
-  --hero-glow-3: rgb(235 188 186 / 0.05);
-  --card-glow: rgb(196 167 231 / 0.28);
-  --progress-1: #c4a7e7;
-  --progress-2: #ebbcba;
-  --progress-3: #9ccfd8;
-  --code-bg: #1f1d2e;
-  --code-fg: #e0def4;
-  --code-border: #26233a;
-  --code-bar-bg: #191724;
-  --code-tab-bg: #1f1d2e;
-  --code-tab-fg: #c4a7e7;
-  --code-tab-border: #26233a;
-  --code-line-number: #9893a5;
-  --toggle-hover-bg: #26233a;
+  --ink: #cdd6f4;
+  --ink-dim: #a6adc8;
+  --ink-primary: #cba6f7;
+  --ink-secondary: #f5c2e7;
+  --ink-accent: #94e2d5;
+  --ink-info: #f9e2af;
+  --ink-error: #f38ba8;
+  --focus-ring: #cba6f7;
+  --skip-link-bg: #cba6f7;
+  --skip-link-fg: #1e1e2e;
+  --ink-on-accent: #1e1e2e;
+  --selection-bg: rgb(203 166 247 / 0.28);
+  --selection-fg: #cdd6f4;
+  --scrollbar-thumb: #585b70;
+  --scrollbar-track: #1e1e2e;
+  --field-bg: #313244;
+  --field-bg-focus: #45475a;
+  --field-text: #cdd6f4;
+  --field-border: #7f849c;
+  --field-border-hover: #9399b2;
+  --field-border-focus: #cba6f7;
+  --error-border: rgb(243 139 168 / 0.45);
+  --error-bg: rgb(243 139 168 / 0.08);
+  --success-border: rgb(166 227 161 / 0.35);
+  --success-bg: rgb(166 227 161 / 0.06);
+  --hero-glow-1: rgb(203 166 247 / 0.2);
+  --hero-glow-2: rgb(245 194 231 / 0.12);
+  --hero-glow-3: rgb(137 180 250 / 0.06);
+  --card-glow: rgb(203 166 247 / 0.28);
+  --progress-1: #cba6f7;
+  --progress-2: #f5c2e7;
+  --progress-3: #94e2d5;
+  --code-bg: #181825;
+  --code-fg: #cdd6f4;
+  --code-bar-bg: #11111b;
+  --code-tab-bg: #181825;
+  --code-tab-fg: #cba6f7;
+  --code-tab-border: #313244;
+  --code-line-number: #9399b2;
+  --toggle-hover-bg: #313244;
 }
 
-[data-theme="rose-pine-dawn"] {
+[data-theme="catppuccin-latte"] {
   color-scheme: light;
-  --ink: #575279;
-  --ink-dim: #686380;
-  --ink-primary: #7c6794;
-  --ink-secondary: #a85855;
-  --ink-accent: #3a7883;
-  --ink-info: #a65e00;
-  --ink-error: #a6576e;
-  --focus-ring: #907aa9;
-  --skip-link-bg: #7c6794;
-  --skip-link-fg: #faf4ed;
-  --ink-on-accent: #faf4ed;
-  --selection-bg: rgb(144 122 169 / 0.22);
-  --selection-fg: #3f3a5c;
-  --scrollbar-thumb: #cdbfb2;
-  --scrollbar-track: #f2e9e1;
-  --field-bg: #fffaf3;
-  --field-bg-focus: #fffdf9;
-  --field-text: #575279;
-  --field-border: #8a8179;
-  --field-border-hover: #6f675f;
-  --field-border-focus: #7c6794;
-  --error-border: rgb(180 99 122 / 0.5);
-  --error-bg: rgb(180 99 122 / 0.09);
-  --success-border: rgb(40 105 131 / 0.45);
-  --success-bg: rgb(40 105 131 / 0.07);
-  --hero-glow-1: rgb(144 122 169 / 0.16);
-  --hero-glow-2: rgb(215 176 168 / 0.14);
-  --hero-glow-3: rgb(215 130 126 / 0.07);
-  --card-glow: rgb(144 122 169 / 0.14);
-  --progress-1: #907aa9;
-  --progress-2: #d7827e;
-  --progress-3: #56949f;
-  --code-bg: #fffaf3;
-  --code-fg: #575279;
-  --code-border: #f2e9e1;
-  --code-bar-bg: #faf4ed;
-  --code-tab-bg: #fffaf3;
-  --code-tab-fg: #7c6794;
-  --code-tab-border: #f2e9e1;
-  --code-line-number: #686380;
-  --toggle-hover-bg: #f2e9e1;
+  --ink: #4c4f69;
+  --ink-dim: #555870;
+  --ink-primary: #781fdb;
+  --ink-secondary: #992980;
+  --ink-accent: #006269;
+  --ink-info: #8e4300;
+  --ink-error: #b50022;
+  --focus-ring: #781fdb;
+  --skip-link-bg: #781fdb;
+  --skip-link-fg: #eff1f5;
+  --ink-on-accent: #eff1f5;
+  --selection-bg: rgb(136 57 239 / 0.22);
+  --selection-fg: #4c4f69;
+  --scrollbar-thumb: #bcc0cc;
+  --scrollbar-track: #eff1f5;
+  --field-bg: #ffffff;
+  --field-bg-focus: #ffffff;
+  --field-text: #4c4f69;
+  --field-border: #7c7f93;
+  --field-border-hover: #6c6f85;
+  --field-border-focus: #781fdb;
+  --error-border: rgb(181 0 34 / 0.5);
+  --error-bg: rgb(181 0 34 / 0.09);
+  --success-border: rgb(0 103 0 / 0.45);
+  --success-bg: rgb(0 103 0 / 0.07);
+  --hero-glow-1: rgb(136 57 239 / 0.14);
+  --hero-glow-2: rgb(234 118 203 / 0.12);
+  --hero-glow-3: rgb(23 146 153 / 0.06);
+  --card-glow: rgb(136 57 239 / 0.14);
+  --progress-1: #8839ef;
+  --progress-2: #ea76cb;
+  --progress-3: #179299;
+  --code-bg: #e6e9ef;
+  --code-fg: #4c4f69;
+  --code-bar-bg: #dce0e8;
+  --code-tab-bg: #e6e9ef;
+  --code-tab-fg: #781fdb;
+  --code-tab-border: #ccd0da;
+  --code-line-number: #5c5f77;
+  --toggle-hover-bg: #dce0e8;
 }
 
 ::selection {
@@ -270,11 +270,11 @@ html.nav-open body {
   font-weight: var(--token-dark-weight, inherit);
 }
 
-[data-theme="rose-pine-dawn"] .code-block ::selection {
+[data-theme="catppuccin-latte"] .code-block ::selection {
   background-color: var(--selection-bg);
 }
 
-[data-theme="rose-pine-dawn"] .code-token {
+[data-theme="catppuccin-latte"] .code-token {
   color: var(--token-light);
   font-style: var(--token-light-style, normal);
   font-weight: var(--token-light-weight, inherit);
@@ -300,7 +300,7 @@ html.nav-open body {
   font-weight: 600;
   max-width: var(--measure);
   text-wrap: balance;
-  @apply text-secondary;
+  @apply text-ink-secondary;
 }
 
 .rich-text strong {
@@ -312,7 +312,7 @@ html.nav-open body {
 }
 
 .rich-text a:hover {
-  @apply text-primary;
+  @apply text-ink-primary;
 }
 
 .rich-text img {
@@ -333,7 +333,7 @@ html.nav-open body {
 
 .rich-text-hero em {
   font-style: normal;
-  @apply text-accent;
+  @apply text-ink-accent;
 }
 
 /* Motion */
@@ -635,7 +635,21 @@ html[data-motion] [data-split][data-revealed] .word > span {
 
 .logo-link {
   filter: grayscale(1);
-  transition: filter var(--duration-hover) ease;
+  transition:
+    filter var(--duration-hover) ease,
+    opacity var(--duration-hover) ease;
+}
+
+/* The client logos are white marks drawn for a dark background; on Latte they
+   invert so they do not vanish into the cream page. */
+[data-theme="catppuccin-latte"] .logo-link {
+  filter: grayscale(1) invert(1);
+  opacity: 0.8;
+}
+
+[data-theme="catppuccin-latte"] .logo-link:hover {
+  filter: grayscale(1) invert(1);
+  opacity: 1;
 }
 
 .btn-arrow::after,
@@ -795,8 +809,8 @@ html[data-motion] [data-split][data-revealed] .word > span {
     transform var(--duration-hover) var(--ease-out);
 }
 
-html[data-theme="rose-pine-dawn"] .theme-toggle-sun,
-html:not([data-theme="rose-pine-dawn"]) .theme-toggle-moon {
+html[data-theme="catppuccin-latte"] .theme-toggle-sun,
+html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   opacity: 1;
   transform: none;
 }

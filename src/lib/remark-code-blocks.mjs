@@ -1,11 +1,11 @@
 import { createHighlighter } from "shiki";
 import { visit } from "unist-util-visit";
 
-const darkTheme = "rose-pine";
-const lightTheme = "rose-pine-dawn";
+const darkTheme = "catppuccin-mocha";
+const lightTheme = "catppuccin-latte";
 
-const darkCodeBackground = "#1f1d2e";
-const lightCodeBackground = "#fffaf3";
+const darkCodeBackground = "#181825";
+const lightCodeBackground = "#e6e9ef";
 const minimumContrast = 4.5;
 
 const escapeHtml = (text) =>
@@ -55,20 +55,13 @@ const fromOklab = ([L, a, b]) => {
 };
 
 /*
- * Shiki's Rosé Pine themes are built for reading code in a full editor, not for
- * WCAG: Dawn's gold strings land at 2.2:1 on cream and the dark theme's pine
- * keywords at 3.2:1 on the surface. Nudge only the failing colours, in OKLCH
- * with hue and chroma kept, until they clear 4.5:1 on the block background.
+ * Shiki's Catppuccin themes are built for reading code in a full editor, not
+ * for WCAG: Latte's pale syntax colours land under 4.5:1 on the code surface.
+ * Nudge only the failing colours, in OKLCH with hue and chroma kept, until
+ * they clear 4.5:1 on the block background.
  */
-const paletteSwaps = new Map([["#31748f", "#9ccfd8"]]);
-
 const readable = (colour, background) => {
   if (!colour) return colour;
-
-  // Rosé Pine's own guidance is to read `pine` as `foam` on the dark surface;
-  // the site has always drawn it that way, so keep it.
-  const swapped = luminance(background) < 0.18 ? paletteSwaps.get(colour.toLowerCase()) : undefined;
-  if (swapped) return swapped;
 
   if (contrast(colour, background) >= minimumContrast) return colour;
   const [L, a, b] = toOklab(colour);

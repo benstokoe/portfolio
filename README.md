@@ -31,8 +31,9 @@ Nothing rebuilds the site by itself, so a post goes live on the first deploy aft
 
 ## Theming
 
-Two daisyUI themes, both Rosé Pine: `rose-pine` (dark, the default) and `rose-pine-dawn`
-(light). The theme lives in `data-theme` on `<html>`; there is no build-time choice.
+One palette, Catppuccin, in two modes: `catppuccin-mocha` (dark, the default) and
+`catppuccin-latte` (light). The theme lives in `data-theme` on `<html>`; there is no build-time
+choice.
 
 - **First visit** follows `prefers-color-scheme`. An inline script in the `<head>` of
   `src/layouts/Layout.astro` picks the theme and sets `data-theme`, `color-scheme` and the
@@ -46,29 +47,31 @@ Two daisyUI themes, both Rosé Pine: `rose-pine` (dark, the default) and `rose-p
   and the re-apply on `astro:after-swap` — Astro's ClientRouter rewrites `<html>` attributes on
   navigation and would otherwise drop the theme, which is why the stored choice is the source
   of truth there.
-- **Tokens** are in `src/styles/globals.css`: a `:root` block for Rosé Pine (dark) and a
-  `[data-theme="rose-pine-dawn"]` block that overrides every one of them. Components use those
-  variables, never a literal colour. Text uses `--ink-*` (exposed as `text-ink-primary`,
-  `text-ink-secondary`, `text-ink-accent`, `text-ink-info`, `text-ink-error`, `text-ink-dim`)
-  while fills, borders and glows use the daisyUI palette (`bg-primary`, `bg-base-300`, …).
-  Dawn's raw accents measure 2.0–3.8:1 on cream, so the `--ink-*` values are those hues
-  deepened in OKLCH (hue and chroma kept) until they clear 4.5:1; the raw palette still drives
-  the hero glow, card glow and reading-progress bar.
+- **Tokens** are in `src/styles/globals.css`: a `:root` / `[data-theme="catppuccin-mocha"]`
+  block for Mocha and a `[data-theme="catppuccin-latte"]` block that overrides every one of
+  them. Components use those variables, never a literal colour. Text uses `--ink-*` (exposed as
+  `text-ink-primary`, `text-ink-secondary`, `text-ink-accent`, `text-ink-info`,
+  `text-ink-error`, `text-ink-dim`) while fills, borders and glows use the daisyUI palette
+  (`bg-primary`, `bg-base-300`, …). Latte's raw accents measure 2.1–4.8:1 on `#eff1f5`, so the
+  `--ink-*` values and the Latte daisyUI accent tokens are those hues deepened in OKLCH (hue and
+  chroma kept) until they clear 4.5:1; the raw palette still drives the hero glow, card glow and
+  reading-progress bar.
 - **Code blocks** (`src/lib/remark-code-blocks.mjs`) render once with both themes' token
-  colours as `--token-dark` / `--token-light` custom properties from shiki's `rose-pine` and
-  `rose-pine-dawn`, and CSS picks one. Token colours that fall under 4.5:1 on the block
-  background are nudged in OKLCH too, which is why Rosé Pine's comments read at AA instead of
-  3.2:1.
+  colours as `--token-dark` / `--token-light` custom properties from shiki's
+  `catppuccin-mocha` and `catppuccin-latte`, and CSS picks one. Token colours that fall under
+  4.5:1 on the block background are nudged in OKLCH too.
+- **Client logos** are white marks drawn for a dark background; on Latte they are filtered to
+  black silhouettes so they stay visible on the cream page.
 - `public/site.webmanifest` has a single `theme_color`, so the installed-app tint stays the
-  dark `#191724` regardless of the visitor's choice; browsers only take a manifest colour at
+  dark `#1e1e2e` regardless of the visitor's choice; browsers only take a manifest colour at
   install time, and the live `theme-color` meta is what follows the theme.
 
-Adding a third theme means a daisyUI entry in `tailwind.config.cjs`, a token block in
-`globals.css`, and a branch in the `Layout.astro` head script and `src/lib/theme.ts`.
+Changing the palette means a daisyUI entry in `tailwind.config.cjs`, a token block in
+`globals.css`, and matching strings in the `Layout.astro` head script and `src/lib/theme.ts`.
 
 ## Social card
 
-`public/og-image.png` is generated, not hand-drawn: `design/og-image.html` is the source (Allo from `src/assets/fonts`, Rosé Pine palette, name + role + host), and `scripts/og-image.mjs` serves the repo over a throwaway localhost port, screenshots the page at exactly 1200×630 with a local headless Chrome and writes the PNG. The script uses `CHROME_PATH`, then a Playwright Chromium from the ms-playwright cache, then system Chrome. Edit the HTML, run `pnpm og:image`, commit the PNG.
+`public/og-image.png` is generated, not hand-drawn: `design/og-image.html` is the source (Allo from `src/assets/fonts`, Catppuccin Mocha palette, name + role + host), and `scripts/og-image.mjs` serves the repo over a throwaway localhost port, screenshots the page at exactly 1200×630 with a local headless Chrome and writes the PNG. The script uses `CHROME_PATH`, then a Playwright Chromium from the ms-playwright cache, then system Chrome. Edit the HTML, run `pnpm og:image`, commit the PNG.
 
 ## Contact form (Cloudflare Email Routing)
 
