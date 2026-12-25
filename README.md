@@ -19,6 +19,68 @@ A post is published when its `publishDate` (a date, compared in Europe/London �
 
 Nothing rebuilds the site by itself, so a post goes live on the first deploy after its date, not at midnight. For exact-day publication add a daily rebuild: a Cloudflare Cron Trigger on a small Worker that calls a Workers Builds deploy hook, or a scheduled GitHub Action that triggers the same hook. Not set up here.
 
+## Availability line
+
+The "Available for contract work" line on the home page hero and on `/contact` comes from
+`availability.headline` and `availability.detail` in the frontmatter of
+`src/content/pages/home.md` and `src/content/pages/contact.md`. Edit those fields to change the
+wording; removing the `availability` block from a page hides that line there.
+
+## RSS feed
+
+`/rss.xml` is generated at build time by `src/pages/rss.xml.ts` from the blog collection via
+`getPostsByDate`, so it follows the same scheduled-post cutoff as `/blog` and `sitemap.xml`
+(published posts only, newest first) and uses absolute `https://benstokoe.co.uk` URLs. Each item
+carries `postDescription` plus a link, and `Layout.astro` advertises the feed with
+`<link rel="alternate" type="application/rss+xml">`.
+
+## Security headers and CSP
+
+- `public/_headers` sets HSTS (max-age 31536000, no `includeSubDomains`),
+  `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy:
+  strict-origin-when-cross-origin` and `Permissions-Policy: camera=(), microphone=(),
+  geolocation=()` on static assets (the Workers assets layer applies `_headers` to prerendered
+  HTML, feeds, sitemap and images).
+- `src/middleware.ts` applies the same security headers to Worker-rendered responses (the blog
+  post route, `/api/contact`) and, for SSR HTML that carries a CSP header, hashes the inline
+  scripts in the response body and appends them to `script-src`.
+- `security.csp` in `astro.config.mjs` turns on Astro's built-in hashed CSP: `script-src 'self'`
+  plus hashes for every inline script (theme init, motion fallback, JSON-LD, theme toggle), and
+  `style-src 'self' 'unsafe-inline'` because Astro and the motion helpers emit inline style
+  attributes. Prerendered pages get this as a `<meta http-equiv="content-security-policy">`;
+  Astro's built-in hashing does not cover authored inline scripts, so `cspInlineScriptHashes` in
+  `astro.config.mjs` hashes the emitted inline scripts at build time and appends their hashes to
+  the meta tag. If you add an `is:inline` script or change the JSON-LD, the next build rehashes it.
+- Clickjacking protection comes from `X-Frame-Options: DENY` in the headers above, since browsers
+  ignore a `frame-ancestors` directive delivered in a meta CSP.
+
+## Search Console and indexing
+
+The site ships a sitemap (`/sitemap.xml` with `lastmod` dates derived from post publish dates,
+project dates, and the newest content date for `/`, `/blog` and `/work`), a `robots.txt` pointing
+at it, and the RSS feed. No verification code is committed; add Ben's own code from Search Console
+when verifying:
+
+### Google Search Console — DNS TXT (recommended, covers apex and www)
+
+1. Open <https://search.google.com/search-console> → **Add property** → **Domain** → enter
+   `benstokoe.co.uk`.
+2. Copy the `google-site-verification=...` TXT value shown.
+3. In Cloudflare → `benstokoe.co.uk` → **DNS → Records → Add record**: Type `TXT`, Name `@`,
+   Content = the value (no quotes in the Cloudflare UI), TTL Auto. Save.
+4. Return to Search Console and click **Verify**. Then **Sitemaps** → enter `sitemap.xml` → Submit.
+
+### Google Search Console — HTML tag (alternative, per-URL property)
+
+1. **Add property** → **URL prefix** → `https://benstokoe.co.uk/`.
+2. Choose **HTML tag** and copy the `<meta name="google-site-verification" content="..." />` tag.
+3. Paste that tag into the `<head>` of `src/layouts/Layout.astro` (next to the other meta tags),
+   build and deploy, then click **Verify**.
+
+Bing Webmaster Tools can import the site from Google Search Console, or add
+`https://benstokoe.co.uk` directly (DNS or a meta tag is not required when importing). Submit
+`https://benstokoe.co.uk/sitemap.xml` there too.
+
 ## Commands
 
 - `pnpm dev` – Astro dev server

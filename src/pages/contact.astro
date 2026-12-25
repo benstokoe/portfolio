@@ -32,6 +32,15 @@ const schema = Astro.site
     <Content />
   </div>
 
+  {
+    page.data.availability && (
+      <p class="mt-4 text-base text-ink-dim">
+        <span class="font-bold text-ink-primary">{page.data.availability.headline}</span> —{" "}
+        {page.data.availability.detail}
+      </p>
+    )
+  }
+
   <ContactForm email={site.data.email} />
 </Layout>
 

@@ -19,8 +19,23 @@ export const GET: APIRoute = async ({ site }) => {
   const projects = await getProjectsByDate();
   const posts = await getPostsByDate();
 
+  const newest = (...dates: (Date | undefined)[]) => {
+    const times = dates.flatMap((date) => (date ? [date.getTime()] : []));
+    return times.length > 0 ? new Date(Math.max(...times)) : undefined;
+  };
+
+  const latestPost = newest(...posts.map((post) => post.data.publishDate));
+  const latestProject = newest(...projects.map((project) => project.data.date));
+  const staticLastmod: Record<string, Date | undefined> = {
+    "/": newest(latestPost, latestProject),
+    "/blog": latestPost,
+    "/work": latestProject,
+  };
+
   const urls = [
-    ...staticPages.map((path) => entry(new URL(path, site).href)),
+    ...staticPages.map((path) =>
+      entry(new URL(path, site).href, isoDate(staticLastmod[path])),
+    ),
     ...projects.map((project) =>
       entry(new URL(`/work/${projectSlug(project)}`, site).href, isoDate(project.data.date)),
     ),
