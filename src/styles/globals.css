@@ -324,6 +324,11 @@ html.nav-open body {
   max-width: none;
 }
 
+.rich-text img[src*="-diagram."],
+.rich-text img[src*="-mock."] {
+  max-width: var(--measure);
+}
+
 .rich-text-hero em {
   font-style: normal;
   @apply text-accent;
