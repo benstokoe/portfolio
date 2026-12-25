@@ -1,5 +1,5 @@
 ---
-title: "Moving local AI work off my laptop and onto a rented GPU"
+title: "Moving local AI work off my laptop with a rented InstaBox GPU"
 publishDate: "2026-12-25"
 image: "../../assets/blog/moving-local-ai-work-to-a-cloud-gpu-cover.jpg"
 imageAlt: "soft foam and iris glows on a dark background"
@@ -7,8 +7,8 @@ tags:
   - "AI"
   - "Cloud"
   - "Developer Tools"
-metaTitle: "Moving local AI work to a cloud GPU"
-metaDescription: "Move a local AI model from your laptop to a rented GPU, keep your tools on localhost, run batch jobs there, and know when to leave the work at home."
+metaTitle: "Moving local AI work to InstaBox"
+metaDescription: "Move a local AI model from your laptop to an InstaBox GPU, keep tools on localhost, run batch jobs, and know when to leave work at home."
 ---
 
 If you run AI models on your own machine, you know what happens when one is too big for it. The fans come on, memory fills up, your editor stutters and the next job waits for this one. You can buy a bigger laptop, or you can rent a bigger computer for the hour you need it.
@@ -130,23 +130,16 @@ When you're finished for good, delete both with `instabox rm llm` and `instabox 
 
 How to move one slow or noisy piece of AI work off their own computer without rebuilding their setup. The pattern is small enough to copy: rent the machine, install the tool, forward the port, run the job, fetch the files, switch it off. Swap Ollama for another server and the steps stay the same.
 
-They'd also learn what it costs before spending anything. At $0.765 an hour, two hours a day for twenty working days is 40 hours, or $30.60 of usage. On Pro the first $20 comes out of the included credit, so the month's bill would be about $30.60. The same machine left running for a 730 hour month would use about $558. That is arithmetic on list prices, and egress or extra disk would be on top.
+They'd also learn what it costs before spending anything. At $0.765 an hour, two hours a day for twenty working days is 40 hours, or $30.60 of usage. On Pro the first $20 comes out of the included credit, so that month's bill would be about $30.60, made up of the $20 plan and $10.60 of usage. The same machine left running for a 730 hour month would use about $558. That is arithmetic on list prices, and egress or extra disk would be on top.
 
 And they'd learn when not to bother.
 
-**Move the work when:**
+**Move the work when.**
 
-- The model doesn't fit in your memory, or only fits if you close everything else.
-- A job runs long enough that you're waiting on it, or the next job is.
-- You want to try a bigger model before you buy hardware for it.
-- Several machines from one snapshot would get through the work sooner than one laptop.
+The model doesn't fit in your memory, or only fits if you close everything else. A job runs long enough that you're waiting on it, or the next job is. You want to try a bigger model before you buy hardware for it. Several machines from one snapshot would get through the work sooner than one laptop.
 
-**Keep it local when:**
+**Keep it local when.**
 
-- A small model already answers fast enough and you use it in short bursts.
-- The data isn't allowed to leave your machine. A rented GPU is someone else's computer, and a private tunnel doesn't change that. Check your contract and the provider's terms first.
-- You're often offline.
-- Uploading the files would take longer than processing them.
-- You only need answers from a hosted model, in which case an API is simpler than running your own.
+A small model already answers fast enough and you use it in short bursts. The data isn't allowed to leave your machine, because a rented GPU is someone else's computer and a private tunnel doesn't change that. Check your contract and the provider's terms first. You're often offline. Uploading the files would take longer than processing them. You only need answers from a hosted model, in which case an API is simpler than running your own.
 
 On privacy and cost, the hardware you already own wins. My rule would be to start local and rent a machine only for the job that no longer fits.

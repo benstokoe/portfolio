@@ -325,7 +325,9 @@ html.nav-open body {
 }
 
 .rich-text img[src*="-diagram."],
-.rich-text img[src*="-mock."] {
+.rich-text img[src*="-mock."],
+.rich-text img[src*="-flow."],
+.rich-text img[src*="-timeline."] {
   max-width: var(--measure);
 }
 
