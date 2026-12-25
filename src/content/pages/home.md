@@ -8,6 +8,9 @@ hero:
   taglineFour: based in London, England.
 workTitle: Latest Work
 blogTitle: Latest Blog Posts
+availability:
+  headline: Available for contract work
+  detail: Taking on contract and freelance front-end work alongside product teams — get in touch to talk about your project.
 clientsTitle: Past Clients
 aboutTitle: About me
 aboutLinkText: Find out more about me
