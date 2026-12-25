@@ -1,8 +1,8 @@
 ---
 title: "History Store In Flux"
 publishDate: "2015-02-27"
-image: "../../assets/blog/history-store-in-flux-cover.jpg"
-imageAlt: "abstract painting"
+image: "../../assets/blog/history-store-in-flux-cover.png"
+imageAlt: "Cover schematic of browser history entries driven by pushState in the Flux history store"
 tags: []
 ---
 

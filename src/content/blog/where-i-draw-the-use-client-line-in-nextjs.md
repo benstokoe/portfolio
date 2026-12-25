@@ -1,8 +1,8 @@
 ---
 title: "Where I draw the use client line in Next.js"
 publishDate: "2026-12-25"
-image: "../../assets/blog/where-i-draw-the-use-client-line-in-nextjs-cover.jpg"
-imageAlt: "abstract purple and rose gradient on a dark background"
+image: "../../assets/blog/where-i-draw-the-use-client-line-in-nextjs-cover.png"
+imageAlt: "Cover diagram of the Next.js server and client boundary: a server page passing serialisable props to a small use client QtyPicker"
 tags:
   - "React"
   - "Next.js"
@@ -60,6 +60,8 @@ export default function ProductPage() {
 It works. It's also the old single page app with a nicer folder structure. The product name, the one thing a search engine and a slow phone both want first, now arrives after the JavaScript, after the fetch, after a spinner.
 
 And the directive is not just for the one file. A `"use client"` file marks the edge of the module graph: everything it imports is bundled for the browser too. Put it at the top of a page and the whole tree goes with it.
+
+![Diagram comparing use client on the whole page against use client on a single QtyPicker leaf component](../../assets/blog/where-i-draw-the-use-client-line-in-nextjs-tree.png)
 
 ## Fetch on the server, interact at the leaf
 

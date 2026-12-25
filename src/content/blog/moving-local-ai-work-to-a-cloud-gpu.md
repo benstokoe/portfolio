@@ -1,8 +1,8 @@
 ---
 title: "Moving local AI work off my laptop with a rented InstaBox GPU"
 publishDate: "2026-12-24"
-image: "../../assets/blog/moving-local-ai-work-to-a-cloud-gpu-cover.jpg"
-imageAlt: "soft foam and iris glows on a dark background"
+image: "../../assets/blog/moving-local-ai-work-to-a-cloud-gpu-cover.png"
+imageAlt: "Cover schematic of local tools reaching a rented InstaBox L4 GPU through an SSH tunnel on port 11434"
 tags:
   - "AI"
   - "Cloud"

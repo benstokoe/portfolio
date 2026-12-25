@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import { format } from "date-fns";
 
@@ -25,7 +26,7 @@ if (!post) {
 }
 
 const site = await getSite();
-const { title, publishDate, tags, metaTitle } = post.data;
+const { title, publishDate, tags, metaTitle, image, imageAlt } = post.data;
 const description = postDescription(post);
 const { Content } = await render(post);
 
@@ -66,6 +67,20 @@ const { newer, older } = await getAdjacentPosts(post.id);
     </div>
 
     {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
+
+    <div class="mt-10 laptop:mt-14 rounded-xl overflow-hidden border border-base-300">
+      <Image
+        src={image}
+        alt={imageAlt ?? ""}
+        widths={[600, 1200]}
+        sizes="(min-width: 1280px) 1216px, 100vw"
+        format="avif"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[1200/630] w-full h-auto"
+        style="object-fit: cover"
+      />
+    </div>
 
     <div class="mt-10 laptop:mt-20 article-body">
       <section class="mb-4 rich-text">

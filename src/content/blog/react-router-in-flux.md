@@ -1,8 +1,8 @@
 ---
 title: "React Router in Flux"
 publishDate: "2015-03-09"
-image: "../../assets/blog/react-router-in-flux-cover.jpg"
-imageAlt: "a snowboarder is going down a snowy hill"
+image: "../../assets/blog/react-router-in-flux-cover.png"
+imageAlt: "Cover route tree for React Router with a router proxy breaking the action require cycle"
 tags: []
 ---
 
@@ -19,6 +19,8 @@ The reason you have to do things differently for Flux is explained well in the d
 *Often times your actions need to call transitionTo on the router, you can’t just require your router instance as a module into your actions because your routes require views which also require the actions, creating a cycle indirectly.*
 
 *router.js -\> routes.js -\> SomeComponent.js -\> actions.js -\> router.js*
+
+![Diagram of the require cycle router.js to routes.js to SomeComponent to actions.js and back, with a proxy exported early to break it](../../assets/blog/react-router-in-flux-cycle.png)
 
 Therefore, as the docs point out there are 3 options. I choose the option from gaearon:
 
