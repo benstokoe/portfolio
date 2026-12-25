@@ -1,6 +1,6 @@
 ---
 title: "Trailing commas, updated: let the formatter decide"
-publishDate: "2026-12-25"
+publishDate: "2026-12-31"
 image: "../../assets/blog/trailing-commas-update-let-prettier-decide-cover.jpg"
 imageAlt: "soft rose, gold and purple glows on a dark background"
 tags:
