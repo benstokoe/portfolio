@@ -35,6 +35,12 @@ const pages = defineCollection({
     clientsTitle: z.string().optional(),
     aboutTitle: z.string().optional(),
     aboutLinkText: z.string().optional(),
+    availability: z
+      .object({
+        headline: z.string(),
+        detail: z.string(),
+      })
+      .optional(),
     techStats: z
       .object({
         title: z.string(),
