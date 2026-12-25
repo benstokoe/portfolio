@@ -57,7 +57,7 @@ const structuredData = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#191724" />
+    <meta name="theme-color" content="#1e1e2e" />
     <script is:inline>
       (() => {
         const root = document.documentElement;
@@ -72,10 +72,10 @@ const structuredData = {
         const light =
           stored === "light" ||
           (stored !== "dark" && window.matchMedia("(prefers-color-scheme: light)").matches);
-        root.dataset.theme = light ? "rose-pine-dawn" : "rose-pine";
+        root.dataset.theme = light ? "catppuccin-latte" : "catppuccin-mocha";
         root.style.colorScheme = light ? "light" : "dark";
         const meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute("content", light ? "#faf4ed" : "#191724");
+        if (meta) meta.setAttribute("content", light ? "#eff1f5" : "#1e1e2e");
       })();
     </script>
     <link rel="icon" href="/favicon.ico" sizes="any" />

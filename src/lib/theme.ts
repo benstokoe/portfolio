@@ -1,8 +1,8 @@
 const STORAGE_KEY = "theme";
-const LIGHT_ATTRIBUTE = "rose-pine-dawn";
-const DARK_ATTRIBUTE = "rose-pine";
+const LIGHT_ATTRIBUTE = "catppuccin-latte";
+const DARK_ATTRIBUTE = "catppuccin-mocha";
 
-const THEME_COLORS = { light: "#faf4ed", dark: "#191724" } as const;
+const THEME_COLORS = { light: "#eff1f5", dark: "#1e1e2e" } as const;
 
 export type Theme = keyof typeof THEME_COLORS;
 

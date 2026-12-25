@@ -4,8 +4,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "browser",
-  "background_color": "#191724",
-  "theme_color": "#191724",
+  "background_color": "#1e1e2e",
+  "theme_color": "#1e1e2e",
   "icons": [
     {
       "src": "/android-chrome-192x192.png",
