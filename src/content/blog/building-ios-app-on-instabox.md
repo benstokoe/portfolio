@@ -1,6 +1,6 @@
 ---
 title: "Building an iOS app on a cloud Mac with InstaBox"
-publishDate: "2026-12-29"
+publishDate: "2026-12-25"
 image: "../../assets/blog/building-ios-app-on-instabox-cover.jpg"
 imageAlt: "soft rose and foam glows on a dark background"
 tags:

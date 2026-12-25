@@ -1,6 +1,6 @@
 ---
 title: "Where I draw the use client line in Next.js"
-publishDate: "2027-01-14"
+publishDate: "2026-12-25"
 image: "../../assets/blog/where-i-draw-the-use-client-line-in-nextjs-cover.jpg"
 imageAlt: "abstract purple and rose gradient on a dark background"
 tags:

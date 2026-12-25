@@ -1,6 +1,6 @@
 ---
 title: "Moving long Claude Code sessions to InstaBox with T3 Code"
-publishDate: "2027-01-05"
+publishDate: "2026-12-25"
 image: "../../assets/blog/moving-claude-code-sessions-to-instabox-cover.jpg"
 imageAlt: "soft iris and gold glows on a dark background"
 tags:
