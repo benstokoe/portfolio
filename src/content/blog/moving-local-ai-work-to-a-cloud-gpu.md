@@ -1,6 +1,6 @@
 ---
 title: "Moving local AI work off my laptop with a rented InstaBox GPU"
-publishDate: "2026-12-25"
+publishDate: "2026-12-24"
 image: "../../assets/blog/moving-local-ai-work-to-a-cloud-gpu-cover.jpg"
 imageAlt: "soft foam and iris glows on a dark background"
 tags:
