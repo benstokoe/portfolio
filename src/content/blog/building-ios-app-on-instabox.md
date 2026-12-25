@@ -1,8 +1,8 @@
 ---
 title: "Building an iOS app on a cloud Mac with InstaBox"
 publishDate: "2026-12-24"
-image: "../../assets/blog/building-ios-app-on-instabox-cover.jpg"
-imageAlt: "soft rose and foam glows on a dark background"
+image: "../../assets/blog/building-ios-app-on-instabox-cover.png"
+imageAlt: "Cover schematic of a cloud Mac running xcodebuild beside an iPhone Simulator with passing tests on InstaBox"
 tags:
   - "iOS"
   - "Xcode"

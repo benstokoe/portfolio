@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Blog cover generator</title>
+    <style>
+      @font-face {
+        font-family: "Allo";
+        src: url("../src/assets/fonts/AlloVariable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+
+      :root {
+        --base: #1e1e2e;
+        --mantle: #181825;
+        --crust: #11111b;
+        --surface0: #313244;
+        --surface1: #45475a;
+        --surface2: #585b70;
+        --overlay0: #6c7086;
+        --subtext: #a6adc8;
+        --text: #cdd6f4;
+        --mauve: #cba6f7;
+        --pink: #f5c2e7;
+        --teal: #94e2d5;
+        --green: #a6e3a1;
+        --yellow: #f9e2af;
+        --peach: #fab387;
+        --red: #f38ba8;
+        --blue: #89b4fa;
+        --sky: #89dceb;
+        --lavender: #b4befe;
+        --mono: "SF Mono", Menlo, Monaco, ui-monospace, monospace;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: var(--base);
+        color: var(--text);
+        font-family: "Allo", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .canvas {
+        position: relative;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        padding: 56px 64px 52px;
+        display: flex;
+        flex-direction: column;
+        background:
+          radial-gradient(ellipse 46% 52% at 8% 0%, rgb(203 166 247 / 0.18), transparent 68%),
+          radial-gradient(ellipse 40% 48% at 100% 100%, rgb(148 226 213 / 0.11), transparent 70%),
+          var(--base);
+      }
+
+      .canvas::after {
+        content: "";
+        position: absolute;
+        inset: 18px;
+        border-radius: 22px;
+        border: 1px solid rgb(69 71 90 / 0.55);
+        pointer-events: none;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        font-family: var(--mono);
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--overlay0);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--teal);
+        box-shadow: 0 0 12px rgb(148 226 213 / 0.9);
+      }
+
+      .tags {
+        display: flex;
+        gap: 8px;
+        letter-spacing: 0.06em;
+      }
+
+      .tag {
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid var(--surface0);
+        background: rgb(24 24 37 / 0.7);
+        color: var(--subtext);
+        font-size: 12.5px;
+        text-transform: none;
+      }
+
+      .main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 438px;
+        gap: 44px;
+        align-items: center;
+        padding: 26px 0 24px;
+      }
+
+      .copy {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-family: var(--mono);
+        font-size: 13px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--mauve);
+      }
+
+      .kicker::before {
+        content: "";
+        width: 28px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--mauve), var(--pink));
+      }
+
+      h1 {
+        margin: 0;
+        max-height: 330px;
+        overflow: hidden;
+        font-size: 68px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.024em;
+        color: var(--text);
+        text-wrap: balance;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 26px;
+        font-family: var(--mono);
+        font-size: 14px;
+        color: var(--subtext);
+      }
+
+      .meta .sep {
+        color: var(--surface2);
+      }
+
+      .panel {
+        position: relative;
+        box-sizing: border-box;
+        width: 438px;
+        height: 392px;
+        border-radius: 22px;
+        border: 1px solid var(--surface0);
+        background:
+          radial-gradient(ellipse 80% 70% at 50% 50%, rgb(49 50 68 / 0.55), transparent 100%),
+          var(--mantle);
+        overflow: hidden;
+      }
+
+      .panel::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(rgb(108 112 134 / 0.35) 1px, transparent 1px);
+        background-size: 18px 18px;
+        mask-image: linear-gradient(180deg, transparent, #000 35%, #000 70%, transparent);
+        pointer-events: none;
+      }
+
+      .panel-caption {
+        position: absolute;
+        left: 20px;
+        top: 16px;
+        right: 20px;
+        display: flex;
+        justify-content: space-between;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.11em;
+        text-transform: uppercase;
+        color: var(--overlay0);
+      }
+
+      .panel-caption .dot {
+        color: var(--teal);
+      }
+
+      .panel svg {
+        position: absolute;
+        left: 19px;
+        top: 58px;
+        width: 400px;
+        height: 300px;
+        overflow: visible;
+      }
+
+      .figure-mode .canvas {
+        padding: 34px 40px 30px;
+      }
+
+      .figure-mode .main {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px 0;
+      }
+
+      .figure-mode .copy {
+        display: none;
+      }
+
+      .figure-mode .panel {
+        width: 1120px;
+        height: 500px;
+      }
+
+      .figure-mode .panel svg {
+        left: 50%;
+        top: 54px;
+        transform: translateX(-50%);
+        width: 720px;
+        height: 420px;
+      }
+
+      .figure-mode .panel-caption {
+        left: 28px;
+        top: 20px;
+        right: 28px;
+        font-size: 14px;
+      }
+
+      svg text {
+        font-family: var(--mono);
+      }
+
+      svg .allo {
+        font-family: "Allo", system-ui, sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <header class="topbar">
+        <div class="brand"><span class="brand-dot"></span><span>benstokoe.co.uk / blog</span></div>
+        <div class="tags" id="tags"></div>
+      </header>
+      <section class="main">
+        <div class="copy">
+          <div class="kicker" id="kicker">Field notes</div>
+          <h1 id="title">Post title</h1>
+          <div class="meta">
+            <span id="date"></span>
+            <span class="sep">/</span>
+            <span id="author">Ben Stokoe</span>
+          </div>
+        </div>
+        <aside class="panel">
+          <div class="panel-caption">
+            <span id="caption">diagram</span>
+            <span class="dot">●</span>
+          </div>
+          <div id="motif"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script>
+      const C = {
+        base: "#1e1e2e",
+        mantle: "#181825",
+        crust: "#11111b",
+        s0: "#313244",
+        s1: "#45475a",
+        s2: "#585b70",
+        over: "#6c7086",
+        sub: "#a6adc8",
+        text: "#cdd6f4",
+        mauve: "#cba6f7",
+        pink: "#f5c2e7",
+        teal: "#94e2d5",
+        green: "#a6e3a1",
+        yellow: "#f9e2af",
+        peach: "#fab387",
+        red: "#f38ba8",
+        blue: "#89b4fa",
+        sky: "#89dceb",
+        lav: "#b4befe",
+      };
+
+      const svgOpen = (inner) => `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          ${["mauve", "teal", "pink", "blue", "peach", "green", "yellow", "red", "sub"]
+            .map(
+              (n) =>
+                `<marker id="a-${n}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="${C[n] ?? C.sub}"/></marker>`,
+            )
+            .join("")}
+        </defs>
+        ${inner}
+      </svg>`;
+
+      const R = (x, y, w, h, o = {}) =>
+        `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx ?? 10}" fill="${o.fill ?? "none"}" stroke="${o.stroke ?? "none"}" stroke-width="${o.sw ?? 1.5}" ${o.dash ? `stroke-dasharray="${o.dash}"` : ""} ${o.op ? `opacity="${o.op}"` : ""}/>`;
+
+      const esc = (s) =>
+        String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+      const T = (x, y, s, o = {}) =>
+        `<text x="${x}" y="${y}" fill="${o.fill ?? C.sub}" font-size="${o.size ?? 13}" font-weight="${o.weight ?? 400}" text-anchor="${o.anchor ?? "start"}" ${o.mono === false ? 'class="allo"' : ""} letter-spacing="${o.ls ?? 0}">${esc(s)}</text>`;
+
+      const P = (d, o = {}) =>
+        `<path d="${d}" fill="${o.fill ?? "none"}" stroke="${o.stroke ?? C.sub}" stroke-width="${o.sw ?? 2}" ${o.dash ? `stroke-dasharray="${o.dash}"` : ""} ${o.marker ? `marker-end="url(#a-${o.marker})"` : ""} ${o.markerStart ? `marker-start="url(#a-${o.markerStart})"` : ""} stroke-linecap="round" stroke-linejoin="round" ${o.op ? `opacity="${o.op}"` : ""}/>`;
+
+      const Ln = (x1, y1, x2, y2, o = {}) => P(`M${x1} ${y1} L${x2} ${y2}`, o);
+
+      const B = (x, y, w, h, label, color, o = {}) =>
+        R(x, y, w, h, { fill: o.fill ?? C.s0, stroke: color, rx: o.rx ?? 9, sw: o.sw ?? 1.5 }) +
+        (label
+          ? T(x + w / 2, y + h / 2 + 4.5, label, { fill: o.labelFill ?? color, size: o.size ?? 13, anchor: "middle", weight: o.weight ?? 600 })
+          : "");
+
+      const dot = (x, y, r, fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+      const bar = (x, y, w, h, fill, op = 1) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="${fill}" opacity="${op}"/>`;
+
+      const motifs = {
+        flux: () => {
+          let s = "";
+          const add = (x, y, w, h, label, color) =>
+            (s += B(x, y, w, h, label, color, { fill: C.crust }));
+          add(140, 14, 120, 42, "Action", C.mauve);
+          add(258, 116, 120, 42, "Dispatcher", C.blue);
+          add(140, 220, 120, 42, "Store", C.teal);
+          add(22, 116, 120, 42, "View", C.pink);
+          s += P("M262 44 C300 62 322 86 326 108", { stroke: C.mauve, marker: "mauve" });
+          s += P("M328 162 C320 196 286 224 268 230", { stroke: C.blue, marker: "blue" });
+          s += P("M138 230 C104 222 74 194 68 166", { stroke: C.teal, marker: "teal" });
+          s += P("M66 108 C80 76 100 58 134 46", { stroke: C.pink, marker: "pink" });
+          s += dot(200, 152, 32, C.s0);
+          s += T(200, 149, "one", { fill: C.text, size: 13, anchor: "middle", weight: 600 });
+          s += T(200, 165, "way", { fill: C.sub, size: 13, anchor: "middle" });
+          return s;
+        },
+
+        history: () => {
+          let s = R(14, 16, 372, 268, { fill: C.crust, stroke: C.s0, rx: 14 });
+          s += `<path d="M14 30 a14 14 0 0 1 14 -14 h344 a14 14 0 0 1 14 14 v20 h-372 z" fill="${C.mantle}"/>`;
+          s += dot(32, 33, 4.5, C.red) + dot(48, 33, 4.5, C.yellow) + dot(64, 33, 4.5, C.green);
+          s += R(88, 23, 220, 20, { fill: C.crust, stroke: C.s0, rx: 6 });
+          s += T(100, 37, "/dashboard", { fill: C.sub, size: 11.5 });
+          const rows = [
+            ["/", "entry 1"],
+            ["/posts", "entry 2"],
+            ["/dashboard", "entry 3"],
+          ];
+          rows.forEach(([path, note], i) => {
+            const y = 78 + i * 56;
+            const active = i === 2;
+            s += R(38, y, 250, 44, { fill: active ? "rgba(203,166,247,0.12)" : C.mantle, stroke: active ? C.mauve : C.s0, rx: 9 });
+            s += T(54, y + 27, path, { fill: active ? C.mauve : C.text, size: 14, weight: 600 });
+            s += T(272, y + 27, note, { fill: C.over, size: 11, anchor: "end" });
+          });
+          s += P("M306 230 C342 196 342 126 314 100", { stroke: C.teal, marker: "teal" });
+          s += `<g transform="rotate(-90 348 178)">${T(348, 178, "pushState()", { fill: C.teal, size: 11.5, anchor: "middle" })}</g>`;
+          return s;
+        },
+
+        iterm: () => {
+          let s = R(18, 22, 364, 256, { fill: C.base, stroke: C.s0, rx: 12 });
+          s += `<path d="M18 34 a12 12 0 0 1 12 -12 h340 a12 12 0 0 1 12 12 v16 h-364 z" fill="${C.crust}"/>`;
+          for (let i = 0; i < 8; i++) s += bar(40, 74 + i * 24, 110 + ((i * 47) % 130), 7, C.s1, 0.85);
+          s += R(22, 34, 124, 42, { fill: C.mantle, stroke: C.s1, rx: 9 });
+          s += T(84, 60, "⌥ Space", { fill: C.text, size: 15, anchor: "middle", weight: 600 });
+          s += R(78, 106, 304, 162, { fill: C.crust, stroke: C.mauve, rx: 12, sw: 1.8 });
+          s += dot(98, 127, 4.5, C.red) + dot(114, 127, 4.5, C.yellow) + dot(130, 127, 4.5, C.green);
+          s += T(96, 158, "~ ", { fill: C.teal, size: 13 }) + T(110, 158, "git:(", { fill: C.sub, size: 13 }) + T(148, 158, "main", { fill: C.pink, size: 13 }) + T(182, 158, ")", { fill: C.sub, size: 13 }) + T(196, 158, "✓", { fill: C.green, size: 13 });
+          s += T(96, 188, "ga  ", { fill: C.mauve, size: 15, weight: 600 }) + T(140, 188, "git add", { fill: C.sub, size: 13 });
+          s += T(96, 218, "gc  ", { fill: C.mauve, size: 15, weight: 600 }) + T(140, 218, "git commit", { fill: C.sub, size: 13 });
+          s += T(96, 248, "gst ", { fill: C.mauve, size: 15, weight: 600 }) + T(140, 248, "git status", { fill: C.sub, size: 13 });
+          s += R(268, 232, 96, 24, { fill: "rgba(148,226,213,0.12)", stroke: C.teal, rx: 999 });
+          s += T(316, 248, "hotkey overlay", { fill: C.teal, size: 10, anchor: "middle" });
+          return s;
+        },
+
+        themes: () => {
+          const panes = [
+            { x: 14, y: 14, name: "Solarized Dark", bg: "#002b36", t: ["#268bd2", "#859900", "#b58900", "#2aa198"] },
+            { x: 206, y: 14, name: "Flat", bg: "#2b2b2b", t: ["#6a9fb5", "#99cc99", "#ffcc66", "#f2777a"] },
+            { x: 14, y: 154, name: "Mocha", bg: "#1e1e2e", t: ["#cba6f7", "#a6e3a1", "#f9e2af", "#89dceb"] },
+            { x: 206, y: 154, name: "Latte", bg: "#eff1f5", t: ["#8839ef", "#40a02b", "#df8e1d", "#179299"] },
+          ];
+          let s = "";
+          panes.forEach((p) => {
+            s += R(p.x, p.y, 180, 132, { fill: p.bg, stroke: C.s0, rx: 10 });
+            s += T(p.x + 14, p.y + 22, p.name, { fill: p.name === "Latte" ? "#4c4f69" : C.sub, size: 11, weight: 600 });
+            const lens = [78, 112, 58, 96, 70];
+            lens.forEach((w, i) => {
+              const y = p.y + 40 + i * 15;
+              s += bar(p.x + 14, y, 24 + ((i * 13) % 22), 6, p.t[i % 4]);
+              s += bar(p.x + 14 + 26 + ((i * 13) % 22), y, w, 6, p.t[(i + 1) % 4], 0.8);
+            });
+          });
+          return s;
+        },
+
+        isomorphic: () => {
+          let s = R(12, 112, 98, 68, { fill: C.crust, stroke: C.yellow, rx: 8 });
+          s += T(61, 134, "Node", { fill: C.yellow, size: 13, anchor: "middle", weight: 600 });
+          s += T(61, 151, "Express", { fill: C.sub, size: 11, anchor: "middle" });
+          s += T(61, 168, "SSR", { fill: C.over, size: 10, anchor: "middle" });
+          s += T(61, 96, "1 · server", { fill: C.over, size: 10.5, anchor: "middle", ls: 1 });
+
+          s += R(124, 84, 152, 126, { fill: C.crust, stroke: C.s0, rx: 8 });
+          s += T(140, 106, "App.jsx", { fill: C.over, size: 10.5 });
+          s += T(140, 129, "renderToString(", { fill: C.teal, size: 11.5 });
+          s += T(140, 148, '  <App />', { fill: C.pink, size: 11.5 });
+          s += T(140, 167, ")", { fill: C.teal, size: 11.5 });
+          s += T(140, 192, '"<p>Hello</p>"', { fill: C.yellow, size: 11.5 });
+          s += T(200, 66, "2 · HTML string", { fill: C.over, size: 10.5, anchor: "middle", ls: 1 });
+
+          s += P("M104 146 L118 146", { stroke: C.yellow, marker: "yellow" });
+          s += P("M280 146 L300 146", { stroke: C.teal, marker: "teal" });
+
+          s += R(304, 72, 84, 168, { fill: C.crust, stroke: C.blue, rx: 9 });
+          s += `<path d="M304 82 a10 10 0 0 1 10 -10 h64 a10 10 0 0 1 10 10 v12 h-84 z" fill="${C.mantle}"/>`;
+          s += dot(315, 83, 3, C.red) + dot(325, 83, 3, C.yellow) + dot(335, 83, 3, C.green);
+          s += T(346, 116, "<div>", { fill: C.blue, size: 11, anchor: "middle" });
+          s += T(346, 132, "Hello", { fill: C.text, size: 11, anchor: "middle" });
+          s += T(346, 148, "</div>", { fill: C.blue, size: 11, anchor: "middle" });
+          s += R(314, 166, 64, 26, { fill: "rgba(137,180,250,0.15)", stroke: C.blue, rx: 7 });
+          s += T(346, 183, "hydrate", { fill: C.blue, size: 10.5, anchor: "middle", weight: 600 });
+          s += T(346, 214, "interactive", { fill: C.sub, size: 10, anchor: "middle" });
+          s += T(346, 262, "3 · browser", { fill: C.over, size: 10.5, anchor: "middle", ls: 1 });
+          return s;
+        },
+
+        router: () => {
+          let s = "";
+          const node = (x, y, w, label, color) => B(x, y, w, 36, label, color, { fill: C.crust, size: 12.5 });
+          s += node(155, 16, 90, "/", C.mauve);
+          s += node(38, 96, 96, "/posts", C.blue);
+          s += node(152, 96, 96, "/about", C.pink);
+          s += node(266, 96, 96, "/contact", C.teal);
+          s += node(38, 176, 96, "/:id", C.sky);
+          s += P("M200 52 L200 72 L86 72 L86 96", { stroke: C.mauve, marker: "mauve", sw: 1.6 });
+          s += P("M200 52 L200 96", { stroke: C.mauve, marker: "mauve", sw: 1.6 });
+          s += P("M200 52 L200 72 L314 72 L314 96", { stroke: C.mauve, marker: "mauve", sw: 1.6 });
+          s += P("M86 132 L86 152 L86 176", { stroke: C.blue, marker: "blue", sw: 1.6 });
+          s += R(152, 168, 232, 42, { fill: "rgba(203,166,247,0.12)", stroke: C.mauve, rx: 10, dash: "5 4" });
+          s += T(268, 194, "router.transitionTo()", { fill: C.mauve, size: 12, anchor: "middle", weight: 600 });
+          s += T(152, 238, "proxy breaks the require cycle", { fill: C.over, size: 11 });
+          s += T(152, 256, "router.js → actions.js", { fill: C.sub, size: 11 });
+          return s;
+        },
+
+        commas: () => {
+          let s = T(28, 34, "before", { fill: C.over, size: 11, ls: 1 });
+          s += T(222, 34, "after", { fill: C.over, size: 11, ls: 1 });
+          s += R(16, 46, 174, 210, { fill: C.crust, stroke: C.s0, rx: 10 });
+          s += R(210, 46, 174, 210, { fill: C.crust, stroke: C.s0, rx: 10 });
+          const line = (x, y, text, color, bg) =>
+            (bg ? R(x + 8, y - 15, 158, 24, { fill: bg, rx: 5 }) : "") + T(x + 16, y, text, { fill: color, size: 11.5 });
+          s += line(16, 76, "const object = {", C.sub);
+          s += line(16, 102, "  first: \"hello\",", C.sub);
+          s += line(16, 128, "  last: \"goodbye\"", C.red, "rgba(243,139,168,0.13)");
+          s += line(16, 154, "};", C.sub);
+          s += R(26, 190, 110, 26, { fill: "rgba(243,139,168,0.12)", stroke: C.red, rx: 999 });
+          s += T(81, 207, "− 1 line", { fill: C.red, size: 11.5, anchor: "middle", weight: 600 });
+          s += line(210, 76, "const object = {", C.sub);
+          s += line(210, 102, "  first: \"hello\",", C.sub);
+          s += line(210, 128, "  last: \"goodbye\",", C.green, "rgba(166,227,161,0.13)");
+          s += line(210, 154, "  final: \"the end\"", C.green, "rgba(166,227,161,0.13)");
+          s += line(210, 180, "};", C.sub);
+          s += R(220, 196, 116, 26, { fill: "rgba(166,227,161,0.12)", stroke: C.green, rx: 999 });
+          s += T(278, 213, "+ 1 line", { fill: C.green, size: 11.5, anchor: "middle", weight: 600 });
+          s += P("M116 272 L190 272 L236 272", { stroke: C.sub, marker: "sub", sw: 1.6 });
+          s += T(200, 292, "adding a key touches one line", { fill: C.over, size: 10.5, anchor: "middle" });
+          return s;
+        },
+
+        rems: () => {
+          let s = Ln(20, 262, 380, 262, { stroke: C.s0, sw: 1.5 });
+          for (let i = 0; i <= 9; i++) {
+            const x = 26 + i * 40;
+            s += Ln(x, 262, x, i % 3 === 0 ? 250 : 256, { stroke: C.s2, sw: 1.2 });
+          }
+          let x = 18;
+          const frames = [
+            { w: 72, h: 112, size: 22, label: "390", rem: "1.2rem", c: C.teal },
+            { w: 98, h: 138, size: 32, label: "960", rem: "1.2rem", c: C.pink },
+            { w: 132, h: 176, size: 44, label: "1440", rem: "1.5rem", c: C.mauve },
+          ];
+          frames.forEach((f, i) => {
+            const y = 246 - f.h;
+            s += R(x, y, f.w, f.h, { fill: C.crust, stroke: f.c, rx: 9 });
+            s += bar(x + 10, y + 12, f.w - 20, 5, f.c, 0.35);
+            s += T(x + f.w / 2, y + f.h / 2 + f.size * 0.28, "Aa", { fill: C.text, size: f.size, anchor: "middle", weight: 700, mono: false });
+            s += T(x + f.w / 2, y + f.h - 14, f.rem, { fill: f.c, size: 11, anchor: "middle", weight: 600 });
+            s += T(x + f.w / 2, 282, f.label + "px", { fill: C.over, size: 10.5, anchor: "middle" });
+            if (i < 2) {
+              const nx = x + f.w + 8;
+              s += P(`M${x + f.w + 3} ${y + f.h - 26} L${nx + 8} ${y + f.h - 40}`, { stroke: C.over, marker: "sub", sw: 1.4 });
+            }
+            x += f.w + 30;
+          });
+          s += T(200, 24, "html { font-size: 100% }", { fill: C.teal, size: 12, anchor: "middle" });
+          s += T(200, 42, "one rem scale, every breakpoint", { fill: C.over, size: 10.5, anchor: "middle" });
+          return s;
+        },
+
+        useclient: () => {
+          let s = R(12, 12, 220, 276, { fill: "rgba(137,180,250,0.06)", stroke: C.blue, rx: 12, dash: "6 5", sw: 1.4 });
+          s += R(268, 12, 120, 276, { fill: "rgba(203,166,247,0.07)", stroke: C.mauve, rx: 12, dash: "6 5", sw: 1.4 });
+          s += T(26, 34, "SERVER", { fill: C.blue, size: 11, weight: 700, ls: 1.4 });
+          s += T(282, 34, "CLIENT", { fill: C.mauve, size: 11, weight: 700, ls: 1.4 });
+          s += B(26, 48, 176, 44, "Page · fetch product", C.blue, { fill: C.crust, size: 11.5 });
+          s += P("M114 92 L114 112", { stroke: C.blue, marker: "blue", sw: 1.5 });
+          s += B(26, 114, 176, 44, "Product · server", C.sky, { fill: C.crust, size: 11.5 });
+          s += B(26, 180, 176, 44, "{ name, price }", C.green, { fill: "rgba(166,227,161,0.1)", size: 11.5 });
+          s += T(114, 246, "serialisable props", { fill: C.green, size: 10.5, anchor: "middle" });
+          s += P("M114 158 L114 178", { stroke: C.green, marker: "green", sw: 1.5 });
+          s += P("M202 182 L240 182 L282 182", { stroke: C.green, marker: "green", sw: 1.6 });
+          s += R(248, 100, 80, 28, { fill: C.base, stroke: C.mauve, rx: 7 });
+          s += T(288, 118, '"use client"', { fill: C.mauve, size: 10.5, anchor: "middle", weight: 600 });
+          s += P("M288 128 L288 154", { stroke: C.mauve, marker: "mauve", sw: 1.5 });
+          s += B(282, 156, 100, 42, "QtyPicker", C.mauve, { fill: C.crust, size: 12 });
+          s += T(332, 212, "useState(1)", { fill: C.sub, size: 10, anchor: "middle" });
+          s += R(282, 224, 100, 28, { fill: "rgba(203,166,247,0.12)", stroke: C.mauve, rx: 999 });
+          s += T(332, 242, "− 1 +", { fill: C.text, size: 12, anchor: "middle", weight: 600 });
+          return s;
+        },
+
+        gpu: () => {
+          let s = "";
+          s += R(14, 74, 126, 80, { fill: C.crust, stroke: C.blue, rx: 8 });
+          s += R(26, 86, 102, 46, { fill: C.mantle, stroke: C.s1, rx: 4 });
+          s += `<path d="M2 164 h150 l-12 14 h-126 z" fill="${C.s0}" stroke="${C.blue}" stroke-width="1.5"/>`;
+          s += T(77, 114, "your tools", { fill: C.blue, size: 12, anchor: "middle", weight: 600 });
+          s += T(77, 198, "localhost", { fill: C.sub, size: 11, anchor: "middle" });
+          s += R(168, 86, 64, 44, { fill: C.mantle, stroke: C.teal, rx: 999, dash: "4 3" });
+          s += T(200, 112, "ssh -L", { fill: C.teal, size: 11, anchor: "middle", weight: 600 });
+          s += T(200, 152, "11434", { fill: C.teal, size: 12, anchor: "middle" });
+          s += P("M140 108 L160 108", { stroke: C.teal, marker: "teal", sw: 1.6 });
+          s += P("M240 108 L286 108", { stroke: C.teal, marker: "teal", sw: 1.6 });
+
+          s += `<path d="M296 150 a22 22 0 0 1 8 -39 a34 34 0 0 1 62 -6 a24 24 0 0 1 16 45 z" fill="${C.s0}" stroke="${C.peach}" stroke-width="1.7"/>`;
+          s += R(290, 148, 90, 112, { fill: C.crust, stroke: C.peach, rx: 10 });
+          s += T(335, 170, "InstaBox", { fill: C.peach, size: 12, anchor: "middle", weight: 600 });
+          s += T(335, 192, "NVIDIA L4", { fill: C.yellow, size: 12, anchor: "middle", weight: 600 });
+          s += R(306, 208, 58, 34, { fill: "rgba(250,179,135,0.13)", stroke: C.peach, rx: 6 });
+          for (let r = 0; r < 2; r++)
+            for (let c = 0; c < 4; c++) s += R(314 + c * 11, 216 + r * 11, 7, 7, { fill: C.peach, rx: 1.5, stroke: "none" });
+          s += T(335, 286, "model stays remote", { fill: C.over, size: 10.5, anchor: "middle" });
+          return s;
+        },
+
+        sessions: () => {
+          let s = "";
+          s += R(16, 118, 124, 74, { fill: C.crust, stroke: C.s2, rx: 8 });
+          s += R(28, 128, 100, 42, { fill: C.mantle, stroke: C.s1, rx: 4 });
+          s += `<path d="M4 192 h148 l-10 12 h-128 z" fill="${C.s0}" stroke="${C.s2}" stroke-width="1.4"/>`;
+          s += T(78, 114, "laptop asleep", { fill: C.over, size: 10.5, anchor: "middle" });
+          s += T(78, 154, "z z z", { fill: C.s2, size: 13, anchor: "middle", weight: 600 });
+          s += R(56, 208, 52, 74, { fill: C.crust, stroke: C.pink, rx: 9 });
+          s += R(66, 218, 32, 42, { fill: C.mantle, stroke: C.s0, rx: 3 });
+          s += R(72, 230, 20, 18, { fill: "rgba(166,227,161,0.2)", stroke: C.green, rx: 3 });
+          s += T(82, 243, "✓", { fill: C.green, size: 12, anchor: "middle" });
+          s += T(82, 274, "approve", { fill: C.pink, size: 9.5, anchor: "middle" });
+
+          s += P("M142 154 C182 154 196 154 236 154", { stroke: C.over, dash: "4 4", sw: 1.6 });
+          s += P("M110 216 C176 216 196 190 236 182", { stroke: C.pink, dash: "4 4", sw: 1.6, marker: "pink" });
+
+          s += R(238, 30, 150, 248, { fill: C.crust, stroke: C.teal, rx: 12 });
+          s += R(250, 42, 126, 30, { fill: C.s0, rx: 7 });
+          s += T(262, 62, "InstaBox", { fill: C.teal, size: 12, weight: 600 });
+          s += dot(360, 57, 4, C.green);
+          const lines = ["T3 Code server", "Claude Code", "thread 042", "sleep-proof"];
+          lines.forEach((t, i) => {
+            const y = 86 + i * 38;
+            s += R(250, y, 126, 28, { fill: i < 2 ? C.mantle : "rgba(148,226,213,0.1)", stroke: i < 2 ? C.s0 : C.teal, rx: 6 });
+            s += T(262, y + 18, t, { fill: i < 2 ? C.text : C.teal, size: 10.5 });
+          });
+          s += T(313, 258, "keeps running", { fill: C.over, size: 10.5, anchor: "middle" });
+          return s;
+        },
+
+        ios: () => {
+          let s = "";
+          s += `<path d="M26 104 a18 18 0 0 1 7 -32 a28 28 0 0 1 52 -5 a20 20 0 0 1 12 37 z" fill="${C.s0}" stroke="${C.peach}" stroke-width="1.6"/>`;
+          s += R(14, 102, 132, 152, { fill: C.crust, stroke: C.peach, rx: 12 });
+          s += T(80, 128, "InstaBox macOS", { fill: C.peach, size: 12, anchor: "middle", weight: 600 });
+          s += R(28, 142, 104, 32, { fill: C.mantle, stroke: C.s0, rx: 6 });
+          s += T(80, 162, "Xcode preinstalled", { fill: C.sub, size: 10.5, anchor: "middle" });
+          s += T(80, 194, "xcodebuild test", { fill: C.teal, size: 12, anchor: "middle", weight: 600 });
+          s += T(80, 212, "24 GiB · 256 GiB", { fill: C.over, size: 10, anchor: "middle" });
+          s += R(34, 226, 92, 20, { fill: "rgba(249,226,175,0.12)", stroke: C.yellow, rx: 999 });
+          s += T(80, 240, "$0.50 / hour", { fill: C.yellow, size: 9.5, anchor: "middle" });
+
+          s += P("M152 150 L238 150", { stroke: C.teal, marker: "teal", sw: 1.8 });
+          s += T(195, 138, "build + test", { fill: C.teal, size: 10, anchor: "middle" });
+
+          s += R(244, 26, 122, 250, { fill: C.crust, stroke: C.text, rx: 22, sw: 2 });
+          s += R(282, 38, 46, 14, { fill: C.crust, stroke: C.text, rx: 7 });
+          s += R(256, 62, 98, 186, { fill: C.mantle, rx: 10 });
+          s += bar(268, 78, 48, 7, C.blue);
+          s += R(268, 96, 74, 40, { fill: C.s0, stroke: C.s1, rx: 6 });
+          s += T(305, 121, "Demo.app", { fill: C.sub, size: 10, anchor: "middle" });
+          s += R(268, 146, 74, 26, { fill: "rgba(94,162,255,0.1)", stroke: C.blue, rx: 5 });
+          s += T(305, 163, "Build & Test", { fill: C.blue, size: 9.5, anchor: "middle" });
+          s += R(268, 182, 74, 44, { fill: "rgba(166,227,161,0.12)", stroke: C.green, rx: 6 });
+          s += T(305, 201, "✓ tests pass", { fill: C.green, size: 10.5, anchor: "middle", weight: 600 });
+          s += T(305, 216, "Simulator", { fill: C.sub, size: 9, anchor: "middle" });
+          s += bar(286, 266, 38, 4, C.s2);
+          return s;
+        },
+
+        trailingupdate: () => {
+          let s = "";
+          s += R(16, 16, 112, 32, { fill: "rgba(203,166,247,0.14)", stroke: C.mauve, rx: 999 });
+          s += T(72, 36, "Prettier", { fill: C.mauve, size: 12, anchor: "middle", weight: 600 });
+          s += R(140, 16, 102, 32, { fill: C.crust, stroke: C.s0, rx: 999 });
+          s += T(191, 36, "ESLint", { fill: C.over, size: 12, anchor: "middle" });
+          s += P("M258 32 L334 32", { stroke: C.over, marker: "sub", sw: 1.5 });
+          s += T(370, 36, "format", { fill: C.sub, size: 10.5, anchor: "end" });
+
+          s += R(16, 64, 368, 196, { fill: C.crust, stroke: C.s0, rx: 10 });
+          s += T(32, 88, "object.ts", { fill: C.over, size: 10.5 });
+          s += T(368, 88, "saved", { fill: C.teal, size: 10.5, anchor: "end" });
+          s += Ln(32, 98, 368, 98, { stroke: C.s0, sw: 1 });
+          s += T(32, 122, "const object = {", { fill: C.sub, size: 12 });
+          s += T(32, 144, '  first: "hello",', { fill: C.sub, size: 12 });
+          s += R(26, 154, 348, 24, { fill: "rgba(243,139,168,0.12)", rx: 5 });
+          s += T(42, 170, '-  last: "goodbye"', { fill: C.red, size: 12 });
+          s += R(26, 182, 348, 24, { fill: "rgba(166,227,161,0.13)", rx: 5 });
+          s += T(42, 198, '+  last: "goodbye",', { fill: C.green, size: 12 });
+          s += R(26, 210, 348, 24, { fill: "rgba(166,227,161,0.13)", rx: 5 });
+          s += T(42, 226, '+  final: "the end",', { fill: C.green, size: 12 });
+          s += T(32, 248, "};", { fill: C.sub, size: 12 });
+
+          s += R(16, 272, 176, 22, { fill: C.mantle, stroke: C.s0, rx: 999 });
+          s += T(104, 287, "comma-dangle: off", { fill: C.over, size: 10, anchor: "middle" });
+          s += R(204, 272, 180, 22, { fill: "rgba(148,226,213,0.1)", stroke: C.teal, rx: 999 });
+          s += T(294, 287, "formatter owns the comma", { fill: C.teal, size: 10, anchor: "middle" });
+          return s;
+        },
+
+        cycle: () => {
+          let s = "";
+          const n = (x, y, w, label, c) => B(x, y, w, 34, label, c, { fill: C.crust, size: 11.5 });
+          s += n(20, 118, 108, "router.js", C.mauve);
+          s += n(146, 28, 108, "routes.js", C.blue);
+          s += n(272, 118, 108, "SomeComponent", C.pink);
+          s += n(146, 208, 108, "actions.js", C.teal);
+          s += R(156, 110, 88, 50, { fill: "rgba(243,139,168,0.12)", stroke: C.red, rx: 999 });
+          s += T(200, 132, "require", { fill: C.red, size: 10.5, anchor: "middle", weight: 600 });
+          s += T(200, 147, "cycle", { fill: C.red, size: 10.5, anchor: "middle", weight: 600 });
+          s += P("M128 128 L160 68", { stroke: C.mauve, marker: "mauve", sw: 1.5 });
+          s += P("M222 62 L278 128", { stroke: C.blue, marker: "blue", sw: 1.5 });
+          s += P("M278 152 L222 220", { stroke: C.pink, marker: "pink", sw: 1.5 });
+          s += P("M160 224 L128 154", { stroke: C.teal, marker: "teal", sw: 1.5 });
+          s += R(24, 270, 352, 22, { fill: "rgba(203,166,247,0.12)", stroke: C.mauve, rx: 999 });
+          s += T(200, 285, "proxy exports the router before routes import it", { fill: C.mauve, size: 10, anchor: "middle" });
+          return s;
+        },
+
+        clienttree: () => {
+          let s = "";
+          const card = (x, y, w, label, sub, color) => {
+            let out = R(x, y, w, 48, { fill: C.crust, stroke: color, rx: 9 });
+            if (sub) {
+              out += T(x + w / 2, y + 21, label, { fill: C.text, size: 12.5, anchor: "middle", weight: 600 });
+              out += T(x + w / 2, y + 37, sub, { fill: color, size: 9.5, anchor: "middle" });
+            } else {
+              out += T(x + w / 2, y + 29, label, { fill: C.text, size: 12.5, anchor: "middle", weight: 600 });
+            }
+            return out;
+          };
+          s += R(14, 14, 176, 274, { fill: "rgba(243,139,168,0.05)", stroke: C.red, rx: 11, dash: "5 4", sw: 1.3 });
+          s += T(28, 36, "use client on the page", { fill: C.red, size: 10.5, weight: 600 });
+          s += card(38, 50, 128, "Page", '"use client"', C.red);
+          s += P("M102 98 L102 116", { stroke: C.red, marker: "red", sw: 1.4 });
+          s += card(38, 118, 128, "Product", "", C.red);
+          s += P("M102 166 L102 184", { stroke: C.red, marker: "red", sw: 1.4 });
+          s += card(38, 186, 128, "QtyPicker", "", C.red);
+          s += T(102, 252, "whole tree ships JS", { fill: C.red, size: 10, anchor: "middle" });
+          s += T(102, 270, "fetch runs in browser", { fill: C.over, size: 9.5, anchor: "middle" });
+
+          s += R(210, 14, 176, 274, { fill: "rgba(166,227,161,0.05)", stroke: C.green, rx: 11, dash: "5 4", sw: 1.3 });
+          s += T(224, 36, "use client on the leaf", { fill: C.green, size: 10.5, weight: 600 });
+          s += card(234, 50, 128, "Page", "server · fetch()", C.blue);
+          s += P("M298 98 L298 116", { stroke: C.blue, marker: "blue", sw: 1.4 });
+          s += card(234, 118, 128, "Product", "server", C.sky);
+          s += P("M298 166 L298 184", { stroke: C.green, marker: "green", sw: 1.4 });
+          s += card(234, 186, 128, "QtyPicker", '"use client"', C.mauve);
+          s += T(298, 252, "one small interactive leaf", { fill: C.green, size: 10, anchor: "middle" });
+          s += T(298, 270, "serialisable props only", { fill: C.over, size: 9.5, anchor: "middle" });
+          return s;
+        },
+
+        isoflow: () => {
+          let s = "";
+          const col = (x, title, c, lines) => {
+            let out = R(x, 30, 116, 230, { fill: C.crust, stroke: c, rx: 11 });
+            out += T(x + 58, 54, title, { fill: c, size: 11.5, anchor: "middle", weight: 600 });
+            lines.forEach((l, i) => (out += T(x + 58, 86 + i * 24, l, { fill: i === 0 ? C.text : C.sub, size: 10.5, anchor: "middle" })));
+            return out;
+          };
+          s += col(12, "1 · request", C.yellow, ["GET /posts", "Express", "match route", "load data"]);
+          s += col(142, "2 · render", C.teal, ["renderToString", "<App />", "HTML string", "no DOM yet"]);
+          s += col(272, "3 · hydrate", C.blue, ["send HTML", "paint fast", "React attaches", "clicks work"]);
+          s += P("M128 146 L138 146", { stroke: C.yellow, marker: "yellow", sw: 1.8 });
+          s += P("M258 146 L268 146", { stroke: C.teal, marker: "teal", sw: 1.8 });
+          s += T(200, 286, "same component tree, two runtimes", { fill: C.over, size: 10.5, anchor: "middle" });
+          return s;
+        },
+      };
+
+      const q = new URLSearchParams(location.search);
+      const title = q.get("title") ?? "Post title";
+      const motifName = q.get("motif") ?? "flux";
+      const caption = q.get("caption") ?? motifName;
+      const kicker = q.get("kicker") ?? "Field notes";
+      const date = q.get("date") ?? "";
+      const tags = (q.get("tags") ?? "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+      const layout = q.get("layout") ?? "cover";
+
+      document.getElementById("title").textContent = title;
+      document.getElementById("caption").textContent = caption;
+      document.getElementById("date").textContent = date;
+      document.getElementById("kicker").textContent = kicker;
+      document.getElementById("tags").innerHTML = tags.slice(0, 3).map((t) => `<span class="tag">${t}</span>`).join("");
+
+      const build = () => {
+        document.getElementById("motif").innerHTML = svgOpen((motifs[motifName] ?? motifs.flux)());
+      };
+
+      if (layout === "figure") {
+        document.body.classList.add("figure-mode");
+        document.getElementById("title").style.display = "none";
+      }
+
+      const fitTitle = () => {
+        if (layout === "figure") return;
+        const el = document.getElementById("title");
+        let size = 68;
+        el.style.fontSize = size + "px";
+        while (el.scrollHeight > 332 && size > 36) {
+          size -= 2;
+          el.style.fontSize = size + "px";
+        }
+      };
+
+      build();
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          fitTitle();
+          document.documentElement.dataset.ready = "1";
+        });
+      } else {
+        fitTitle();
+        document.documentElement.dataset.ready = "1";
+      }
+    </script>
+  </body>
+</html>

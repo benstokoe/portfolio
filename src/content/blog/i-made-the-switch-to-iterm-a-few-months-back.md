@@ -1,8 +1,8 @@
 ---
 title: "Better workflow with iTerm2"
 publishDate: "2014-03-14"
-image: "../../assets/blog/i-made-the-switch-to-iterm-a-few-months-back-cover.jpg"
-imageAlt: "red and blue doodle artwork with black background"
+image: "../../assets/blog/i-made-the-switch-to-iterm-a-few-months-back-cover.png"
+imageAlt: "Cover schematic of an iTerm2 hotkey overlay terminal window above an editor"
 tags:
   - "Terminal"
   - "Workflow"

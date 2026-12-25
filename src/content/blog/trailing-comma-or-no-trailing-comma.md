@@ -1,8 +1,8 @@
 ---
 title: "Trailing comma, or no trailing comma"
 publishDate: "2017-10-06"
-image: "../../assets/blog/trailing-comma-or-no-trailing-comma-cover.jpg"
-imageAlt: "a blurry image of a blue and pink background"
+image: "../../assets/blog/trailing-comma-or-no-trailing-comma-cover.png"
+imageAlt: "Cover diff comparison showing a trailing comma reduces adding an object key to one changed line"
 tags:
   - "Javascript"
   - "Git"

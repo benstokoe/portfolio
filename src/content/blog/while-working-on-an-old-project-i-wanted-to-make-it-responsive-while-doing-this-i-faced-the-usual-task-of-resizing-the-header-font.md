@@ -1,8 +1,8 @@
 ---
 title: "Using rems for responsive text"
 publishDate: "2014-02-19"
-image: "../../assets/blog/while-working-on-an-old-project-i-wanted-to-make-it-responsi-cover.jpg"
-imageAlt: "blue and red triangles wallpaper"
+image: "../../assets/blog/while-working-on-an-old-project-i-wanted-to-make-it-responsive-while-doing-this-i-faced-the-usual-task-of-resizing-the-header-font-cover.png"
+imageAlt: "Cover schematic of one rem type scale across 390, 960 and 1440 pixel viewports"
 tags:
   - "CSS"
 ---

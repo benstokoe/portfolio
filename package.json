@@ -16,7 +16,8 @@
     "check": "astro check",
     "astro": "astro",
     "lint": "eslint .",
-    "og:image": "node scripts/og-image.mjs"
+    "og:image": "node scripts/og-image.mjs",
+    "blog:covers": "node scripts/blog-covers.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",

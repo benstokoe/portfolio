@@ -1,8 +1,8 @@
 ---
 title: "Editor themes"
 publishDate: "2015-05-12"
-image: "../../assets/blog/editor-themes-cover.jpg"
-imageAlt: "red swirl light photography"
+image: "../../assets/blog/editor-themes-cover.png"
+imageAlt: "Cover grid of four editor palette previews: Solarized Dark, Flat, Mocha and Latte"
 tags: []
 ---
 

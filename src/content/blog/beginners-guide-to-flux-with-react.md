@@ -1,8 +1,8 @@
 ---
 title: "Beginners guide to Flux with React"
 publishDate: "2015-02-19"
-image: "../../assets/blog/beginners-guide-to-flux-with-react-cover.jpg"
-imageAlt: "pink and black wallpaper"
+image: "../../assets/blog/beginners-guide-to-flux-with-react-cover.png"
+imageAlt: "Cover diagram of the Flux data flow: Action to Dispatcher to Store to View and back to Action"
 tags: []
 ---
 

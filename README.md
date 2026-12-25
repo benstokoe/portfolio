@@ -90,6 +90,7 @@ Bing Webmaster Tools can import the site from Google Search Console, or add
 - `pnpm check` – type/content check
 - `pnpm lint` – ESLint
 - `pnpm og:image` – re-render `public/og-image.png` (1200×630) from `design/og-image.html`
+- `pnpm blog:covers` – re-render every blog cover (and the inline schematics) from `design/blog-cover.html`
 
 ## Theming
 
@@ -134,6 +135,12 @@ Changing the palette means a daisyUI entry in `tailwind.config.cjs`, a token blo
 ## Social card
 
 `public/og-image.png` is generated, not hand-drawn: `design/og-image.html` is the source (Allo from `src/assets/fonts`, Catppuccin Mocha palette, name + role + host), and `scripts/og-image.mjs` serves the repo over a throwaway localhost port, screenshots the page at exactly 1200×630 with a local headless Chrome and writes the PNG. The script uses `CHROME_PATH`, then a Playwright Chromium from the ms-playwright cache, then system Chrome. Edit the HTML, run `pnpm og:image`, commit the PNG.
+
+## Blog covers
+
+Each post's 1200×630 cover is generated, not hand-drawn. `design/blog-cover.html` is the shared template (Catppuccin Mocha ground, Allo title, mono labels and a per-post SVG motif) and `scripts/blog-covers.mjs` reads each post's frontmatter, passes the title, date, tags and motif as query parameters, and screenshots the page at 1200×630 through a local headless Chrome. The motif and caption for every post live in the `covers` map in the script; adding a post means adding an entry there. The same template renders the three inline schematics (`layout=figure`) from the `figures` map. Run `pnpm blog:covers` (or `pnpm blog:covers --only <slug>`), commit the PNGs in `src/assets/blog/`, and point the post's `image` frontmatter at the new file.
+
+Covers use a dark Mocha ground with a thin outer hairline. On the Latte theme they read as a deliberate dark plate inside the rounded card and hero frame, so the same raster works in both themes without a second light variant.
 
 ## Contact form (Cloudflare Email Routing)
 

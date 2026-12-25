@@ -1,12 +1,14 @@
 ---
 title: "Isomorphic React with Node/Express"
 publishDate: "2015-05-15"
-image: "../../assets/blog/isomorphic-react-with-nodeexpress-cover.jpg"
-imageAlt: "light decorations in dark area"
+image: "../../assets/blog/isomorphic-react-with-nodeexpress-cover.png"
+imageAlt: "Cover schematic of React rendered on Node/Express, sent as HTML, then hydrated in the browser"
 tags: []
 ---
 
 Lately I have finally got round to make an isomorphic React app. Meaning that the app is initially rendered on the server and then passed to the client as html which is rendered and then React takes over.
+
+![Diagram of an isomorphic React request: Express handles the request, React renders to an HTML string, the browser paints it and React hydrates the markup](../../assets/blog/isomorphic-react-with-nodeexpress-flow.png)
 
 At the simplest level setting up React isomorphically is very easy.
 
