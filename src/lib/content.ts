@@ -38,7 +38,9 @@ export const isPublished = (post: { data: { publishDate: Date } }) =>
 
 export const getPostsByDate = async () =>
   (await getCollection("blog", isPublished)).sort(
-    (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+    (a, b) =>
+      b.data.publishDate.getTime() - a.data.publishDate.getTime() ||
+      a.data.title.localeCompare(b.data.title),
   );
 
 export const getPost = async (id: string) => {
