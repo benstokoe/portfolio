@@ -177,5 +177,5 @@ pnpm build && pnpm exec wrangler deploy --dry-run   # prints modules, assets cou
 
 There are no secrets stored in the repository, but one build variable matters:
 
-- **`SITE_URL`** (for example `https://benstokoe.co.uk`) sets canonicals, `og:url`, the JSON-LD `@id`s, `sitemap.xml` and `robots.txt`. Without it the build falls back to the `workers.dev` origin and prints a loud warning; nothing points at the wrong host silently.
-- Set `REQUIRE_SITE_URL=1` alongside it to turn that warning into a failed build. Only do that once `SITE_URL` is set in Workers Builds, or deploys will stop.
+- **`SITE_URL`** sets canonicals, `og:url`, the JSON-LD `@id`s, `sitemap.xml`, `robots.txt` and the RSS feed. It defaults to `https://benstokoe.co.uk`, so a Workers Builds deploy needs no environment variables. Set it explicitly to override the origin for previews; a build using another origin prints a loud warning.
+- Set `REQUIRE_SITE_URL=1` to fail any build whose origin is not the production `https://benstokoe.co.uk`.
