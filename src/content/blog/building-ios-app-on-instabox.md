@@ -7,7 +7,7 @@ tags:
   - "iOS"
   - "Xcode"
   - "Cloud"
-metaTitle: "Building and testing iOS apps on InstaBox"
+metaTitle: "Building iOS apps and tests on InstaBox"
 metaDescription: "Run Xcode builds and simulator tests on an InstaBox Mac while your own Mac is busy, with a fair comparison of one test on both machines."
 ---
 

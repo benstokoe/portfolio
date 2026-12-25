@@ -3,13 +3,27 @@ import BlogPostCard from "@/components/BlogPostCard.astro";
 import PageTitle from "@/components/PageTitle.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getPostsByDate, getSite } from "@/lib/content";
+import { breadcrumbList } from "@/lib/schema";
 
 const page = await getPage("blog");
 const site = await getSite();
 const posts = await getPostsByDate();
+const canonical = Astro.site ? new URL("/blog", Astro.site).href : "/blog";
+const schema = Astro.site
+  ? [
+      breadcrumbList(Astro.site, canonical, [
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+      ]),
+    ]
+  : [];
 ---
 
-<Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
+<Layout
+  title={page.data.metaTitle ?? `${page.data.title} | ${site.data.name}`}
+  description={page.data.metaDescription}
+  schema={schema}
+>
   <div class="laptop:mt-20 mt-10">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
 

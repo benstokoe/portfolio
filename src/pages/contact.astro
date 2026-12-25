@@ -5,13 +5,27 @@ import ContactForm from "@/components/ContactForm.astro";
 import PageTitle from "@/components/PageTitle.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getSite } from "@/lib/content";
+import { breadcrumbList } from "@/lib/schema";
 
 const page = await getPage("contact");
 const site = await getSite();
 const { Content } = await render(page);
+const canonical = Astro.site ? new URL("/contact", Astro.site).href : "/contact";
+const schema = Astro.site
+  ? [
+      breadcrumbList(Astro.site, canonical, [
+        { name: "Home", path: "/" },
+        { name: page.data.title!, path: "/contact" },
+      ]),
+    ]
+  : [];
 ---
 
-<Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
+<Layout
+  title={page.data.metaTitle ?? `${page.data.title} | ${site.data.name}`}
+  description={page.data.metaDescription}
+  schema={schema}
+>
   <PageTitle title={page.data.title!} colour={page.data.colour} />
 
   <div class="contact-intro mt-6 laptop:w-3/5 text-ink-dim">

@@ -6,7 +6,7 @@ imageAlt: "a snowboarder is going down a snowy hill"
 tags: []
 ---
 
-This is a follow up post to the [History Store in Flux](http://blog.benstokoe.co.uk/flux-history) post where I described how I created my own History store In Flux.
+This is a follow up post to the [History Store in Flux](/blog/history-store-in-flux) post where I described how I created my own History store In Flux.
 
 Using React Router for your routing and browser history is a much safer option then doing it yourself hence why I use it now in projects.
 

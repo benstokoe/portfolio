@@ -50,6 +50,8 @@ const projects = defineCollection({
     z.object({
       slug: z.string().optional(),
       name: z.string(),
+      metaTitle: z.string().optional(),
+      metaDescription: z.string().optional(),
       description: z.string(),
       role: z.string(),
       technologies: z.string(),

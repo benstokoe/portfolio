@@ -1,5 +1,6 @@
 ---
 name: "Sky"
+metaTitle: "Sky: React sites and features | Ben Stokoe"
 description: "Developing new sites and features for Sky, such as the Help area."
 role: "Frontend Developer"
 technologies: "React, Backbone, Ruby"

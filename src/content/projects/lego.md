@@ -1,5 +1,6 @@
 ---
 name: "Lego"
+metaTitle: "LEGO: React store replatform | Ben Stokoe"
 description: "Replatforming LEGO store to a React app that could handle thousands of visitors a day and multi national sites."
 role: "Frontend Developer"
 technologies: "React, Redux, Express"

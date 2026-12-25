@@ -1,5 +1,6 @@
 ---
 name: "John Lewis"
+metaTitle: "John Lewis: micro front ends | Ben Stokoe"
 description: "Rebrand of the old site, while breaking down into micro front ends such as product listing."
 role: "Frontend Developer"
 technologies: "React, Handlebars, HTML, CSS"

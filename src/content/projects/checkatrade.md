@@ -1,5 +1,6 @@
 ---
 name: "Checkatrade"
+metaTitle: "Checkatrade: React replatform | Ben Stokoe"
 description: "Replatforming of the old monolithic site into a brand new React and Nextjs performant site and making many UX updates."
 role: "Senior Frontend Developer"
 technologies: "React, Next.js, Styled Components, GraphQL"

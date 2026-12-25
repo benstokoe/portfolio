@@ -119,7 +119,7 @@ var TodoActions = {
 
 What this does it calls the **dispatch** method of the **AppDispatcher** (which we don’t really need to worry about as we are using Facebook’s own open source one). We pass an actionType, in this case we pass an Enum constant (done by the [KeyMirror](https://github.com/STRML/keyMirror) Node package) to describe the actionType. The actionType we send is **TODO\_CREATE**, which we use to notify that we want to create a new todo. And we also pass throught the text of the new Todo.
 
-In our **TodoStore** we then register a callback to the AppDispatcher. If you are interested in how this works then I found this [source code](http://facebook.github.io/flux/docs/todo-list.html#creating-a-dispatcher) to be helpful.
+In our **TodoStore** we then register a callback to the AppDispatcher. If you are interested in how this works then I found this [source code](https://github.com/facebookarchive/flux/tree/main/examples/flux-todomvc) to be helpful.
 
 ```javascript title="router.js"
 AppDispatcher.register(function(action) {
@@ -160,7 +160,7 @@ This uses Nodes EventEmitter to emit the **CHANGE\_EVENT** to any component that
 componentDidMount: function() { TodoStore.addChangeListener(this._onChange); }
 ```
 
-TodoStore adds as a listener on the server. More information can be seen on the event emitter [API docs](http://nodejs.org/api/events.html).
+TodoStore adds as a listener on the server. More information can be seen on the event emitter [API docs](https://nodejs.org/api/events.html).
 
 ```javascript title="router.js"
 addChangeListener: function(callback) { this.on(CHANGE_EVENT, callback); }

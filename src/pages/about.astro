@@ -6,15 +6,29 @@ import HomeSliceLayout from "@/components/HomeSliceLayout.astro";
 import PageTitle from "@/components/PageTitle.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getSite } from "@/lib/content";
+import { breadcrumbList } from "@/lib/schema";
 
 const page = await getPage("about");
 const site = await getSite();
 const { techStats, aboutTitle } = page.data;
 const { Content } = await render(page);
 const now = new Date();
+const canonical = Astro.site ? new URL("/about", Astro.site).href : "/about";
+const schema = Astro.site
+  ? [
+      breadcrumbList(Astro.site, canonical, [
+        { name: "Home", path: "/" },
+        { name: page.data.title!, path: "/about" },
+      ]),
+    ]
+  : [];
 ---
 
-<Layout title={`${page.data.title} | ${site.data.name}`} description={page.data.metaDescription}>
+<Layout
+  title={page.data.metaTitle ?? `${page.data.title} | ${site.data.name}`}
+  description={page.data.metaDescription}
+  schema={schema}
+>
   <div class="mt-10 laptop:mt-20">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
 

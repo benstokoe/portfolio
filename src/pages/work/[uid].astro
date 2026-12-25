@@ -2,7 +2,8 @@
 import { Image } from "astro:assets";
 
 import Layout from "@/layouts/Layout.astro";
-import { getProjectsByOrder, getSite, projectSlug } from "@/lib/content";
+import { getProjectsByOrder, getRelatedPosts, getSite, projectSlug } from "@/lib/content";
+import { breadcrumbList, projectWork } from "@/lib/schema";
 
 export async function getStaticPaths() {
   const projects = await getProjectsByOrder();
@@ -11,10 +12,39 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props;
 const site = await getSite();
-const { name, description, role, technologies, image, imageAlt, url } = project.data;
+const {
+  name,
+  description,
+  role,
+  technologies,
+  image,
+  imageAlt,
+  url,
+  metaTitle,
+  metaDescription,
+} = project.data;
+
+const canonical = Astro.site
+  ? new URL(`/work/${projectSlug(project)}`, Astro.site).href
+  : `/work/${projectSlug(project)}`;
+const schema = Astro.site
+  ? [
+      projectWork(Astro.site, canonical, project),
+      breadcrumbList(Astro.site, canonical, [
+        { name: "Home", path: "/" },
+        { name: "Work", path: "/work" },
+        { name, path: `/work/${projectSlug(project)}` },
+      ]),
+    ]
+  : [];
+const relatedPosts = await getRelatedPosts(technologies);
 ---
 
-<Layout title={`${name} | ${site.data.name}`} description={description}>
+<Layout
+  title={metaTitle ?? `${name} | ${site.data.name}`}
+  description={metaDescription ?? description}
+  schema={schema}
+>
   <div class="mt-10 laptop:mt-20">
     <a class="back-link" href="/work">← All work</a>
 
@@ -71,5 +101,27 @@ const { name, description, role, technologies, image, imageAlt, url } = project.
     <div class="mt-8 text-2xl article-body prose-measure">
       <p>{project.body?.trim()}</p>
     </div>
+
+    {
+      relatedPosts.length > 0 && (
+        <section class="mt-16" aria-labelledby="related-posts">
+          <h2 id="related-posts" class="text-2xl font-semibold text-secondary">
+            Related writing
+          </h2>
+          <ul class="mt-4 flex flex-col gap-2 text-xl">
+            {relatedPosts.map((post) => (
+              <li>
+                <a
+                  class="link-arrow text-ink-accent hover:text-ink-primary"
+                  href={`/blog/${post.id}`}
+                >
+                  {post.data.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
   </div>
 </Layout>
