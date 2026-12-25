@@ -52,15 +52,17 @@ const cspInlineScriptHashes = () => ({
 });
 
 /*
- * `site` drives canonicals, og:url, JSON-LD and the sitemap, so falling back to
- * workers.dev silently would publish the wrong origin. Local dev keeps the
- * fallback; a build without SITE_URL warns loudly, and fails when
- * REQUIRE_SITE_URL=1 is set (see README).
+ * `site` drives canonicals, og:url, JSON-LD, robots.txt and the sitemap. Production
+ * builds without SITE_URL use the apex domain so git-triggered builds match the
+ * live site; SITE_URL still overrides it for previews and warns when it points
+ * elsewhere. REQUIRE_SITE_URL=1 also warns and fails on a non-production origin.
  */
-const FALLBACK_SITE = "https://ben-stokoe-portfolio.benstokoe.workers.dev";
+const PRODUCTION_SITE = "https://benstokoe.co.uk";
 
 const envSite = process.env.SITE_URL?.trim();
-const site = envSite || FALLBACK_SITE;
+const site = envSite || PRODUCTION_SITE;
+const overriddenElsewhere = Boolean(envSite) && envSite !== PRODUCTION_SITE;
+const requireSiteUrl = process.env.REQUIRE_SITE_URL === "1";
 
 // Editor-time date in London, so a post dated today publishes on any build that day.
 const publishCutoff = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London" }).format(
@@ -69,11 +71,11 @@ const publishCutoff = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Londo
 
 const isBuild = process.argv.some((argument) => argument === "build" || argument === "generate");
 
-if (!envSite && isBuild) {
-  if (process.env.REQUIRE_SITE_URL === "1") {
+if (isBuild && (overriddenElsewhere || requireSiteUrl)) {
+  if (requireSiteUrl && site !== PRODUCTION_SITE) {
     throw new Error(
-      "SITE_URL is not set, so canonicals, og:url, JSON-LD and robots.txt would point at " +
-        `${FALLBACK_SITE}. Set SITE_URL (Workers Builds: Settings → Build → Variables and secrets).`,
+      `SITE_URL is ${site}, not the production origin ${PRODUCTION_SITE}. ` +
+        "Canonicals, og:url, JSON-LD and robots.txt would point at the wrong host.",
     );
   }
 
@@ -81,9 +83,9 @@ if (!envSite && isBuild) {
     [
       "",
       "!".repeat(78),
-      "! astro.config.mjs: SITE_URL is not set.",
-      `! Canonicals, og:url, JSON-LD and robots.txt will use ${FALLBACK_SITE}.`,
-      "! Set SITE_URL for a production build, or REQUIRE_SITE_URL=1 to fail instead.",
+      `! astro.config.mjs: site is ${site}, not ${PRODUCTION_SITE}.`,
+      "! Canonicals, og:url, JSON-LD, robots.txt and sitemap.xml use this origin.",
+      "! Unset SITE_URL in production, or clear REQUIRE_SITE_URL.",
       "!".repeat(78),
       "",
     ].join("\n"),
