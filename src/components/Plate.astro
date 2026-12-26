@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+import { projectSlug } from "@/lib/content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  sizes?: string;
+  aspect?: string;
+  eager?: boolean;
+  class?: string;
+}
+
+const {
+  project,
+  sizes = "100vw",
+  aspect = "aspect-[3/2]",
+  eager = false,
+  class: className = "",
+} = Astro.props;
+const { name, image, imageAlt } = project.data;
+---
+
+<div
+  class={`plate ${className}`}
+  style={`view-transition-name: work-${projectSlug(project)}`}
+>
+  <div class="plate-bar" aria-hidden="true">
+    <span class="plate-dot"></span>
+    <span class="plate-dot"></span>
+    <span class="plate-dot"></span>
+    <span class="plate-url">{name}</span>
+  </div>
+  <div class="plate-screen card-media">
+    <Image
+      src={image}
+      alt={imageAlt ?? `${name} website screenshot`}
+      widths={[480, 800, 1280, 1920]}
+      sizes={sizes}
+      format="avif"
+      loading={eager ? "eager" : "lazy"}
+      fetchpriority={eager ? "high" : undefined}
+      class={`${aspect} h-auto w-full object-cover object-top`}
+    />
+  </div>
+</div>

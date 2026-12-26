@@ -80,6 +80,9 @@
   --panel-bg: rgb(49 50 68 / 0.45);
   --panel-border: rgb(205 214 244 / 0.14);
   --status-dot: #a6e3a1;
+  --frame-bar: #181825;
+  --plate-shadow: rgb(0 0 0 / 0.55);
+  --plate-fade: rgb(30 30 46 / 0.9);
 }
 
 [data-theme="catppuccin-latte"] {
@@ -88,7 +91,7 @@
   --ink-dim: #43465a;
   --ink-primary: #781fdb;
   --ink-secondary: #992980;
-  --ink-accent: #006269;
+  --ink-accent: #781fdb;
   --ink-info: #8e4300;
   --ink-error: #b50022;
   --focus-ring: #781fdb;
@@ -109,9 +112,9 @@
   --error-bg: rgb(181 0 34 / 0.09);
   --success-border: rgb(0 103 0 / 0.45);
   --success-bg: rgb(0 103 0 / 0.07);
-  --hero-glow-1: rgb(136 57 239 / 0.18);
-  --hero-glow-2: rgb(234 118 203 / 0.14);
-  --hero-glow-3: rgb(23 146 153 / 0.08);
+  --hero-glow-1: transparent;
+  --hero-glow-2: transparent;
+  --hero-glow-3: transparent;
   --card-glow: rgb(136 57 239 / 0.14);
   --progress-1: #8839ef;
   --progress-2: #ea76cb;
@@ -124,10 +127,13 @@
   --code-tab-border: #ccd0da;
   --code-line-number: #5c5f77;
   --toggle-hover-bg: #dce0e8;
-  --rule: rgb(76 79 105 / 0.18);
-  --panel-bg: rgb(255 255 255 / 0.62);
-  --panel-border: rgb(76 79 105 / 0.16);
+  --rule: rgb(76 79 105 / 0.22);
+  --panel-bg: #ffffff;
+  --panel-border: rgb(76 79 105 / 0.2);
   --status-dot: #006700;
+  --frame-bar: #dce0e8;
+  --plate-shadow: rgb(76 79 105 / 0.3);
+  --plate-fade: rgb(255 255 255 / 0.9);
 }
 
 ::selection {
@@ -789,9 +795,9 @@ html[data-motion] [data-split][data-revealed] .word > span {
 /* Hero display type, ledger section indices and status dot */
 
 .hero-title {
-  font-size: clamp(2rem, 5vw, 4.5rem);
-  line-height: 0.98;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
 }
 
 .about-copy p:first-child {
@@ -815,7 +821,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   font-weight: 600;
   letter-spacing: 0.16em;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-primary);
+  color: var(--ink);
 }
 
 .status-dot {
@@ -921,4 +927,156 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .stat-value {
   color: var(--ink);
+}
+
+/* Browser-framed plates, hero eyebrow, cover frames */
+
+.plate {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background-color: var(--panel-bg);
+  box-shadow: 0 28px 56px -34px var(--plate-shadow);
+}
+
+.plate-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2rem;
+  padding: 0 0.9rem;
+  border-bottom: 1px solid var(--panel-border);
+  background-color: var(--frame-bar);
+}
+
+.plate-dot {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--field-border);
+  opacity: 0.65;
+}
+
+.plate-url {
+  margin-left: 0.5rem;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.plate-screen {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--frame-bar);
+}
+
+.plate-screen img,
+.cover-frame img {
+  display: block;
+}
+
+/* Trim a hair off the capture edges so screenshots carry no scrollbar or
+   sliver of browser chrome into the frame. */
+.plate-screen img {
+  width: 101.5%;
+  max-width: none;
+  margin-left: -0.75%;
+}
+
+.cover-frame {
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background-color: var(--panel-bg);
+  box-shadow: 0 28px 56px -34px var(--plate-shadow);
+}
+
+.hero-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .hero-eyebrow {
+    font-size: 0.8125rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+@media (max-width: 767px) {
+  .plate-url {
+    display: none;
+  }
+
+  .plate-bar {
+    height: 1.5rem;
+  }
+}
+
+.logo-text {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.92;
+  transition: opacity var(--duration-hover) ease;
+}
+
+.logo-mark {
+  max-width: 100%;
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.88;
+  transition: opacity var(--duration-hover) ease;
+}
+
+[data-theme="catppuccin-latte"] .logo-mark {
+  filter: brightness(0);
+  opacity: 0.9;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo-cell:hover .logo-mark,
+  .logo-cell:hover .logo-text {
+    opacity: 1;
+  }
+}
+
+.group:hover .cover-frame img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-mark,
+  .logo-text {
+    transition-duration: 1ms;
+  }
+
+  .group:hover .cover-frame img {
+    transform: none;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* The blog covers are drawn on a dark navy ground; on Latte they flip to a
+   light-ground cover so the tiles sit inside the light theme rather than on
+   top of it. */
+[data-theme="catppuccin-latte"] .cover-frame img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.15) contrast(1.12) brightness(0.96);
 }

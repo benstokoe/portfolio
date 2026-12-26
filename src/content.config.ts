@@ -24,10 +24,12 @@ const pages = defineCollection({
     metaDescription: z.string().optional(),
     hero: z
       .object({
+        eyebrow: z.string().optional(),
         taglineOne: z.string(),
         taglineTwo: z.string(),
         taglineThree: z.string(),
         taglineFour: z.string(),
+        deck: z.string().optional(),
       })
       .optional(),
     workTitle: z.string().optional(),
