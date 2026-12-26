@@ -541,24 +541,21 @@
         },
 
         useclient: () => {
-          let s = R(12, 12, 220, 276, { fill: "rgba(137,180,250,0.06)", stroke: C.blue, rx: 12, dash: "6 5", sw: 1.4 });
-          s += R(268, 12, 120, 276, { fill: "rgba(203,166,247,0.07)", stroke: C.mauve, rx: 12, dash: "6 5", sw: 1.4 });
-          s += T(26, 34, "SERVER", { fill: C.blue, size: 11, weight: 700, ls: 1.4 });
-          s += T(282, 34, "CLIENT", { fill: C.mauve, size: 11, weight: 700, ls: 1.4 });
-          s += B(26, 48, 176, 44, "Page · fetch product", C.blue, { fill: C.crust, size: 11.5 });
-          s += P("M114 92 L114 112", { stroke: C.blue, marker: "blue", sw: 1.5 });
-          s += B(26, 114, 176, 44, "Product · server", C.sky, { fill: C.crust, size: 11.5 });
-          s += B(26, 180, 176, 44, "{ name, price }", C.green, { fill: "rgba(166,227,161,0.1)", size: 11.5 });
-          s += T(114, 246, "serialisable props", { fill: C.green, size: 10.5, anchor: "middle" });
-          s += P("M114 158 L114 178", { stroke: C.green, marker: "green", sw: 1.5 });
-          s += P("M202 182 L240 182 L282 182", { stroke: C.green, marker: "green", sw: 1.6 });
-          s += R(248, 100, 80, 28, { fill: C.base, stroke: C.mauve, rx: 7 });
-          s += T(288, 118, '"use client"', { fill: C.mauve, size: 10.5, anchor: "middle", weight: 600 });
-          s += P("M288 128 L288 154", { stroke: C.mauve, marker: "mauve", sw: 1.5 });
-          s += B(282, 156, 100, 42, "QtyPicker", C.mauve, { fill: C.crust, size: 12 });
-          s += T(332, 212, "useState(1)", { fill: C.sub, size: 10, anchor: "middle" });
-          s += R(282, 224, 100, 28, { fill: "rgba(203,166,247,0.12)", stroke: C.mauve, rx: 999 });
-          s += T(332, 242, "− 1 +", { fill: C.text, size: 12, anchor: "middle", weight: 600 });
+          let s = R(8, 8, 232, 284, { fill: "rgba(137,180,250,0.06)", stroke: C.blue, rx: 14, dash: "7 6", sw: 1.6 });
+          s += R(252, 8, 140, 284, { fill: "rgba(203,166,247,0.07)", stroke: C.mauve, rx: 14, dash: "7 6", sw: 1.6 });
+          s += T(24, 36, "SERVER", { fill: C.blue, size: 18, weight: 700, ls: 1.6 });
+          s += T(268, 36, "CLIENT", { fill: C.mauve, size: 18, weight: 700, ls: 1.6 });
+          s += B(24, 56, 200, 58, "Page", C.blue, { fill: C.crust, size: 28, weight: 700 });
+          s += P("M124 114 L124 142", { stroke: C.blue, marker: "blue", sw: 2 });
+          s += B(24, 144, 200, 58, "Product", C.sky, { fill: C.crust, size: 28, weight: 700 });
+          s += B(24, 228, 200, 46, "{ name, price }", C.green, { fill: "rgba(166,227,161,0.1)", size: 20, weight: 600 });
+          s += P("M124 202 L124 226", { stroke: C.green, marker: "green", sw: 2 });
+          s += P("M224 252 L282 252", { stroke: C.green, marker: "green", sw: 2.2 });
+          s += R(266, 82, 116, 40, { fill: C.base, stroke: C.mauve, rx: 8 });
+          s += T(324, 109, '"use client"', { fill: C.mauve, size: 19, anchor: "middle", weight: 600 });
+          s += B(266, 150, 116, 48, "QtyPicker", C.mauve, { fill: C.crust, size: 21, weight: 700 });
+          s += P("M324 130 L324 148", { stroke: C.mauve, marker: "mauve", sw: 2 });
+          s += T(324, 224, "useState", { fill: C.sub, size: 18, anchor: "middle" });
           return s;
         },
 
@@ -618,31 +615,22 @@
 
         ios: () => {
           let s = "";
-          s += `<path d="M26 104 a18 18 0 0 1 7 -32 a28 28 0 0 1 52 -5 a20 20 0 0 1 12 37 z" fill="${C.s0}" stroke="${C.peach}" stroke-width="1.6"/>`;
-          s += R(14, 102, 132, 152, { fill: C.crust, stroke: C.peach, rx: 12 });
-          s += T(80, 128, "InstaBox macOS", { fill: C.peach, size: 12, anchor: "middle", weight: 600 });
-          s += R(28, 142, 104, 32, { fill: C.mantle, stroke: C.s0, rx: 6 });
-          s += T(80, 162, "Xcode preinstalled", { fill: C.sub, size: 10.5, anchor: "middle" });
-          s += T(80, 194, "xcodebuild test", { fill: C.teal, size: 12, anchor: "middle", weight: 600 });
-          s += T(80, 212, "24 GiB · 256 GiB", { fill: C.over, size: 10, anchor: "middle" });
-          s += R(34, 226, 92, 20, { fill: "rgba(249,226,175,0.12)", stroke: C.yellow, rx: 999 });
-          s += T(80, 240, "$0.50 / hour", { fill: C.yellow, size: 9.5, anchor: "middle" });
-
-          s += P("M152 150 L238 150", { stroke: C.teal, marker: "teal", sw: 1.8 });
-          s += T(195, 138, "build + test", { fill: C.teal, size: 10, anchor: "middle" });
-
-          s += R(244, 26, 122, 250, { fill: C.crust, stroke: C.text, rx: 22, sw: 2 });
-          s += R(282, 38, 46, 14, { fill: C.crust, stroke: C.text, rx: 7 });
-          s += R(256, 62, 98, 186, { fill: C.mantle, rx: 10 });
-          s += bar(268, 78, 48, 7, C.blue);
-          s += R(268, 96, 74, 40, { fill: C.s0, stroke: C.s1, rx: 6 });
-          s += T(305, 121, "Demo.app", { fill: C.sub, size: 10, anchor: "middle" });
-          s += R(268, 146, 74, 26, { fill: "rgba(94,162,255,0.1)", stroke: C.blue, rx: 5 });
-          s += T(305, 163, "Build & Test", { fill: C.blue, size: 9.5, anchor: "middle" });
-          s += R(268, 182, 74, 44, { fill: "rgba(166,227,161,0.12)", stroke: C.green, rx: 6 });
-          s += T(305, 201, "✓ tests pass", { fill: C.green, size: 10.5, anchor: "middle", weight: 600 });
-          s += T(305, 216, "Simulator", { fill: C.sub, size: 9, anchor: "middle" });
-          s += bar(286, 266, 38, 4, C.s2);
+          s += `<path d="M22 84 a18 18 0 0 1 8 -32 a30 30 0 0 1 54 -6 a20 20 0 0 1 12 38 z" fill="${C.s0}" stroke="${C.peach}" stroke-width="2"/>`;
+          s += R(10, 82, 150, 176, { fill: C.crust, stroke: C.peach, rx: 14, sw: 2 });
+          s += T(85, 122, "InstaBox", { fill: C.peach, size: 26, anchor: "middle", weight: 700 });
+          s += T(85, 160, "Xcode", { fill: C.sub, size: 22, anchor: "middle" });
+          s += T(85, 196, "macOS", { fill: C.text, size: 22, anchor: "middle", weight: 600 });
+          s += T(85, 232, "24 GiB", { fill: C.over, size: 18, anchor: "middle" });
+          s += P("M166 168 L232 168", { stroke: C.teal, marker: "teal", sw: 2.4 });
+          s += R(238, 22, 136, 258, { fill: C.crust, stroke: C.text, rx: 24, sw: 2.4 });
+          s += R(282, 36, 48, 14, { fill: C.crust, stroke: C.text, rx: 7 });
+          s += R(252, 66, 108, 190, { fill: C.mantle, rx: 12 });
+          s += R(262, 84, 88, 54, { fill: C.s0, stroke: C.s1, rx: 8 });
+          s += T(306, 117, "Demo.app", { fill: C.text, size: 19, anchor: "middle", weight: 600 });
+          s += R(262, 152, 88, 40, { fill: "rgba(94,162,255,0.12)", stroke: C.blue, rx: 8 });
+          s += T(306, 178, "Build", { fill: C.blue, size: 20, anchor: "middle", weight: 700 });
+          s += R(262, 202, 88, 40, { fill: "rgba(166,227,161,0.12)", stroke: C.green, rx: 8 });
+          s += T(306, 228, "Tests", { fill: C.green, size: 20, anchor: "middle", weight: 700 });
           return s;
         },
 

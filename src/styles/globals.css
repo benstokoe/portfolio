@@ -79,6 +79,7 @@
   --rule: rgb(205 214 244 / 0.16);
   --panel-bg: rgb(49 50 68 / 0.45);
   --panel-border: rgb(205 214 244 / 0.14);
+  --row-hover-bg: rgb(205 214 244 / 0.055);
   --status-dot: #a6e3a1;
   --frame-bar: #181825;
   --plate-shadow: rgb(0 0 0 / 0.55);
@@ -87,11 +88,11 @@
 
 [data-theme="catppuccin-latte"] {
   color-scheme: light;
-  --ink: #4c4f69;
-  --ink-dim: #43465a;
+  --ink: #303346;
+  --ink-dim: #262938;
   --ink-primary: #781fdb;
   --ink-secondary: #992980;
-  --ink-accent: #781fdb;
+  --ink-accent: #006269;
   --ink-info: #8e4300;
   --ink-error: #b50022;
   --focus-ring: #781fdb;
@@ -115,7 +116,8 @@
   --hero-glow-1: transparent;
   --hero-glow-2: transparent;
   --hero-glow-3: transparent;
-  --card-glow: rgb(136 57 239 / 0.14);
+  --card-glow: rgb(136 57 239 / 0.1);
+  --row-hover-bg: rgb(136 57 239 / 0.055);
   --progress-1: #8839ef;
   --progress-2: #ea76cb;
   --progress-3: #179299;
@@ -1022,26 +1024,37 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   }
 }
 
+.logo-cell {
+  transition: background-color 160ms ease;
+}
+
+.logo-cell:hover {
+  background-color: var(--row-hover-bg);
+}
+
 .logo-text {
-  font-size: 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ink);
-  opacity: 0.92;
-  transition: opacity var(--duration-hover) ease;
-}
-
-.logo-mark {
-  max-width: 100%;
-  filter: grayscale(1) brightness(0) invert(1);
-  opacity: 0.88;
-  transition: opacity var(--duration-hover) ease;
-}
-
-[data-theme="catppuccin-latte"] .logo-mark {
-  filter: brightness(0);
   opacity: 0.9;
+  transition: opacity var(--duration-hover) ease;
+}
+
+/* Every brand mark is painted from one ink token through a mask, so the strip
+   holds a single tone in both themes regardless of the source artwork. */
+.logo-mark {
+  display: block;
+  width: 100%;
+  max-width: 10rem;
+  background-color: var(--ink);
+  opacity: 0.9;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
+  transition: opacity var(--duration-hover) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1064,6 +1077,7 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   .group:hover .cover-frame img {
     transform: none;
   }
+
 }
 
 .no-scrollbar {
@@ -1077,6 +1091,287 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 /* The blog covers are drawn on a dark navy ground; on Latte they flip to a
    light-ground cover so the tiles sit inside the light theme rather than on
    top of it. */
-[data-theme="catppuccin-latte"] .cover-frame img {
-  filter: invert(1) hue-rotate(180deg) saturate(1.15) contrast(1.12) brightness(0.96);
+/* Hero reel: a plate that cycles the four newest projects with a thumbnail
+   strip. Motion is opt-in via data-playing, which the script only sets when
+   the visitor has not asked for reduced motion. */
+
+.reel-count {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
+
+.reel-screens {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 0 0 1rem 1rem;
+  background-color: var(--frame-bar);
+}
+
+.reel-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reel-arrow {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background-color: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  transition:
+    border-color var(--duration-hover) ease,
+    background-color var(--duration-hover) ease,
+    color var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.reel-arrow:hover {
+  border-color: var(--ink-primary);
+  background-color: var(--row-hover-bg);
+  color: var(--ink-primary);
+}
+
+.reel-arrow:active {
+  transform: scale(0.94);
+}
+
+@media (min-width: 768px) {
+  .reel-arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+.reel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(1.015);
+  transition:
+    opacity 480ms var(--ease-out),
+    transform 720ms var(--ease-out);
+}
+
+.reel-slide[data-active="true"] {
+  z-index: 1;
+  opacity: 1;
+  transform: none;
+}
+
+.reel-img {
+  display: block;
+  width: 101.5%;
+  max-width: none;
+  height: 100%;
+  margin-left: -0.75%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.reel-thumbs {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.reel-thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.5rem;
+  background-color: var(--frame-bar);
+  opacity: 0.52;
+  transition:
+    opacity var(--duration-hover) ease,
+    border-color var(--duration-hover) ease,
+    box-shadow var(--duration-hover) ease,
+    transform var(--duration-press) var(--ease-out);
+}
+
+.reel-thumb-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.reel-thumb[aria-current="true"] {
+  border-color: var(--ink-primary);
+  box-shadow: 0 0 0 1px var(--ink-primary);
+  opacity: 1;
+}
+
+.reel-thumb:hover,
+.reel-thumb:focus-visible {
+  opacity: 1;
+}
+
+.reel-thumb:active {
+  transform: scale(0.97);
+}
+
+.reel-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: rgb(0 0 0 / 0.35);
+}
+
+.reel-progress-bar {
+  display: block;
+  height: 100%;
+  background: var(--ink-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@keyframes reel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-reel[data-playing="true"] .reel-thumb[aria-current="true"] .reel-progress-bar {
+  animation: reel-progress 5.6s linear both;
+}
+
+@media (max-width: 1023px) {
+  .reel-screens {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-slide {
+    transition-duration: 1ms;
+    transform: none;
+  }
+
+  .reel-thumb,
+  .reel-arrow {
+    transition-duration: 1ms;
+  }
+
+  .reel-thumb:active,
+  .reel-arrow:active {
+    transform: none;
+  }
+
+  .reel-progress-bar {
+    transform: scaleX(1);
+  }
+
+  .hero-reel[data-playing="true"] .reel-thumb[aria-current="true"] .reel-progress-bar {
+    animation: none;
+  }
+}
+
+/* Work index row hover tint and about panel */
+
+.index-row {
+  transition: background-color 160ms ease;
+}
+
+.index-row:hover,
+.index-row:focus-visible {
+  background-color: var(--row-hover-bg);
+}
+
+.about-panel {
+  border: 1px solid var(--panel-border);
+  border-radius: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--panel-bg);
+  box-shadow: 0 24px 48px -36px var(--plate-shadow);
+}
+
+@media (min-width: 1024px) {
+  .about-panel {
+    padding: 2rem 2.25rem;
+  }
+}
+
+/* Contact sits in its own tinted panel so the page closes on a different beat
+   from the evenly ruled sections above it. */
+
+.contact-panel {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 1.5rem 1.25rem 2rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%, var(--card-glow), transparent 68%),
+    var(--panel-bg);
+  box-shadow: 0 28px 56px -36px var(--plate-shadow);
+}
+
+@media (min-width: 768px) {
+  .contact-panel {
+    padding: 2.5rem 2.5rem 3rem;
+  }
+}
+
+[data-theme="catppuccin-latte"] .contact-panel {
+  background: #ffffff;
+}
+
+/* Writing cards: the covers keep their bespoke title + diagram art. On Latte
+   the cover flips to a light paper ground so it sits inside the light theme. */
+
+.post-cover-img {
+  display: block;
+  aspect-ratio: 1200 / 630;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+[data-theme="catppuccin-latte"] .post-cover-img {
+  filter: invert(1) hue-rotate(180deg) saturate(1.08) contrast(1.16) brightness(0.94);
+}
+
+/* Latte reads as a page with its own ground: a pale lavender wash at the top
+   and a warm paper tone in the panels. */
+
+[data-theme="catppuccin-latte"] body {
+  color: #303346;
+  background-color: #eff1f5;
+}
+
+[data-theme="catppuccin-latte"] .text-base-content {
+  color: var(--ink);
+}
+
+[data-theme="catppuccin-latte"] .plate,
+[data-theme="catppuccin-latte"] .cover-frame {
+  background-color: #ffffff;
+  border-color: rgb(76 79 105 / 0.2);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.9) inset,
+    0 24px 48px -32px rgb(76 79 105 / 0.38);
+}
+
+

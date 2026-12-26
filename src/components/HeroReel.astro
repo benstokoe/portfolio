@@ -1,0 +1,234 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { format } from "date-fns";
+
+import { projectSlug } from "@/lib/content";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+}
+
+const { projects } = Astro.props;
+const items = projects.map((project) => ({
+  slug: projectSlug(project),
+  href: `/work/${projectSlug(project)}`,
+  name: project.data.name,
+  role: project.data.role,
+  year: project.data.date ? format(project.data.date, "yyyy") : "",
+  image: project.data.image,
+  imageAlt: project.data.imageAlt ?? `${project.data.name} website screenshot`,
+}));
+const first = items[0];
+const total = String(items.length).padStart(2, "0");
+---
+
+<div
+  class="hero-reel"
+  data-hero-reel
+  role="group"
+  aria-roledescription="carousel"
+  aria-label="Selected project previews"
+>
+  <div class="reel-stage-wrap relative">
+    <div class="plate reel-stage relative">
+      <div class="plate-bar" aria-hidden="true">
+        <span class="plate-dot"></span>
+        <span class="plate-dot"></span>
+        <span class="plate-dot"></span>
+        <span class="plate-url" data-reel-url>{first.name}</span>
+        <span class="reel-count">
+          <span data-reel-counter>01</span> / {total}
+        </span>
+      </div>
+      <div class="reel-screens">
+        {
+          items.map((item, index) => (
+            <div
+              class="reel-slide"
+              data-reel-slide={index}
+              data-active={index === 0 ? "true" : "false"}
+              aria-hidden="true"
+            >
+              <Image
+                src={item.image}
+                alt={item.imageAlt}
+                widths={[480, 800, 1280]}
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                format="avif"
+                loading="eager"
+                fetchpriority={index === 0 ? "high" : undefined}
+                class="reel-img"
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 flex flex-col gap-1 tablet:flex-row tablet:items-baseline tablet:justify-between tablet:gap-4">
+    <div class="flex min-w-0 items-baseline gap-3">
+      <span class="section-index" data-reel-index>01</span>
+      <a
+        href={first.href}
+        class="link-arrow truncate text-lg font-medium transition-colors hover:text-ink-primary"
+        data-reel-link>{first.name}</a
+      >
+    </div>
+    <span class="text-sm font-medium tabular-nums text-base-content tablet:shrink-0" data-reel-meta>
+      {first.year} · {first.role}
+    </span>
+  </div>
+
+  <div class="reel-strip mt-3">
+    <button
+      type="button"
+      class="reel-arrow"
+      data-reel-prev
+      aria-label="Previous project preview"
+    >
+      <span aria-hidden="true">←</span>
+    </button>
+    <ol class="reel-thumbs" aria-label="Choose a project to preview">
+      {
+        items.map((item, index) => (
+          <li>
+            <button
+              type="button"
+              class="reel-thumb"
+              data-reel-thumb={index}
+              data-name={item.name}
+              data-role={item.role}
+              data-year={item.year}
+              data-href={item.href}
+              aria-label={`Preview ${item.name} (${index + 1} of ${items.length})`}
+              aria-current={index === 0 ? "true" : "false"}
+            >
+              <Image
+                src={item.image}
+                alt=""
+                widths={[160, 320]}
+                sizes="120px"
+                format="webp"
+                loading="eager"
+                class="reel-thumb-img"
+              />
+              <span class="reel-progress" aria-hidden="true">
+                <span class="reel-progress-bar" />
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+    <button type="button" class="reel-arrow" data-reel-next aria-label="Next project preview">
+      <span aria-hidden="true">→</span>
+    </button>
+  </div>
+</div>
+
+<script>
+  const initHeroReel = () => {
+    const root = document.querySelector<HTMLElement>("[data-hero-reel]");
+    if (!root || root.dataset.ready === "1") return;
+    root.dataset.ready = "1";
+
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-reel-slide]"));
+    const thumbs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-reel-thumb]"));
+    if (slides.length === 0) return;
+
+    const link = root.querySelector<HTMLAnchorElement>("[data-reel-link]");
+    const url = root.querySelector<HTMLElement>("[data-reel-url]");
+    const indexLabel = root.querySelector<HTMLElement>("[data-reel-index]");
+    const counter = root.querySelector<HTMLElement>("[data-reel-counter]");
+    const meta = root.querySelector<HTMLElement>("[data-reel-meta]");
+    const prev = root.querySelector<HTMLButtonElement>("[data-reel-prev]");
+    const next = root.querySelector<HTMLButtonElement>("[data-reel-next]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const DURATION = 5600;
+
+    const items = thumbs.map((thumb) => ({
+      name: thumb.dataset.name ?? "",
+      role: thumb.dataset.role ?? "",
+      year: thumb.dataset.year ?? "",
+      href: thumb.dataset.href ?? "",
+    }));
+
+    let current = 0;
+    let timer = 0;
+    let paused = false;
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (reduced || paused) {
+        root.dataset.playing = "false";
+        return;
+      }
+      root.dataset.playing = "true";
+      timer = window.setTimeout(() => show((current + 1) % slides.length), DURATION);
+    };
+
+    const show = (nextIndex: number) => {
+      current = (nextIndex + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.dataset.active = i === current ? "true" : "false";
+      });
+      thumbs.forEach((thumb, i) => {
+        thumb.setAttribute("aria-current", i === current ? "true" : "false");
+      });
+      const item = items[current];
+      if (link) {
+        link.href = item.href;
+        link.textContent = item.name;
+      }
+      if (url) url.textContent = item.name;
+      if (indexLabel) indexLabel.textContent = String(current + 1).padStart(2, "0");
+      if (counter) counter.textContent = String(current + 1).padStart(2, "0");
+      if (meta) meta.textContent = [item.year, item.role].filter(Boolean).join(" · ");
+      schedule();
+    };
+
+    thumbs.forEach((thumb, i) => thumb.addEventListener("click", () => show(i)));
+    prev?.addEventListener("click", () => show(current - 1));
+    next?.addEventListener("click", () => show(current + 1));
+
+    root.addEventListener("keydown", (event) => {
+      const key = event.key;
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+      event.preventDefault();
+      const target =
+        key === "ArrowRight"
+          ? current + 1
+          : key === "ArrowLeft"
+            ? current - 1
+            : key === "Home"
+              ? 0
+              : slides.length - 1;
+      show(target);
+      thumbs[current]?.focus();
+    });
+
+    const pause = () => {
+      paused = true;
+      window.clearTimeout(timer);
+      root.dataset.playing = "false";
+    };
+    const resume = () => {
+      paused = false;
+      schedule();
+    };
+
+    root.addEventListener("pointerenter", pause);
+    root.addEventListener("pointerleave", resume);
+    root.addEventListener("focusin", pause);
+    root.addEventListener("focusout", (event) => {
+      if (!root.contains(event.relatedTarget as Node | null)) resume();
+    });
+
+    show(0);
+  };
+
+  initHeroReel();
+  document.addEventListener("astro:page-load", initHeroReel);
+</script>
