@@ -23,15 +23,15 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
 
 <header class="tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
   <div class="container flex items-center justify-between my-2 tablet:hidden">
-    <a href="/" class="font-medium text-3xl text-ink-primary">{name}.</a>
+    <a href="/" class="font-medium text-2xl text-ink-primary">{name}.</a>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2">
       <ThemeToggle />
 
       <button
         type="button"
         id="mobile-nav-open"
-        class="mobile-nav-button text-xl bg-neutral text-neutral-content p-4 rounded-full"
+        class="mobile-nav-button icon-button"
         aria-label="Open Menu"
         aria-controls="mobile-nav"
         aria-expanded="false"
@@ -67,7 +67,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       <button
         type="button"
         id="mobile-nav-close"
-        class="mobile-nav-button text-xl bg-base-100 text-base-content border border-[color:var(--field-border)] p-4 rounded-full absolute top-2 right-8"
+        class="mobile-nav-button icon-button absolute top-3 right-4"
         aria-label="Close Menu"
       >
         <svg
@@ -106,9 +106,9 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
     </nav>
   </div>
 
-  <div class="container hidden flex-row items-center justify-between text-base-content tablet:flex py-4">
-    <a href="/" class="font-medium text-6xl mb-0 cursor-pointer text-ink-primary">{name}</a>
-    <div class="flex items-center gap-6 text-2xl">
+  <div class="container hidden flex-row items-center justify-between border-b border-[color:var(--rule)] text-base-content tablet:flex py-3">
+    <a href="/" class="mb-0 cursor-pointer text-4xl font-medium tracking-tight text-ink-primary">{name}</a>
+    <div class="flex items-center gap-8 text-lg">
       {
         nav.map((link) => (
           <a

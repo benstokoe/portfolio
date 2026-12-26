@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { format } from "date-fns";
+
+import { projectSlug } from "@/lib/content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { name, technologies, date, image, imageAlt } = project.data;
+---
+
+<a
+  href={`/work/${projectSlug(project)}`}
+  class="group block"
+  data-reveal
+  data-glow
+  aria-label={`${name} project`}
+>
+  <div class="work-frame card-media relative" style={`view-transition-name: work-${projectSlug(project)}`}>
+    <div class="card-glow" aria-hidden="true"></div>
+    <div class="overflow-hidden rounded-[inherit]">
+      <div class="card-parallax">
+        <Image
+          src={image}
+          alt={imageAlt ?? `${name} website screenshot`}
+          widths={[720, 1440]}
+          sizes="(min-width: 1024px) 40vw, 100vw"
+          format="avif"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[16/9] w-full h-auto object-cover object-top"
+        />
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 flex items-baseline justify-between gap-4">
+    <div class="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
+      <span class="section-index">Featured project</span>
+      <span class="text-lg font-medium transition-colors duration-150 group-hover:text-ink-primary tablet:text-xl">
+        {name}
+      </span>
+    </div>
+    <div class="shrink-0">
+      {date && <span class="text-sm tabular-nums text-base-content tablet:text-base">{format(date, "yyyy")}</span>}
+      <span class="ml-3 hidden text-sm text-base-content tablet:inline">{technologies}</span>
+    </div>
+  </div>
+</a>
