@@ -101,4 +101,4 @@ const escapeHtml = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export const emphasis = (text: string) =>
-  escapeHtml(text).replace(/\*([^*]+)\*/g, '<span class="text-ink-accent">$1</span>');
+  escapeHtml(text).replace(/\*([^*]+)\*/g, '<span class="text-ink-primary">$1</span>');

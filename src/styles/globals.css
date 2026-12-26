@@ -76,12 +76,16 @@
   --code-tab-border: #313244;
   --code-line-number: #9399b2;
   --toggle-hover-bg: #313244;
+  --rule: rgb(205 214 244 / 0.16);
+  --panel-bg: rgb(49 50 68 / 0.45);
+  --panel-border: rgb(205 214 244 / 0.14);
+  --status-dot: #a6e3a1;
 }
 
 [data-theme="catppuccin-latte"] {
   color-scheme: light;
   --ink: #4c4f69;
-  --ink-dim: #555870;
+  --ink-dim: #43465a;
   --ink-primary: #781fdb;
   --ink-secondary: #992980;
   --ink-accent: #006269;
@@ -105,9 +109,9 @@
   --error-bg: rgb(181 0 34 / 0.09);
   --success-border: rgb(0 103 0 / 0.45);
   --success-bg: rgb(0 103 0 / 0.07);
-  --hero-glow-1: rgb(136 57 239 / 0.14);
-  --hero-glow-2: rgb(234 118 203 / 0.12);
-  --hero-glow-3: rgb(23 146 153 / 0.06);
+  --hero-glow-1: rgb(136 57 239 / 0.18);
+  --hero-glow-2: rgb(234 118 203 / 0.14);
+  --hero-glow-3: rgb(23 146 153 / 0.08);
   --card-glow: rgb(136 57 239 / 0.14);
   --progress-1: #8839ef;
   --progress-2: #ea76cb;
@@ -120,6 +124,10 @@
   --code-tab-border: #ccd0da;
   --code-line-number: #5c5f77;
   --toggle-hover-bg: #dce0e8;
+  --rule: rgb(76 79 105 / 0.18);
+  --panel-bg: rgb(255 255 255 / 0.62);
+  --panel-border: rgb(76 79 105 / 0.16);
+  --status-dot: #006700;
 }
 
 ::selection {
@@ -164,11 +172,11 @@
 
 .metadata-label {
   margin-bottom: 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  color: var(--ink);
 }
 
 .back-link {
@@ -441,6 +449,14 @@ html[data-motion] [data-reveal][data-revealed] {
   transition: transform 220ms var(--ease-out);
 }
 
+.work-frame {
+  position: relative;
+  padding: 0.4rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.875rem;
+  background-color: var(--panel-bg);
+}
+
 @media (hover: hover) and (pointer: fine) {
   .link-underline:hover::after {
     transform: scaleX(1);
@@ -502,10 +518,10 @@ html[data-motion] [data-reveal][data-revealed] {
 
 @keyframes card-parallax {
   from {
-    transform: translate3d(0, -5%, 0) scale(1.1);
+    transform: translate3d(0, -2%, 0) scale(1.06);
   }
   to {
-    transform: translate3d(0, 5%, 0) scale(1.1);
+    transform: translate3d(0, 2%, 0) scale(1.06);
   }
 }
 
@@ -634,7 +650,8 @@ html[data-motion] [data-split][data-revealed] .word > span {
 }
 
 .logo-link {
-  filter: grayscale(1);
+  filter: grayscale(1) brightness(0) invert(1);
+  opacity: 0.72;
   transition:
     filter var(--duration-hover) ease,
     opacity var(--duration-hover) ease;
@@ -643,12 +660,12 @@ html[data-motion] [data-split][data-revealed] .word > span {
 /* The client logos are white marks drawn for a dark background; on Latte they
    invert so they do not vanish into the cream page. */
 [data-theme="catppuccin-latte"] .logo-link {
-  filter: grayscale(1) invert(1);
-  opacity: 0.8;
+  filter: brightness(0);
+  opacity: 0.78;
 }
 
 [data-theme="catppuccin-latte"] .logo-link:hover {
-  filter: grayscale(1) invert(1);
+  filter: brightness(0);
   opacity: 1;
 }
 
@@ -693,7 +710,8 @@ html[data-motion] [data-split][data-revealed] .word > span {
 
 @media (hover: hover) and (pointer: fine) {
   .logo-link:hover {
-    filter: none;
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 1;
   }
 
   .group:hover .card-glow {
@@ -768,9 +786,77 @@ html[data-motion] [data-split][data-revealed] .word > span {
   }
 }
 
-/* Theme toggle */
+/* Hero display type, ledger section indices and status dot */
 
-.theme-toggle {
+.hero-title {
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+
+.about-copy p:first-child {
+  font-size: 1.25rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.about-copy p:nth-child(2) {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--ink-accent);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 36ch;
+}
+
+.section-index {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.status-dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background-color: var(--status-dot);
+}
+
+@keyframes status-ping {
+  from {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+html[data-motion] .status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: inherit;
+  animation: status-ping 2.4s var(--ease-out) 1.2s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] .status-dot::after {
+    animation: none;
+  }
+}
+
+/* Theme toggle and matching header icon buttons */
+
+.icon-button {
   position: relative;
   display: inline-grid;
   place-items: center;
@@ -781,6 +867,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   border-radius: 999px;
   background-color: transparent;
   color: var(--ink-dim);
+  font-size: 1.25rem;
   transition:
     color var(--duration-hover) ease,
     border-color var(--duration-hover) ease,
@@ -788,13 +875,13 @@ html[data-motion] [data-split][data-revealed] .word > span {
     transform var(--duration-press) var(--ease-out);
 }
 
-.theme-toggle:hover {
+.icon-button:hover {
   border-color: var(--field-border-hover);
   background-color: var(--toggle-hover-bg);
   color: var(--ink);
 }
 
-.theme-toggle:active {
+.icon-button:active {
   transform: scale(0.94);
 }
 
@@ -816,12 +903,12 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .theme-toggle,
+  .icon-button,
   .theme-toggle-icon {
     transition-duration: 1ms;
   }
 
-  .theme-toggle:active {
+  .icon-button:active {
     transform: none;
   }
 }
