@@ -40,6 +40,7 @@ const { name, image, imageAlt } = project.data;
       sizes={sizes}
       format="avif"
       loading={eager ? "eager" : "lazy"}
+      decoding="sync"
       fetchpriority={eager ? "high" : undefined}
       class={`${aspect} h-auto w-full object-cover object-top`}
     />
