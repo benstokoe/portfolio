@@ -14,9 +14,17 @@ interface Props {
   type?: "website" | "article";
   robots?: string;
   schema?: Record<string, unknown>[];
+  footerVariant?: "panel" | "editorial";
 }
 
-const { title, description, type = "website", robots = "index, follow", schema = [] } = Astro.props;
+const {
+  title,
+  description,
+  type = "website",
+  robots = "index, follow",
+  schema = [],
+  footerVariant = "panel",
+} = Astro.props;
 const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
 const canonical = Astro.site ? new URL(pathname, Astro.site).href : pathname;
 const ogImage = Astro.site ? new URL("/og-image.png", Astro.site).href : "/og-image.png";
@@ -131,7 +139,7 @@ const structuredData = {
         <slot />
       </main>
 
-      <Footer showHeading={!isContact} />
+      <Footer showHeading={!isContact} variant={footerVariant} />
     </div>
 
     <script>

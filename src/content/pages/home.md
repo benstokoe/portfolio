@@ -31,4 +31,6 @@ aboutLinkText: More about how I work
 
 Hi, I'm Ben. A senior front-end developer from London.
 
-I've worked in tech for 13 years, the last 13 in React, since the very first betas. You'll find me contracting for some of the biggest names in the UK and globally!
+I've worked in tech for 13 years, the last 13 in React, since the very first betas.
+
+You'll find me contracting for some of the biggest names in the UK and globally!

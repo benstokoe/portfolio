@@ -5,14 +5,16 @@ import Contact from "./Contact.astro";
 
 interface Props {
   showHeading?: boolean;
+  variant?: "panel" | "editorial";
 }
 
-const { showHeading = true } = Astro.props;
+const { showHeading = true, variant = "panel" } = Astro.props;
+const wrapperClass = variant === "editorial" ? "contact-editorial" : "contact-panel";
 const site = await getSite();
 ---
 
 <footer id="site-footer" class={showHeading ? "pb-4" : "mt-16"}>
-  <div class={showHeading ? "contact-panel" : ""}>
+  <div class={showHeading ? wrapperClass : ""}>
     {
       showHeading && (
         <h2 class="text-3xl font-bold text-base-content tablet:text-4xl laptop:text-5xl" data-split>

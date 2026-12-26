@@ -113,9 +113,9 @@
   --error-bg: rgb(181 0 34 / 0.09);
   --success-border: rgb(0 103 0 / 0.45);
   --success-bg: rgb(0 103 0 / 0.07);
-  --hero-glow-1: transparent;
-  --hero-glow-2: transparent;
-  --hero-glow-3: transparent;
+  --hero-glow-1: rgb(136 57 239 / 0.12);
+  --hero-glow-2: rgb(234 118 203 / 0.09);
+  --hero-glow-3: rgb(23 146 153 / 0.06);
   --card-glow: rgb(136 57 239 / 0.1);
   --row-hover-bg: rgb(136 57 239 / 0.055);
   --progress-1: #8839ef;
@@ -1375,3 +1375,101 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 }
 
 
+
+/* Editorial plates: bare framed screenshots with captions, no browser chrome. */
+
+.editorial-plate {
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 0.375rem;
+  background-color: var(--frame-bar);
+  box-shadow: 0 30px 60px -44px var(--plate-shadow);
+}
+
+.editorial-plate--bleed {
+  border-radius: 0;
+  border-left-width: 0;
+  border-right-width: 0;
+}
+
+.editorial-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 600ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .editorial-plate:hover img {
+    transform: scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-plate img {
+    transition-duration: 1ms;
+  }
+
+  .editorial-plate:hover img {
+    transform: none;
+  }
+}
+
+[data-theme="catppuccin-latte"] .editorial-plate {
+  background-color: #ffffff;
+  box-shadow: 0 24px 48px -38px rgb(76 79 105 / 0.45);
+}
+
+/* The short version: the second paragraph of the About copy carries the
+   statement, set large, with the rest as quiet body text. */
+
+.about-copy p:first-child {
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.about-copy p:nth-child(2) {
+  margin-top: 1rem;
+  max-width: 21ch;
+  font-size: clamp(1.75rem, 3.2vw, 2.875rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.about-copy p:nth-child(3) {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Editorial contact: no panel, the display line runs the full width. */
+
+.contact-editorial {
+  margin-top: clamp(3.5rem, 7vw, 6rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.contact-editorial > h2 {
+  color: var(--ink-primary);
+}
+
+.contact-editorial .contact-copy {
+  color: var(--ink);
+}
+
+.contact-editorial > div {
+  margin-top: 1.5rem;
+}
+
+.contact-editorial h2.text-ink-primary {
+  font-size: clamp(3rem, 8.8vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}

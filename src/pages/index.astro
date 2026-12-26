@@ -8,7 +8,6 @@ import johnLewisLogo from "@/assets/projects/john-lewis-logo.svg?url";
 import lauraAshleyLogo from "@/assets/projects/laura-ashley-logo.svg?url";
 import skyLogo from "@/assets/projects/sky-logo.webp?url";
 import HeroReel from "@/components/HeroReel.astro";
-import Plate from "@/components/Plate.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import StatStrip from "@/components/StatStrip.astro";
 import Layout from "@/layouts/Layout.astro";
@@ -37,11 +36,12 @@ const { Content } = await render(page);
 
 const projects = await getProjectsByDate();
 const logos = projects.filter((project) => project.data.logo);
-const posts = (await getPostsByDate()).slice(0, 2);
+const posts = (await getPostsByDate()).slice(0, 5);
 const reelProjects = projects.slice(0, 4);
 
 const aboutStats = await getStatStrip();
 const yearOf = (date?: Date) => (date ? formatDate(date).slice(-4) : "—");
+const brief = (text: string) => text.replace(/\s+/g, " ").trim();
 
 const techCounts = new Map<string, number>();
 for (const project of projects) {
@@ -68,9 +68,16 @@ const logoMarks: Record<string, { src: string; height: string }> = {
 const heroLines = hero
   ? [hero.taglineOne, hero.taglineTwo, hero.taglineThree, hero.taglineFour].filter(Boolean)
   : [];
+
+const plates = projects.slice(0, 4);
+const [lead, second, third, fourth] = plates;
 ---
 
-<Layout title={page.data.metaTitle!} description={page.data.metaDescription}>
+<Layout
+  title={page.data.metaTitle!}
+  description={page.data.metaDescription}
+  footerVariant="editorial"
+>
   {
     hero && (
       <section class="relative isolate mt-4 laptop:mt-6">
@@ -130,19 +137,18 @@ const heroLines = hero
                 )
               }
             </div>
-        <StatStrip stats={aboutStats} />
+            <StatStrip stats={aboutStats} />
           </div>
 
           <div class="laptop:col-span-5 laptop:col-start-8 laptop:row-span-2 laptop:row-start-1 laptop:self-center">
             <HeroReel projects={reelProjects} />
           </div>
         </div>
-
       </section>
     )
   }
 
-  <section id="work" class="mt-12 laptop:mt-16" aria-labelledby="work-title" data-project-index>
+  <section id="work" class="mt-14 laptop:mt-24" aria-labelledby="work-title">
     <SectionHeader
       index="01"
       id="work-title"
@@ -150,155 +156,250 @@ const heroLines = hero
       link={{ href: "/work", label: `All ${projects.length} projects` }}
     />
 
-    <div class="mt-6 hidden laptop:mt-8 laptop:grid laptop:grid-cols-12 laptop:gap-10">
-      <div class="laptop:col-span-5">
-        <p class="metadata-label">Index — hover a project to preview</p>
-        <ul class="border-t border-[color:var(--rule)]">
-          {
-            projects.map((project, index) => (
-              <li>
-                <a
-                  href={`/work/${projectSlug(project)}`}
-                  data-index-row={projectSlug(project)}
-                  data-name={project.data.name}
-                  data-role={project.data.role}
-                  data-year={yearOf(project.data.date)}
-                  class="index-row group grid grid-cols-[2.75rem_minmax(0,1fr)_3.5rem] items-baseline gap-x-4 border-b border-[color:var(--rule)] px-1 py-3.5"
-                >
-                  <span class="section-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span class="text-lg font-medium transition-colors group-hover:text-ink-primary">
-                    {project.data.name}
-                  </span>
-                  <span class="text-right text-base font-normal tabular-nums text-base-content">
-                    {yearOf(project.data.date)}
-                  </span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
+    <figure class="mt-6 laptop:mt-12">
+      <a href={`/work/${projectSlug(lead)}`} class="editorial-plate group block">
+        <Image
+          src={lead.data.image}
+          alt={lead.data.imageAlt ?? `${lead.data.name} website screenshot`}
+          widths={[640, 960, 1280, 1920]}
+          sizes="(min-width: 1024px) 96vw, 100vw"
+          format="avif"
+          loading="eager"
+          fetchpriority="high"
+          class="aspect-[16/10] w-full object-cover object-top"
+        />
+      </a>
+      <figcaption class="mt-4 grid gap-x-10 gap-y-1 laptop:grid-cols-12 laptop:items-baseline">
+        <div class="flex items-baseline gap-3 laptop:col-span-7">
+          <span class="section-index text-ink-primary">01</span>
+          <h3 class="text-3xl font-bold tracking-[-0.03em] laptop:text-5xl">
+            <a href={`/work/${projectSlug(lead)}`} class="transition-colors hover:text-ink-primary">
+              {lead.data.name}
+            </a>
+          </h3>
+        </div>
+        <p class="text-base font-normal text-base-content laptop:col-span-3">
+          {lead.data.role}
+        </p>
+        <div class="flex items-baseline justify-between gap-4 laptop:col-span-2">
+          <span class="text-base font-normal tabular-nums text-base-content">
+            {yearOf(lead.data.date)}
+          </span>
+          <a
+            href={`/work/${projectSlug(lead)}`}
+            class="link-arrow shrink-0 text-base font-medium text-ink-primary"
+          >
+            View project
+          </a>
+        </div>
+        <p class="text-sm font-medium text-base-content laptop:col-span-12 laptop:pl-[calc(2.25rem+0.75rem)]">
+          {lead.data.technologies}
+        </p>
+      </figcaption>
+    </figure>
+
+    <div class="mt-14 hidden laptop:grid laptop:grid-cols-12 laptop:gap-x-10 laptop:gap-y-20">
+      <figure class="laptop:col-span-7">
+        <a href={`/work/${projectSlug(second)}`} class="editorial-plate group block">
+          <Image
+            src={second.data.image}
+            alt={second.data.imageAlt ?? `${second.data.name} website screenshot`}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            format="avif"
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </a>
+      </figure>
+      <div class="laptop:col-span-4 laptop:col-start-9">
+        <div class="flex items-baseline gap-3">
+          <span class="section-index">02</span>
+          <h3 class="text-2xl font-bold tracking-[-0.02em] laptop:text-3xl">
+            <a href={`/work/${projectSlug(second)}`} class="transition-colors hover:text-ink-primary">
+              {second.data.name}
+            </a>
+          </h3>
+          <span class="ml-auto shrink-0 text-base font-normal tabular-nums text-base-content">
+            {yearOf(second.data.date)}
+          </span>
+        </div>
+        <p class="mt-1 text-base font-normal text-base-content">{second.data.role}</p>
+        <p class="mt-4 max-w-[34ch] text-base font-normal leading-relaxed text-base-content">
+          {brief(second.data.description)}
+        </p>
+        <p class="mt-4 text-sm font-medium text-base-content">{second.data.technologies}</p>
+        <a
+          href={`/work/${projectSlug(second)}`}
+          class="link-arrow mt-5 inline-block text-base font-medium text-ink-primary"
+        >
+          View project
+        </a>
       </div>
 
-      <div class="laptop:col-span-7">
-        <div class="laptop:sticky laptop:top-24">
-          <div class="relative">
-            {
-              projects.map((project, index) => (
-                <div data-preview={projectSlug(project)} hidden={index !== 1}>
-                  <Plate
-                    project={project}
-                    eager={index === 1}
-                    sizes="(min-width: 1024px) 58vw, 100vw"
-                  />
-                </div>
-              ))
-            }
-          </div>
-          <div class="mt-3 flex items-baseline justify-between gap-4">
-            <div class="flex items-baseline gap-3">
-              <span class="section-index" data-caption-index>02</span>
-              <span class="text-xl font-medium" data-caption-name>{projects[1].data.name}</span>
-            </div>
-            <span class="text-base font-normal tabular-nums text-base-content" data-caption-year>
-              {yearOf(projects[1].data.date)}
-            </span>
-          </div>
-          <div class="mt-1 flex items-baseline justify-between gap-4">
-            <p class="text-base font-normal text-base-content" data-caption-role>
-              {projects[1].data.role}
-            </p>
-            <a
-              href={`/work/${projectSlug(projects[1])}`}
-              class="link-arrow shrink-0 text-base font-medium text-ink-primary"
-              data-caption-link
-            >
-              View project
+      <div class="laptop:col-span-4 laptop:col-start-1">
+        <div class="flex items-baseline gap-3">
+          <span class="section-index">03</span>
+          <h3 class="text-2xl font-bold tracking-[-0.02em] laptop:text-3xl">
+            <a href={`/work/${projectSlug(third)}`} class="transition-colors hover:text-ink-primary">
+              {third.data.name}
             </a>
-          </div>
-          <div class="mt-6 flex items-baseline justify-between gap-6 border-t border-[color:var(--rule)] pt-3">
-            <p class="max-w-[48ch] text-base font-normal leading-relaxed text-base-content">
-              Thirteen years of front-end work for retail, travel and media brands.
-            </p>
-            <a href="/work" class="link-arrow shrink-0 text-base font-medium text-ink-primary">
-              All {projects.length} projects
-            </a>
-          </div>
+          </h3>
+          <span class="ml-auto shrink-0 text-base font-normal tabular-nums text-base-content">
+            {yearOf(third.data.date)}
+          </span>
         </div>
+        <p class="mt-1 text-base font-normal text-base-content">{third.data.role}</p>
+        <p class="mt-4 max-w-[34ch] text-base font-normal leading-relaxed text-base-content">
+          {brief(third.data.description)}
+        </p>
+        <p class="mt-4 text-sm font-medium text-base-content">{third.data.technologies}</p>
+        <a
+          href={`/work/${projectSlug(third)}`}
+          class="link-arrow mt-5 inline-block text-base font-medium text-ink-primary"
+        >
+          View project
+        </a>
+      </div>
+      <figure class="laptop:col-span-7 laptop:col-start-6">
+        <a href={`/work/${projectSlug(third)}`} class="editorial-plate group block">
+          <Image
+            src={third.data.image}
+            alt={third.data.imageAlt ?? `${third.data.name} website screenshot`}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            format="avif"
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </a>
+      </figure>
+
+      <figure class="laptop:col-span-7">
+        <a href={`/work/${projectSlug(fourth)}`} class="editorial-plate group block">
+          <Image
+            src={fourth.data.image}
+            alt={fourth.data.imageAlt ?? `${fourth.data.name} website screenshot`}
+            widths={[640, 960, 1280]}
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            format="avif"
+            loading="lazy"
+            class="aspect-[16/10] w-full object-cover object-top"
+          />
+        </a>
+      </figure>
+      <div class="laptop:col-span-4 laptop:col-start-9">
+        <div class="flex items-baseline gap-3">
+          <span class="section-index">04</span>
+          <h3 class="text-2xl font-bold tracking-[-0.02em] laptop:text-3xl">
+            <a href={`/work/${projectSlug(fourth)}`} class="transition-colors hover:text-ink-primary">
+              {fourth.data.name}
+            </a>
+          </h3>
+          <span class="ml-auto shrink-0 text-base font-normal tabular-nums text-base-content">
+            {yearOf(fourth.data.date)}
+          </span>
+        </div>
+        <p class="mt-1 text-base font-normal text-base-content">{fourth.data.role}</p>
+        <p class="mt-4 max-w-[34ch] text-base font-normal leading-relaxed text-base-content">
+          {brief(fourth.data.description)}
+        </p>
+        <p class="mt-4 text-sm font-medium text-base-content">{fourth.data.technologies}</p>
+        <a
+          href={`/work/${projectSlug(fourth)}`}
+          class="link-arrow mt-5 inline-block text-base font-medium text-ink-primary"
+        >
+          View project
+        </a>
       </div>
     </div>
 
-    <div class="mt-6 laptop:hidden">
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-5 tablet:grid-cols-3">
+    <div class="laptop:hidden">
+      <div class="mt-8 flex items-baseline justify-between">
+        <h3 class="metadata-label mb-0">More work</h3>
+        <a href="/work" class="link-arrow text-base font-medium text-ink-primary">
+          All {projects.length} projects
+        </a>
+      </div>
+      <ul class="no-scrollbar -mx-4 mt-3 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2">
         {
-          projects.slice(0, 6).map((project, index) => (
-            <li>
-              <a href={`/work/${projectSlug(project)}`} class="group block" data-reveal>
-                <Plate
-                  project={project}
-                  eager
-                  sizes="(min-width: 768px) 33vw, 45vw"
-                  aspect="aspect-[4/3]"
+          projects.slice(1, 4).map((project, index) => (
+            <li class="w-[80%] shrink-0 snap-start">
+              <a href={`/work/${projectSlug(project)}`} class="group block">
+                <Image
+                  src={project.data.image}
+                  alt={project.data.imageAlt ?? `${project.data.name} website screenshot`}
+                  widths={[480, 800]}
+                  sizes="80vw"
+                  format="avif"
+                  loading="lazy"
+                  class="aspect-[16/10] w-full rounded-[0.375rem] border border-[color:var(--panel-border)] object-cover object-top"
                 />
-                <div class="mt-2 flex items-baseline gap-2">
-                  <span class="section-index">{String(index + 1).padStart(2, "0")}</span>
-                  <span class="truncate text-base font-medium transition-colors group-hover:text-ink-primary">
+                <span class="mt-2 flex items-baseline gap-2">
+                  <span class="section-index">{String(index + 2).padStart(2, "0")}</span>
+                  <span class="text-lg font-medium transition-colors group-hover:text-ink-primary">
                     {project.data.name}
                   </span>
-                </div>
-                <p class="mt-0.5 pl-[1.9rem] text-sm font-medium tabular-nums text-base-content">
-                  {yearOf(project.data.date)}
-                </p>
+                  <span class="ml-auto shrink-0 text-sm font-normal tabular-nums text-base-content">
+                    {yearOf(project.data.date)}
+                  </span>
+                </span>
+                <span class="mt-0.5 block text-sm font-normal text-base-content">
+                  {project.data.role}
+                </span>
               </a>
             </li>
           ))
         }
       </ul>
-      <a href="/work" class="link-arrow mt-4 inline-block text-base font-medium text-ink-primary">
-        All {projects.length} projects
-      </a>
     </div>
   </section>
 
-  <section class="mt-14 laptop:mt-20" aria-labelledby="about-title">
+  <section id="about" class="mt-16 laptop:mt-28" aria-labelledby="about-title">
     <SectionHeader
       index="02"
       id="about-title"
       title={aboutTitle ?? ""}
       link={{ href: "/about", label: aboutLinkText ?? "About" }}
     />
-    <div class="about-panel mt-6 grid gap-8 laptop:mt-8 laptop:grid-cols-12 laptop:gap-16">
+    <div class="mt-6 grid gap-x-12 gap-y-8 laptop:mt-10 laptop:grid-cols-12">
       <div class="laptop:col-span-7">
         <div class="rich-text about-copy text-base-content">
           <Content />
         </div>
       </div>
 
-      <div class="laptop:col-span-5">
+      <div class="border-t border-[color:var(--rule)] pt-6 laptop:col-span-4 laptop:col-start-9 laptop:border-l laptop:border-t-0 laptop:pl-10 laptop:pt-1">
         <p class="metadata-label">Core stack</p>
-        <ul class="mt-1 flex flex-wrap gap-2">
+        <ul class="mt-1 flex flex-wrap gap-x-2 gap-y-1 text-base font-medium text-base-content">
           {
-            coreStack.map((name) => (
-              <li class="rounded-full border border-[color:var(--panel-border)] px-3.5 py-1.5 text-base font-medium text-base-content">
-                {name}
+            coreStack.map((name, index) => (
+              <li class="flex items-baseline gap-2">
+                <span>{name}</span>
+                {index < coreStack.length - 1 && (
+                  <span class="text-ink-dim" aria-hidden="true">
+                    /
+                  </span>
+                )}
               </li>
             ))
           }
         </ul>
-        <p class="mt-6 text-base leading-relaxed text-base-content">
+        <p class="mt-6 max-w-[34ch] text-base leading-relaxed text-base-content">
           Contracting from London for product teams across the UK and Europe.
         </p>
       </div>
     </div>
 
-    <div class="mt-10 laptop:mt-12">
+    <div class="mt-12 laptop:mt-16">
       <h3 class="metadata-label">{clientsTitle}</h3>
-      <ul class="mt-3 grid grid-cols-3 border-l border-t border-[color:var(--rule)] tablet:grid-cols-6">
+      <ul class="grid grid-cols-3 items-center gap-x-6 gap-y-5 border-t border-[color:var(--rule)] pt-6 tablet:grid-cols-6 tablet:gap-x-8">
         {
           logos.map((project) => (
-            <li class="border-b border-r border-[color:var(--rule)]">
+            <li class="flex items-center justify-center">
               <a
                 href={`/work/${projectSlug(project)}`}
-                class="logo-cell group flex h-16 items-center justify-center px-4 tablet:h-20"
+                class="logo-cell flex h-12 w-full items-center justify-center px-2 tablet:px-4"
                 aria-label={`${project.data.name} project`}
               >
                 {projectSlug(project) === "lego" ? (
@@ -320,79 +421,37 @@ const heroLines = hero
     </div>
   </section>
 
-  <section class="mt-14 laptop:mt-20" aria-labelledby="writing-title">
+  <section class="mt-16 laptop:mt-28" aria-labelledby="writing-title">
     <SectionHeader
       index="03"
       id="writing-title"
       title={blogTitle ?? ""}
       link={{ href: "/blog", label: "All posts" }}
     />
-    <div class="mt-6 grid gap-8 tablet:grid-cols-2 laptop:mt-8 laptop:gap-10">
+    <ul class="mt-4 border-t border-[color:var(--rule)] laptop:mt-8">
       {
         posts.map((post) => (
-          <article data-reveal>
-            <a href={`/blog/${post.id}`} class="group block">
-              <div class="cover-frame post-cover overflow-hidden">
-                <Image
-                  src={post.data.image}
-                  alt={post.data.imageAlt ?? post.data.title}
-                  widths={[640, 1200]}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  format="avif"
-                  loading="eager"
-                  class="card-media post-cover-img"
-                />
-              </div>
-              <h3 class="mt-3 text-lg font-medium transition-colors group-hover:text-ink-primary tablet:text-xl">
+          <li class="border-b border-[color:var(--rule)]">
+            <a
+              href={`/blog/${post.id}`}
+              class="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 py-4 laptop:grid-cols-[8rem_minmax(0,1fr)_auto] laptop:gap-x-6 laptop:py-6"
+            >
+              <time
+                datetime={new Date(post.data.publishDate).toISOString().slice(0, 10)}
+                class="order-2 text-sm font-medium tabular-nums text-base-content laptop:order-1"
+              >
+                {formatDate(post.data.publishDate)}
+              </time>
+              <span class="order-1 text-lg font-medium leading-snug transition-colors group-hover:text-ink-primary laptop:order-2 laptop:text-2xl">
                 {post.data.title}
-              </h3>
-              <p class="mt-1.5 text-sm font-medium text-pretty text-base-content tablet:text-base">
-                <time datetime={new Date(post.data.publishDate).toISOString().slice(0, 10)}>
-                  {formatDate(post.data.publishDate)}
-                </time>
-                {post.data.tags.length > 0 && ` · ${post.data.tags.join(" · ")}`}
-              </p>
+              </span>
+              <span class="order-3 hidden text-right text-sm font-normal text-base-content laptop:block">
+                {post.data.tags.join(" · ")}
+              </span>
             </a>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ul>
   </section>
 </Layout>
-
-<script>
-  const initProjectIndex = () => {
-    const root = document.querySelector<HTMLElement>("[data-project-index]");
-    if (!root) return;
-    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-preview]"));
-    const rows = Array.from(root.querySelectorAll<HTMLAnchorElement>("[data-index-row]"));
-    const captionIndex = root.querySelector<HTMLElement>("[data-caption-index]");
-    const captionName = root.querySelector<HTMLElement>("[data-caption-name]");
-    const captionRole = root.querySelector<HTMLElement>("[data-caption-role]");
-    const captionYear = root.querySelector<HTMLElement>("[data-caption-year]");
-    const captionLink = root.querySelector<HTMLAnchorElement>("[data-caption-link]");
-
-    const show = (slug: string) => {
-      panels.forEach((panel) => {
-        panel.hidden = panel.dataset.preview !== slug;
-      });
-      const row = rows.find((item) => item.dataset.indexRow === slug);
-      if (!row) return;
-      if (captionIndex) captionIndex.textContent = row.querySelector(".section-index")?.textContent ?? "";
-      if (captionName) captionName.textContent = row.dataset.name ?? "";
-      if (captionRole) captionRole.textContent = row.dataset.role ?? "";
-      if (captionYear) captionYear.textContent = row.dataset.year ?? "";
-      if (captionLink) captionLink.href = row.getAttribute("href") ?? "";
-    };
-
-    rows.forEach((row) => {
-      const slug = row.dataset.indexRow;
-      if (!slug) return;
-      row.addEventListener("pointerenter", () => show(slug));
-      row.addEventListener("focus", () => show(slug));
-    });
-  };
-
-  initProjectIndex();
-  document.addEventListener("astro:page-load", initProjectIndex);
-</script>
