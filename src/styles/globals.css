@@ -802,21 +802,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   letter-spacing: -0.03em;
 }
 
-.about-copy p:first-child {
-  font-size: 1.25rem;
-  line-height: 1.45;
-  color: var(--ink);
-}
 
-.about-copy p:nth-child(2) {
-  padding-left: 1.25rem;
-  border-left: 2px solid var(--ink-accent);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--ink);
-  max-width: 36ch;
-}
 
 .section-index {
   font-size: 0.8125rem;
@@ -1288,31 +1274,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   }
 }
 
-/* Work index row hover tint and about panel */
-
-.index-row {
-  transition: background-color 160ms ease;
-}
-
-.index-row:hover,
-.index-row:focus-visible {
-  background-color: var(--row-hover-bg);
-}
-
-.about-panel {
-  border: 1px solid var(--panel-border);
-  border-radius: 1.25rem;
-  padding: 1.25rem;
-  background-color: var(--panel-bg);
-  box-shadow: 0 24px 48px -36px var(--plate-shadow);
-}
-
-@media (min-width: 1024px) {
-  .about-panel {
-    padding: 2rem 2.25rem;
-  }
-}
-
 /* Contact sits in its own tinted panel so the page closes on a different beat
    from the evenly ruled sections above it. */
 
@@ -1386,12 +1347,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   box-shadow: 0 30px 60px -44px var(--plate-shadow);
 }
 
-.editorial-plate--bleed {
-  border-radius: 0;
-  border-left-width: 0;
-  border-right-width: 0;
-}
-
 .editorial-plate img {
   display: block;
   width: 100%;
@@ -1431,6 +1386,8 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .about-copy p:nth-child(2) {
   margin-top: 1rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--ink-accent);
   max-width: 21ch;
   font-size: clamp(1.75rem, 3.2vw, 2.875rem);
   font-weight: 600;
