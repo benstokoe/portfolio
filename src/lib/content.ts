@@ -24,10 +24,11 @@ export const getStatStrip = async (now = new Date()) => {
     (about.data.techStats?.stats ?? []).map((stat) => [stat.label, stat.since]),
   );
   const years = (home.data.stats ?? []).map((stat) => {
-    const since = sinceByTech.get(stat.tech);
+    if (stat.value !== undefined) return { value: stat.value, label: stat.label };
+    const since = stat.tech ? sinceByTech.get(stat.tech) : undefined;
     if (!since) {
       throw new Error(
-        `Missing techStats entry "${stat.tech}" in src/content/pages/about.md`,
+        `Stat "${stat.label}" needs a value or a matching techStats entry in src/content/pages/about.md`,
       );
     }
     return { value: differenceInYears(now, since), label: stat.label };
