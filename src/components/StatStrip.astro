@@ -1,0 +1,29 @@
+---
+interface Props {
+  stats: { value: number | string; label: string }[];
+  class?: string;
+}
+
+const { stats, class: className = "" } = Astro.props;
+---
+
+<ul
+  class={`hero-stats mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[color:var(--rule)] pt-3 laptop:flex laptop:flex-wrap laptop:items-baseline laptop:gap-x-6 laptop:gap-y-1 ${className}`}
+>
+  {
+    stats.map((stat, index) => (
+      <li class="flex items-baseline gap-2">
+        <span class="text-xl font-bold tabular-nums text-ink laptop:text-2xl" data-count>
+          {stat.value}
+        </span>
+        <span class="text-sm text-base-content laptop:text-base">{stat.label}</span>
+        {index < stats.length - 1 && (
+          <span
+            class="ml-5 hidden h-1 w-1 rounded-full bg-[color:var(--rule)] tablet:inline-block"
+            aria-hidden="true"
+          />
+        )}
+      </li>
+    ))
+  }
+</ul>

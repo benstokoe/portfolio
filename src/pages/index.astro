@@ -10,6 +10,7 @@ import skyLogo from "@/assets/projects/sky-logo.webp?url";
 import HeroReel from "@/components/HeroReel.astro";
 import Plate from "@/components/Plate.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
+import StatStrip from "@/components/StatStrip.astro";
 import Layout from "@/layouts/Layout.astro";
 import {
   emphasis,
@@ -17,6 +18,7 @@ import {
   getPage,
   getPostsByDate,
   getProjectsByDate,
+  getStatStrip,
   projectSlug,
 } from "@/lib/content";
 
@@ -30,7 +32,6 @@ const {
   aboutLinkText,
   ctaPrimary,
   ctaSecondary,
-  stats,
 } = page.data;
 const { Content } = await render(page);
 
@@ -39,11 +40,7 @@ const logos = projects.filter((project) => project.data.logo);
 const posts = (await getPostsByDate()).slice(0, 2);
 const reelProjects = projects.slice(0, 4);
 
-const aboutStats = [
-  ...(stats ?? []),
-  { value: projects.length, label: "projects shipped" },
-  { value: logos.length, label: "brands" },
-];
+const aboutStats = await getStatStrip();
 const yearOf = (date?: Date) => (date ? formatDate(date).slice(-4) : "—");
 
 const techCounts = new Map<string, number>();
@@ -133,21 +130,7 @@ const heroLines = hero
                 )
               }
             </div>
-        <ul class="hero-stats mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[color:var(--rule)] pt-3 laptop:flex laptop:flex-wrap laptop:items-baseline laptop:gap-x-6 laptop:gap-y-1">
-          {
-            aboutStats.map((stat, index) => (
-              <li class="flex items-baseline gap-2">
-                <span class="text-xl font-bold tabular-nums text-ink laptop:text-2xl" data-count>
-                  {stat.value}
-                </span>
-                <span class="text-sm text-base-content laptop:text-base">{stat.label}</span>
-                {index < aboutStats.length - 1 && (
-                  <span class="ml-5 hidden h-1 w-1 rounded-full bg-[color:var(--rule)] tablet:inline-block" aria-hidden="true" />
-                )}
-              </li>
-            ))
-          }
-        </ul>
+        <StatStrip stats={aboutStats} />
           </div>
 
           <div class="laptop:col-span-5 laptop:col-start-8 laptop:row-span-2 laptop:row-start-1 laptop:self-center">

@@ -45,7 +45,15 @@ const pages = defineCollection({
       .optional(),
     ctaPrimary: z.object({ label: z.string(), href: z.string() }).optional(),
     ctaSecondary: z.object({ label: z.string(), href: z.string() }).optional(),
-    stats: z.array(z.object({ value: z.number(), label: z.string() })).optional(),
+    stats: z
+      .array(
+        z.object({
+          label: z.string(),
+          value: z.number().optional(),
+          tech: z.string().optional(),
+        }),
+      )
+      .optional(),
     techStats: z
       .object({
         title: z.string(),

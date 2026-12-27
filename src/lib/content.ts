@@ -1,5 +1,5 @@
 import { getCollection, getEntry } from "astro:content";
-import { format } from "date-fns";
+import { differenceInYears, format } from "date-fns";
 
 export const getSite = async () => (await getEntry("site", "site"))!;
 
@@ -13,6 +13,32 @@ export const getPage = async (id: string) => {
 
 export const projectSlug = (project: { id: string; data: { slug?: string } }) =>
   project.data.slug ?? project.id;
+
+export const getStatStrip = async (now = new Date()) => {
+  const [home, about, projects] = await Promise.all([
+    getPage("home"),
+    getPage("about"),
+    getProjectsByDate(),
+  ]);
+  const sinceByTech = new Map(
+    (about.data.techStats?.stats ?? []).map((stat) => [stat.label, stat.since]),
+  );
+  const years = (home.data.stats ?? []).map((stat) => {
+    if (stat.value !== undefined) return { value: stat.value, label: stat.label };
+    const since = stat.tech ? sinceByTech.get(stat.tech) : undefined;
+    if (!since) {
+      throw new Error(
+        `Stat "${stat.label}" needs a value or a matching techStats entry in src/content/pages/about.md`,
+      );
+    }
+    return { value: differenceInYears(now, since), label: stat.label };
+  });
+  return [
+    ...years,
+    { value: projects.length, label: "projects shipped" },
+    { value: projects.filter((project) => project.data.logo).length, label: "brands" },
+  ];
+};
 
 export const getProjectsByDate = async () =>
   (await getCollection("projects")).sort(

@@ -22,8 +22,10 @@ ctaSecondary:
 stats:
   - value: 12
     label: years in tech
+    tech: CSS
   - value: 9
     label: years in React
+    tech: React
 clientsTitle: Shipped for
 aboutTitle: The short version
 aboutLinkText: More about how I work
