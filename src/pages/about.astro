@@ -4,8 +4,9 @@ import { differenceInYears } from "date-fns";
 
 import HomeSliceLayout from "@/components/HomeSliceLayout.astro";
 import PageTitle from "@/components/PageTitle.astro";
+import StatStrip from "@/components/StatStrip.astro";
 import Layout from "@/layouts/Layout.astro";
-import { getPage, getSite } from "@/lib/content";
+import { getPage, getSite, getStatStrip } from "@/lib/content";
 import { breadcrumbList } from "@/lib/schema";
 
 const page = await getPage("about");
@@ -13,6 +14,7 @@ const site = await getSite();
 const { techStats, aboutTitle } = page.data;
 const { Content } = await render(page);
 const now = new Date();
+const statStrip = await getStatStrip(now);
 const canonical = Astro.site ? new URL("/about", Astro.site).href : "/about";
 const schema = Astro.site
   ? [
@@ -31,6 +33,8 @@ const schema = Astro.site
 >
   <div class="mt-10 laptop:mt-20">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
+
+    <StatStrip stats={statStrip} class="mt-10 laptop:mt-16" />
 
     <div class="mt-10 laptop:mt-20">
       {

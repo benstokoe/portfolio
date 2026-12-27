@@ -20,10 +20,10 @@ ctaSecondary:
   label: See the work
   href: "#work"
 stats:
-  - value: 12
-    label: years in tech
-  - value: 9
-    label: years in React
+  - label: years in tech
+    tech: CSS
+  - label: years in React
+    tech: React
 clientsTitle: Shipped for
 aboutTitle: The short version
 aboutLinkText: More about how I work
