@@ -84,58 +84,87 @@
   --frame-bar: #181825;
   --plate-shadow: rgb(0 0 0 / 0.55);
   --plate-fade: rgb(30 30 46 / 0.9);
+  --ink-meta: #ccd2e8;
+  --mat-bg: #262838;
+  --mat-border: rgb(205 214 244 / 0.24);
+  --mat-mark: rgb(203 166 247 / 0.65);
+  --plate-tone: rgb(24 24 37 / 0.08);
+  --band-ink: #eef0ff;
+  --band-muted: #c3c9e4;
+  --band-accent: #cba6f7;
+  --band-rule: rgb(205 214 244 / 0.26);
+  --band-bg: #24263a;
+  --fade-edge: #1e1e2e;
+  --ticker-bg: transparent;
 }
 
+/*
+ * Light theme is not an inversion: it is warm paper with ink rules, white
+ * mats around the plates and a soft violet wash behind the hero. The contrast
+ * rhythm runs paper -> white mat -> tinted strip.
+ */
 [data-theme="catppuccin-latte"] {
   color-scheme: light;
-  --ink: #303346;
-  --ink-dim: #262938;
-  --ink-primary: #781fdb;
-  --ink-secondary: #992980;
-  --ink-accent: #006269;
-  --ink-info: #8e4300;
-  --ink-error: #b50022;
-  --focus-ring: #781fdb;
-  --skip-link-bg: #781fdb;
-  --skip-link-fg: #eff1f5;
-  --ink-on-accent: #eff1f5;
-  --selection-bg: rgb(136 57 239 / 0.22);
-  --selection-fg: #4c4f69;
-  --scrollbar-thumb: #bcc0cc;
-  --scrollbar-track: #eff1f5;
-  --field-bg: #ffffff;
-  --field-bg-focus: #ffffff;
-  --field-text: #4c4f69;
-  --field-border: #7c7f93;
-  --field-border-hover: #6c6f85;
-  --field-border-focus: #781fdb;
-  --error-border: rgb(181 0 34 / 0.5);
-  --error-bg: rgb(181 0 34 / 0.09);
-  --success-border: rgb(0 103 0 / 0.45);
-  --success-bg: rgb(0 103 0 / 0.07);
-  --hero-glow-1: transparent;
-  --hero-glow-2: transparent;
+  --ink: #1f1c28;
+  --ink-dim: #443e52;
+  --ink-primary: #5b21b6;
+  --ink-secondary: #9a2364;
+  --ink-accent: #0b5d58;
+  --ink-info: #7a3c00;
+  --ink-error: #a8001d;
+  --focus-ring: #5b21b6;
+  --skip-link-bg: #1f1c28;
+  --skip-link-fg: #f6f2e9;
+  --ink-on-accent: #f6f2e9;
+  --selection-bg: rgb(91 33 182 / 0.16);
+  --selection-fg: #1f1c28;
+  --scrollbar-thumb: #c4baa5;
+  --scrollbar-track: #f6f2e9;
+  --field-bg: #fffdf8;
+  --field-bg-focus: #fffdf8;
+  --field-text: #1f1c28;
+  --field-border: #8a8194;
+  --field-border-hover: #655d70;
+  --field-border-focus: #5b21b6;
+  --error-border: rgb(168 0 29 / 0.55);
+  --error-bg: rgb(168 0 29 / 0.08);
+  --success-border: rgb(10 92 46 / 0.5);
+  --success-bg: rgb(10 92 46 / 0.08);
+  --hero-glow-1: rgb(91 33 182 / 0.11);
+  --hero-glow-2: rgb(91 33 182 / 0.04);
   --hero-glow-3: transparent;
-  --card-glow: rgb(136 57 239 / 0.1);
-  --row-hover-bg: rgb(136 57 239 / 0.055);
-  --progress-1: #8839ef;
-  --progress-2: #ea76cb;
-  --progress-3: #179299;
-  --code-bg: #e6e9ef;
-  --code-fg: #4c4f69;
-  --code-bar-bg: #dce0e8;
-  --code-tab-bg: #e6e9ef;
-  --code-tab-fg: #781fdb;
-  --code-tab-border: #ccd0da;
-  --code-line-number: #5c5f77;
-  --toggle-hover-bg: #dce0e8;
-  --rule: rgb(76 79 105 / 0.22);
-  --panel-bg: #ffffff;
-  --panel-border: rgb(76 79 105 / 0.2);
-  --status-dot: #006700;
-  --frame-bar: #dce0e8;
-  --plate-shadow: rgb(76 79 105 / 0.3);
-  --plate-fade: rgb(255 255 255 / 0.9);
+  --card-glow: rgb(91 33 182 / 0.12);
+  --row-hover-bg: rgb(91 33 182 / 0.06);
+  --progress-1: #5b21b6;
+  --progress-2: #9a2364;
+  --progress-3: #0b5d58;
+  --code-bg: #ece5d6;
+  --code-fg: #1f1c28;
+  --code-bar-bg: #e2dac8;
+  --code-tab-bg: #ece5d6;
+  --code-tab-fg: #5b21b6;
+  --code-tab-border: #d3c9b4;
+  --code-line-number: #5f586d;
+  --toggle-hover-bg: #e8e0d0;
+  --rule: rgb(31 28 40 / 0.26);
+  --panel-bg: #fffdf8;
+  --panel-border: rgb(31 28 40 / 0.18);
+  --status-dot: #0a6b34;
+  --frame-bar: #ece5d6;
+  --plate-shadow: rgb(72 56 30 / 0.24);
+  --plate-fade: rgb(246 242 233 / 0.9);
+  --ink-meta: #3c3648;
+  --mat-bg: #fffdf8;
+  --mat-border: rgb(31 28 40 / 0.24);
+  --mat-mark: rgb(91 33 182 / 0.7);
+  --plate-tone: rgb(246 236 216 / 0.12);
+  --band-ink: #f6f2e9;
+  --band-muted: #cfc8d9;
+  --band-accent: #e8c894;
+  --band-rule: rgb(246 242 233 / 0.24);
+  --band-bg: #1b1824;
+  --fade-edge: #f6f2e9;
+  --ticker-bg: #efe8da;
 }
 
 ::selection {
@@ -180,9 +209,9 @@
 
 .metadata-label {
   margin-bottom: 0.4rem;
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -502,8 +531,13 @@ html[data-motion] [data-reveal][data-revealed] {
   }
 
   .group:hover .card-media,
+  .group:hover .plate-img,
   .btn:active {
     transform: none;
+  }
+
+  .plate-img {
+    transition-duration: 1ms;
   }
 }
 
@@ -820,10 +854,184 @@ html[data-motion] [data-split][data-revealed] .word > span {
 
 .section-index {
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   font-variant-numeric: tabular-nums;
+  color: var(--ink-meta);
+}
+
+/*
+ * Section headers carry two marks: a filled folio chip and a hairline that
+ * runs to the section link.
+ */
+.section-head {
+  position: relative;
+}
+
+/* The lead project breaks the column to the full viewport width as a cover
+   plate, the page's one cinematic moment. */
+.cover-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+@media (min-width: 1024px) {
+  .cover-bleed .plate-mat {
+    padding: 1rem;
+    border-radius: 0;
+    border-inline-width: 0;
+  }
+
+  .cover-bleed .plate-screen {
+    border-radius: 0;
+  }
+}
+
+.section-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: 2.5rem;
+  height: 1.75rem;
+  padding: 0 0.65rem;
+  border-radius: 999px;
+  background-color: var(--ink-primary);
+  color: var(--ink-on-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The full archive: twelve screenshots in one uniform proof sheet. */
+.archive-band {
+  position: relative;
+  margin-top: 3.5rem;
+  padding: 1.25rem 1rem 1.5rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1rem;
+  background-color: var(--panel-bg);
+}
+
+@media (min-width: 768px) {
+  .archive-band {
+    padding: 1.75rem 1.75rem 2rem;
+  }
+}
+
+.writing-row {
+  display: block;
+  padding: 1.1rem 0.25rem;
+  transition: background-color 160ms ease;
+}
+
+.writing-row:hover,
+.writing-row:focus-visible {
+  background-color: var(--row-hover-bg);
+}
+
+/* Client ticker: an editorial running band of names between the hero and the
+   work, replacing the usual logo wall. It scrolls slowly unless motion is
+   reduced, in which case the names wrap as a static list. */
+.client-band {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  background-color: var(--ticker-bg);
+}
+
+.client-band::before,
+.client-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  width: 2.5rem;
+  pointer-events: none;
+}
+
+.client-band::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--fade-edge), transparent);
+}
+
+.client-band::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--fade-edge), transparent);
+}
+
+.client-track {
+  display: flex;
+  width: max-content;
+  animation: client-scroll 42s linear infinite;
+}
+
+.client-list {
+  display: flex;
+  align-items: center;
+}
+
+.client-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.75rem;
+  padding: 0.85rem 1.75rem 0.85rem 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
   color: var(--ink);
+}
+
+.client-mark {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  background-color: var(--ink-primary);
+  transform: rotate(45deg);
+}
+
+@keyframes client-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-band {
+    overflow: visible;
+  }
+
+  .client-band::before,
+  .client-band::after {
+    display: none;
+  }
+
+  .client-track {
+    width: auto;
+    animation: none;
+  }
+
+  .client-list {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .client-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .client-name {
+    gap: 2.5rem;
+    padding: 1.1rem 2.5rem 1.1rem 0;
+    font-size: 1.9rem;
+  }
 }
 
 .status-dot {
@@ -933,63 +1141,150 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 /* Browser-framed plates, hero eyebrow, cover frames */
 
+/* Plates: every project screenshot is mounted the same way, like a framed
+   print. A paper mat, four registration ticks, an exact 16:10 crop and one
+   tone pass across all captures so dark and bright sites sit together. */
+
 .plate {
   position: relative;
-  overflow: hidden;
-  border: 1px solid var(--panel-border);
-  border-radius: 1rem;
-  background-color: var(--panel-bg);
-  box-shadow: 0 28px 56px -34px var(--plate-shadow);
 }
 
-.plate-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  height: 2rem;
-  padding: 0 0.9rem;
-  border-bottom: 1px solid var(--panel-border);
-  background-color: var(--frame-bar);
+.plate-mat {
+  position: relative;
+  padding: 0.5rem;
+  border: 1px solid var(--mat-border);
+  border-radius: 0.7rem;
+  background-color: var(--mat-bg);
+  box-shadow: 0 26px 54px -36px var(--plate-shadow);
 }
 
-.plate-dot {
-  flex: none;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background-color: var(--field-border);
-  opacity: 0.65;
+@media (min-width: 768px) {
+  .plate-mat {
+    padding: 0.75rem;
+  }
 }
 
-.plate-url {
-  margin-left: 0.5rem;
-  overflow: hidden;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ink);
+.plate-compact .plate-mat {
+  padding: 0.25rem;
+  border-radius: 0.45rem;
+  box-shadow: 0 14px 30px -22px var(--plate-shadow);
 }
 
 .plate-screen {
   position: relative;
   overflow: hidden;
+  border-radius: 0.25rem;
   background-color: var(--frame-bar);
+}
+
+.plate-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  filter: saturate(0.9) contrast(1.04) brightness(0.9);
+  transition: transform 320ms var(--ease-out);
+}
+
+[data-theme="catppuccin-latte"] .plate-img {
+  filter: saturate(0.92) contrast(1.02) brightness(1.01) sepia(0.05);
+}
+
+.plate-tone {
+  position: absolute;
+  inset: 0;
+  background-color: var(--plate-tone);
+  pointer-events: none;
+}
+
+.plate-mark {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 0 solid var(--mat-mark);
+  pointer-events: none;
+}
+
+.plate-mark-tl {
+  top: 0.15rem;
+  left: 0.15rem;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.plate-mark-tr {
+  top: 0.15rem;
+  right: 0.15rem;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.plate-mark-bl {
+  bottom: 0.15rem;
+  left: 0.15rem;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.plate-mark-br {
+  right: 0.15rem;
+  bottom: 0.15rem;
+  border-right-width: 1px;
+  border-bottom-width: 1px;
+}
+
+.plate-compact .plate-mark {
+  display: none;
+}
+
+.plate-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-top: 0.85rem;
+}
+
+.plate-no {
+  flex: none;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-primary);
+}
+
+.plate-name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+@media (min-width: 768px) {
+  .plate-name {
+    font-size: 1.25rem;
+  }
+}
+
+.plate-meta {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-meta);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .plate-img {
+    transform: scale(1.025);
+  }
 }
 
 .plate-screen img,
 .cover-frame img {
   display: block;
-}
-
-/* Trim a hair off the capture edges so screenshots carry no scrollbar or
-   sliver of browser chrome into the frame. */
-.plate-screen img {
-  width: 101.5%;
-  max-width: none;
-  margin-left: -0.75%;
 }
 
 .cover-frame {
@@ -1014,13 +1309,20 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   }
 }
 
+/* On a phone the plates run to the screen edge so the gallery reads as prints
+   laid on the page rather than cards inside a gutter. */
 @media (max-width: 767px) {
-  .plate-url {
-    display: none;
+  .bleed-mobile {
+    margin-inline: -1rem;
   }
 
-  .plate-bar {
-    height: 1.5rem;
+  .bleed-mobile .plate-mat {
+    border-inline-width: 0;
+    border-radius: 0;
+  }
+
+  .bleed-mobile .plate-screen {
+    border-radius: 0;
   }
 }
 
@@ -1106,9 +1408,9 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .reel-screens {
   position: relative;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
-  border-radius: 0 0 1rem 1rem;
+  border-radius: 0.25rem;
   background-color: var(--frame-bar);
 }
 
@@ -1171,10 +1473,8 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .reel-img {
   display: block;
-  width: 101.5%;
-  max-width: none;
+  width: 100%;
   height: 100%;
-  margin-left: -0.75%;
   object-fit: cover;
   object-position: top center;
 }
@@ -1319,23 +1619,57 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 .contact-panel {
   position: relative;
   margin-top: 3.5rem;
-  padding: 1.5rem 1.25rem 2rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 1.5rem;
+  padding: 1.75rem 1.25rem 2.25rem;
+  border: 1px solid var(--band-rule);
+  border-radius: 1.25rem;
   background:
     radial-gradient(ellipse 70% 90% at 100% 0%, var(--card-glow), transparent 68%),
-    var(--panel-bg);
+    var(--band-bg);
+  color: var(--band-ink);
+  --ink: var(--band-ink);
+  --ink-dim: var(--band-muted);
+  --ink-primary: var(--band-accent);
+  --ink-secondary: var(--band-accent);
+  --ink-accent: var(--band-accent);
+  --rule: var(--band-rule);
+  --panel-border: var(--band-rule);
+  --row-hover-bg: rgb(255 255 255 / 0.08);
   box-shadow: 0 28px 56px -36px var(--plate-shadow);
+}
+
+.contact-panel .text-base-content {
+  color: var(--band-ink);
+}
+
+/* On the light theme the closing panel stays on paper: a white card with a
+   solid violet top rule and the same accent type as the rest of the page,
+   rather than inverting to a dark band. */
+[data-theme="catppuccin-latte"] .contact-panel {
+  --ink: #1f1c28;
+  --ink-dim: #443e52;
+  --ink-primary: #5b21b6;
+  --ink-secondary: #9a2364;
+  --ink-accent: #0b5d58;
+  --rule: rgb(31 28 40 / 0.26);
+  --panel-border: rgb(31 28 40 / 0.18);
+  --row-hover-bg: rgb(91 33 182 / 0.06);
+  border-color: rgb(31 28 40 / 0.18);
+  border-top: 4px solid var(--ink-primary);
+  background:
+    radial-gradient(ellipse 70% 90% at 100% 0%, var(--card-glow), transparent 68%),
+    #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 24px 48px -32px rgb(72 56 30 / 0.26);
+}
+
+[data-theme="catppuccin-latte"] .contact-panel .text-base-content {
+  color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .contact-panel {
     padding: 2.5rem 2.5rem 3rem;
   }
-}
-
-[data-theme="catppuccin-latte"] .contact-panel {
-  background: #ffffff;
 }
 
 /* Writing cards: the covers keep their bespoke title + diagram art. On Latte
@@ -1353,25 +1687,8 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   filter: invert(1) hue-rotate(180deg) saturate(1.08) contrast(1.16) brightness(0.94);
 }
 
-/* Latte reads as a page with its own ground: a pale lavender wash at the top
-   and a warm paper tone in the panels. */
-
-[data-theme="catppuccin-latte"] body {
-  color: #303346;
-  background-color: #eff1f5;
-}
-
 [data-theme="catppuccin-latte"] .text-base-content {
   color: var(--ink);
-}
-
-[data-theme="catppuccin-latte"] .plate,
-[data-theme="catppuccin-latte"] .cover-frame {
-  background-color: #ffffff;
-  border-color: rgb(76 79 105 / 0.2);
-  box-shadow:
-    0 1px 0 rgb(255 255 255 / 0.9) inset,
-    0 24px 48px -32px rgb(76 79 105 / 0.38);
 }
 
 

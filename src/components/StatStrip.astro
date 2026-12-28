@@ -16,7 +16,7 @@ const { stats, class: className = "" } = Astro.props;
         <span class="text-xl font-bold tabular-nums text-ink laptop:text-2xl" data-count>
           {stat.value}
         </span>
-        <span class="text-sm text-base-content laptop:text-base">{stat.label}</span>
+        <span class="text-sm font-medium text-ink-meta laptop:text-[15px]">{stat.label}</span>
         {index < stats.length - 1 && (
           <span
             class="ml-5 hidden h-1 w-1 rounded-full bg-[color:var(--rule)] tablet:inline-block"
