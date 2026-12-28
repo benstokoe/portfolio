@@ -7,42 +7,45 @@ import { projectSlug } from "@/lib/content";
 interface Props {
   project: CollectionEntry<"projects">;
   sizes?: string;
-  aspect?: string;
   eager?: boolean;
   class?: string;
+  compact?: boolean;
+  transition?: boolean;
 }
 
 const {
   project,
   sizes = "100vw",
-  aspect = "aspect-[3/2]",
   eager = false,
   class: className = "",
+  compact = false,
+  transition = false,
 } = Astro.props;
 const { name, image, imageAlt } = project.data;
 ---
 
 <div
-  class={`plate ${className}`}
-  style={`view-transition-name: work-${projectSlug(project)}`}
+  class={`plate ${compact ? "plate-compact" : ""} ${className}`}
+  style={transition ? `view-transition-name: work-${projectSlug(project)}` : undefined}
 >
-  <div class="plate-bar" aria-hidden="true">
-    <span class="plate-dot"></span>
-    <span class="plate-dot"></span>
-    <span class="plate-dot"></span>
-    <span class="plate-url">{name}</span>
-  </div>
-  <div class="plate-screen card-media">
-    <Image
-      src={image}
-      alt={imageAlt ?? `${name} website screenshot`}
-      widths={[480, 800, 1280, 1920]}
-      sizes={sizes}
-      format="avif"
-      loading={eager ? "eager" : "lazy"}
-      decoding="sync"
-      fetchpriority={eager ? "high" : undefined}
-      class={`${aspect} h-auto w-full object-cover object-top`}
-    />
+  <div class="plate-mat">
+    <span class="plate-mark plate-mark-tl" aria-hidden="true"></span>
+    <span class="plate-mark plate-mark-tr" aria-hidden="true"></span>
+    <span class="plate-mark plate-mark-bl" aria-hidden="true"></span>
+    <span class="plate-mark plate-mark-br" aria-hidden="true"></span>
+    <div class="plate-screen card-media">
+      <Image
+        src={image}
+        alt={imageAlt ?? `${name} website screenshot`}
+        widths={compact ? [240, 420, 640] : [480, 800, 1280, 1920]}
+        sizes={sizes}
+        format="avif"
+        loading={eager ? "eager" : "lazy"}
+        decoding="sync"
+        fetchpriority={eager ? "high" : undefined}
+        class="plate-img"
+      />
+      <span class="plate-tone" aria-hidden="true"></span>
+    </div>
   </div>
 </div>
