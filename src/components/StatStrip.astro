@@ -12,7 +12,7 @@ const { stats, class: className = "" } = Astro.props;
 >
   {
     stats.map((stat, index) => (
-      <li class="flex items-baseline gap-2">
+      <li class="flex items-baseline gap-2" style={`--stat-order: ${index}`}>
         <span class="text-lg font-bold tabular-nums text-ink laptop:text-2xl" data-count>
           {stat.value}
         </span>

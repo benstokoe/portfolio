@@ -27,10 +27,7 @@ const { name, image, imageAlt } = project.data;
   style={transition ? `view-transition-name: work-${projectSlug(project)}` : undefined}
 >
   <div class="plate-mat">
-    <span class="plate-mark plate-mark-tl" aria-hidden="true"></span>
-    <span class="plate-mark plate-mark-tr" aria-hidden="true"></span>
-    <span class="plate-mark plate-mark-bl" aria-hidden="true"></span>
-    <span class="plate-mark plate-mark-br" aria-hidden="true"></span>
+    <span class="card-glow" aria-hidden="true"></span>
     <div class="plate-screen card-media">
       <Image
         src={image}

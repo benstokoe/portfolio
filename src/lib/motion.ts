@@ -263,6 +263,79 @@ const initCounts = () => {
 };
 
 /*
+ * The client band scrolls on a CSS animation; scroll velocity briefly shortens
+ * that duration so the band leans into fast scrolling and eases back to its
+ * resting pace. One scroll listener drives every track on the page.
+ */
+const MARQUEE_BASE = 42;
+const MARQUEE_FAST = 17;
+const marqueeTracks = new Set<HTMLElement>();
+const marqueeDurations = new Map<HTMLElement, number>();
+let marqueeFrame = 0;
+let marqueeTarget = MARQUEE_BASE;
+let marqueeLastY = 0;
+let marqueeSettleTimer = 0;
+let marqueeBound = false;
+
+const stepMarquee = () => {
+  marqueeFrame = 0;
+  let moving = false;
+
+  marqueeTracks.forEach((track) => {
+    if (!track.isConnected) {
+      marqueeTracks.delete(track);
+      marqueeDurations.delete(track);
+      return;
+    }
+
+    const current = marqueeDurations.get(track) ?? MARQUEE_BASE;
+    const next = current + (marqueeTarget - current) * 0.14;
+    const settled = Math.abs(marqueeTarget - next) < 0.05;
+    const value = settled ? marqueeTarget : next;
+
+    marqueeDurations.set(track, value);
+    track.style.animationDuration = `${value.toFixed(2)}s`;
+
+    if (!settled || Math.abs(value - MARQUEE_BASE) > 0.01) moving = true;
+  });
+
+  if (moving) marqueeFrame = requestAnimationFrame(stepMarquee);
+};
+
+const onMarqueeScroll = () => {
+  if (marqueeTracks.size === 0) return;
+
+  const y = window.scrollY;
+  const delta = Math.abs(y - marqueeLastY);
+  marqueeLastY = y;
+  const boost = Math.min(delta / 18, 1);
+  marqueeTarget = MARQUEE_BASE - boost * (MARQUEE_BASE - MARQUEE_FAST);
+
+  if (!marqueeFrame) marqueeFrame = requestAnimationFrame(stepMarquee);
+  window.clearTimeout(marqueeSettleTimer);
+  marqueeSettleTimer = window.setTimeout(() => {
+    marqueeTarget = MARQUEE_BASE;
+    if (!marqueeFrame) marqueeFrame = requestAnimationFrame(stepMarquee);
+  }, 180);
+};
+
+const initClientMarquee = () => {
+  const tracks = Array.from(document.querySelectorAll<HTMLElement>(".client-track"));
+  if (tracks.length === 0 || prefersReducedMotion()) return;
+
+  tracks.forEach((track) => {
+    marqueeTracks.add(track);
+    marqueeDurations.set(track, MARQUEE_BASE);
+    track.style.animationDuration = `${MARQUEE_BASE}s`;
+  });
+
+  marqueeLastY = window.scrollY;
+  if (marqueeBound) return;
+  marqueeBound = true;
+  window.addEventListener("scroll", onMarqueeScroll, { passive: true });
+};
+
+/*
  * The drawer's own listeners live on elements that ClientRouter replaces, but
  * Escape has to be caught on document. One listener, pointed at whichever nav is
  * current.
@@ -340,6 +413,12 @@ const initMobileNav = () => {
 document.addEventListener("astro:before-swap", () => {
   disconnectObservers();
   progressBars.clear();
+  marqueeTracks.clear();
+  marqueeDurations.clear();
+  marqueeTarget = MARQUEE_BASE;
+  window.clearTimeout(marqueeSettleTimer);
+  if (marqueeFrame) cancelAnimationFrame(marqueeFrame);
+  marqueeFrame = 0;
   closeCurrentNav = null;
   documentHeight = 0;
 });
@@ -354,6 +433,7 @@ export const initMotion = () => {
   initMobileNav();
   initMagnetic();
   initCardGlow();
+  initClientMarquee();
   initReadProgress();
   initCounts();
 };
