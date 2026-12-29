@@ -9,7 +9,6 @@ interface Props {
   sizes?: string;
   eager?: boolean;
   class?: string;
-  compact?: boolean;
   transition?: boolean;
 }
 
@@ -18,14 +17,13 @@ const {
   sizes = "100vw",
   eager = false,
   class: className = "",
-  compact = false,
   transition = false,
 } = Astro.props;
 const { name, image, imageAlt } = project.data;
 ---
 
 <div
-  class={`plate ${compact ? "plate-compact" : ""} ${className}`}
+  class={`plate ${className}`}
   style={transition ? `view-transition-name: work-${projectSlug(project)}` : undefined}
 >
   <div class="plate-mat">
@@ -37,7 +35,7 @@ const { name, image, imageAlt } = project.data;
       <Image
         src={image}
         alt={imageAlt ?? `${name} website screenshot`}
-        widths={compact ? [240, 420, 640] : [480, 800, 1280, 1920]}
+        widths={[480, 800, 1280, 1920]}
         sizes={sizes}
         format="avif"
         loading={eager ? "eager" : "lazy"}

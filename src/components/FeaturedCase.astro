@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { format } from "date-fns";
+
+import { projectSlug } from "@/lib/content";
+
+import Plate from "./Plate.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+
+const { project } = Astro.props;
+const { name, role, date, description } = project.data;
+const href = `/work/${projectSlug(project)}`;
+const year = date ? format(date, "yyyy") : "";
+const summary = description.split("\n")[0];
+---
+
+<article class="hero-case" data-hero-case>
+  <div class="flex items-baseline justify-between gap-4">
+    <p class="metadata-label mb-0">Featured case</p>
+    {year && <p class="plate-meta font-semibold tabular-nums">{year}</p>}
+  </div>
+
+  <a href={href} class="group bleed-mobile mt-3 block" aria-label={`${name} case study`}>
+    <Plate project={project} eager transition sizes="(min-width: 1444px) 552px, (min-width: 1024px) 42vw, 100vw" />
+  </a>
+
+  <div class="mt-4 flex items-baseline justify-between gap-4">
+    <div class="flex min-w-0 items-baseline gap-2.5">
+      <span class="plate-no">01</span>
+      <h2 class="min-w-0 truncate text-xl font-semibold tracking-[-0.01em]">
+        <a
+          href={href}
+          class="link-arrow transition-colors hover:text-ink-primary"
+        >
+          {name}
+        </a>
+      </h2>
+    </div>
+    <p class="plate-meta hidden shrink-0 tablet:block">{role}</p>
+  </div>
+
+  <p class="mt-2 text-base leading-relaxed text-ink-meta">{summary}</p>
+</article>

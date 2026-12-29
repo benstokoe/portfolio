@@ -1,7 +1,7 @@
 ---
 import { render } from "astro:content";
 
-import HeroReel from "@/components/HeroReel.astro";
+import FeaturedCase from "@/components/FeaturedCase.astro";
 import Plate from "@/components/Plate.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import StatStrip from "@/components/StatStrip.astro";
@@ -31,8 +31,8 @@ const { Content } = await render(page);
 const projects = await getProjectsByDate();
 const clientNames = projects.filter((project) => project.data.logo).map((project) => project.data.name);
 const posts = (await getPostsByDate()).slice(0, 4);
-const featured = projects.slice(0, 4);
-const reelProjects = projects.slice(0, 4);
+const [heroCase, ...restProjects] = projects;
+const showcase = restProjects.slice(0, 4);
 
 const aboutStats = await getStatStrip();
 const yearOf = (date?: Date) => (date ? formatDate(date).slice(-4) : "—");
@@ -58,12 +58,12 @@ const heroLines = hero
 <Layout title={page.data.metaTitle!} description={page.data.metaDescription}>
   {
     hero && (
-      <section class="relative isolate mt-4 laptop:mt-6">
+      <section class="relative isolate mt-2 laptop:mt-6">
         <div class="hero-glow-scroll" aria-hidden="true">
           <div class="hero-glow"></div>
         </div>
 
-        <div class="grid gap-x-10 gap-y-7 laptop:grid-cols-12">
+        <div class="grid gap-x-10 gap-y-4 laptop:grid-cols-12 laptop:gap-y-7">
           <div class="laptop:col-span-7 laptop:row-start-1">
             <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
               {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
@@ -85,7 +85,7 @@ const heroLines = hero
             </h1>
           </div>
 
-          <div class="hero-support flex flex-col gap-5 laptop:col-span-7 laptop:row-start-2">
+          <div class="hero-support flex flex-col gap-4 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
             {hero.deck && (
               <p class="max-w-[46ch] text-base leading-relaxed text-base-content laptop:text-lg">
                 {hero.deck}
@@ -119,7 +119,7 @@ const heroLines = hero
           </div>
 
           <div class="laptop:col-span-5 laptop:col-start-8 laptop:row-span-2 laptop:row-start-1 laptop:self-center">
-            <HeroReel projects={reelProjects} />
+            {heroCase && <FeaturedCase project={heroCase} />}
           </div>
         </div>
       </section>
@@ -151,60 +151,21 @@ const heroLines = hero
       link={{ href: "/work", label: `All ${projects.length} projects` }}
     />
 
-    {
-      featured[0] && (
-        <article class="group mt-8 laptop:mt-10">
-          <a
-            href={`/work/${projectSlug(featured[0])}`}
-            class="cover-bleed block"
-            aria-label={`${featured[0].data.name} project`}
-          >
-            <Plate
-              project={featured[0]}
-              transition
-              eager
-              sizes="100vw"
-            />
-          </a>
-          <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <div class="flex items-baseline gap-3">
-              <span class="plate-no">01</span>
-              <h3 class="text-2xl font-bold tracking-[-0.02em] text-ink laptop:text-4xl">
-                <a
-                  href={`/work/${projectSlug(featured[0])}`}
-                  class="transition-colors hover:text-ink-primary"
-                >
-                  {featured[0].data.name}
-                </a>
-              </h3>
-            </div>
-            <p class="plate-meta">
-              <span class="font-semibold text-ink">{featured[0].data.role}</span>
-              <span aria-hidden="true"> · </span>
-              {featured[0].data.technologies}
-              <span aria-hidden="true"> · </span>
-              {yearOf(featured[0].data.date)}
-            </p>
-          </div>
-        </article>
-      )
-    }
-
-    <div class="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 tablet:grid-cols-3 laptop:gap-x-8 laptop:gap-y-10">
+    <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 tablet:grid-cols-2 laptop:mt-10">
       {
-        featured.slice(1).map((project, index) => (
-          <article class={`group ${index === 2 ? "col-span-2 tablet:col-span-1" : ""}`}>
+        showcase.map((project, index) => (
+          <article class="group">
             <a
               href={`/work/${projectSlug(project)}`}
               class="block"
               aria-label={`${project.data.name} project`}
             >
-              <Plate project={project} sizes="(min-width: 1024px) 30vw, 46vw" />
+              <Plate project={project} sizes="(min-width: 768px) 46vw, 100vw" />
             </a>
-            <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-              <div class="flex min-w-0 items-baseline gap-2">
+            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <div class="flex min-w-0 items-baseline gap-2.5">
                 <span class="plate-no">{noOf(index + 1)}</span>
-                <h3 class="text-base font-bold tracking-[-0.01em] text-ink laptop:text-xl">
+                <h3 class="text-xl font-bold tracking-[-0.01em] text-ink laptop:text-2xl">
                   <a
                     href={`/work/${projectSlug(project)}`}
                     class="transition-colors hover:text-ink-primary"
@@ -213,50 +174,36 @@ const heroLines = hero
                   </a>
                 </h3>
               </div>
-              <p class="plate-meta hidden shrink-0 tabular-nums laptop:inline">
-                {yearOf(project.data.date)}
-              </p>
+              <p class="plate-meta shrink-0 tabular-nums">{yearOf(project.data.date)}</p>
             </div>
-            <p class="plate-meta mt-1 hidden leading-snug tablet:block">
-              {project.data.role}
-            </p>
+            <p class="plate-meta mt-1.5 leading-snug">{project.data.role}</p>
           </article>
         ))
       }
     </div>
 
-    <div class="archive-band">
+    <div class="archive-ledger mt-14 laptop:mt-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 class="metadata-label mb-0">Complete archive — {projects.length} projects</h3>
-        <a href="/work" class="link-arrow text-[15px] font-semibold text-ink-primary">
+        <a href="/work" class="link-arrow text-base font-semibold text-ink-primary">
           View the index
         </a>
       </div>
-      <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 tablet:grid-cols-4 laptop:grid-cols-6">
+      <ol class="mt-3 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
         {
           projects.map((project, index) => (
             <li>
-              <a
-                href={`/work/${projectSlug(project)}`}
-                class="group block"
-                aria-label={`${project.data.name} project`}
-              >
-                <Plate
-                  project={project}
-                  compact
-                  sizes="(min-width: 1024px) 15vw, (min-width: 768px) 22vw, 46vw"
-                />
-                <div class="mt-2 flex items-baseline gap-1.5 px-0.5">
-                  <span class="plate-no">{noOf(index)}</span>
-                  <span class="text-[13px] font-semibold leading-tight text-ink">
-                    {project.data.name}
-                  </span>
-                </div>
+              <a href={`/work/${projectSlug(project)}`} class="ledger-row group">
+                <span class="plate-no ledger-no">{noOf(index)}</span>
+                <span class="ledger-name">{project.data.name}</span>
+                <span class="ledger-role">{project.data.role}</span>
+                <span class="ledger-year">{yearOf(project.data.date)}</span>
+                <span class="ledger-arrow" aria-hidden="true">→</span>
               </a>
             </li>
           ))
         }
-      </ul>
+      </ol>
     </div>
   </section>
 
@@ -267,28 +214,27 @@ const heroLines = hero
       title={aboutTitle ?? ""}
       link={{ href: "/about", label: aboutLinkText ?? "About" }}
     />
-    <div class="mt-7 grid gap-8 laptop:mt-8 laptop:grid-cols-12 laptop:gap-16">
+    <div class="mt-8 grid gap-10 laptop:grid-cols-12 laptop:gap-16">
       <div class="laptop:col-span-7">
         <div class="rich-text about-copy text-base-content">
           <Content />
         </div>
       </div>
 
-      <div class="laptop:col-span-5">
-        <p class="metadata-label">Core stack</p>
-        <ul class="mt-1 flex flex-wrap gap-2">
-          {
-            coreStack.map((name) => (
-              <li class="rounded-full border border-[color:var(--field-border)] px-3.5 py-1.5 text-[15px] font-semibold text-ink">
-                {name}
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-6 text-base leading-relaxed text-ink-meta">
-          Contracting from London for product teams across the UK and Europe.
-        </p>
-      </div>
+      <aside class="laptop:col-span-4 laptop:col-start-9">
+        <dl class="about-ledger">
+          <div class="about-fact">
+            <dt class="metadata-label mb-0">Core stack</dt>
+            <dd class="about-fact-value">{coreStack.join(" · ")}</dd>
+          </div>
+          <div class="about-fact">
+            <dt class="metadata-label mb-0">Where</dt>
+            <dd class="about-fact-value">
+              Contracting from London for product teams across the UK and Europe.
+            </dd>
+          </div>
+        </dl>
+      </aside>
     </div>
   </section>
 
@@ -307,24 +253,22 @@ const heroLines = hero
               <div class="flex items-start gap-3 tablet:items-baseline tablet:gap-6">
                 <span class="plate-no w-7 shrink-0 pt-0.5 tablet:pt-0">{noOf(index)}</span>
                 <div class="min-w-0 flex-1">
-                  <h3 class="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-ink-primary tablet:text-xl">
+                  <h3 class="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-ink-primary tablet:text-2xl">
                     {post.data.title}
                   </h3>
-                  <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] font-medium text-ink-meta">
+                  <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium text-ink-meta">
                     <time datetime={new Date(post.data.publishDate).toISOString().slice(0, 10)}>
                       {formatDate(post.data.publishDate)}
                     </time>
                     {post.data.tags.length > 0 && (
-                      <span aria-hidden="true" class="text-ink-meta">
-                        ·
-                      </span>
+                      <span aria-hidden="true">·</span>
                     )}
                     {post.data.tags.length > 0 && (
-                      <span class="text-ink-meta">{post.data.tags.join(" · ")}</span>
+                      <span>{post.data.tags.join(" · ")}</span>
                     )}
                   </p>
                 </div>
-                <span class="link-arrow hidden shrink-0 text-[15px] font-semibold text-ink-primary tablet:block">
+                <span class="link-arrow hidden shrink-0 text-base font-semibold text-ink-primary tablet:block">
                   Read
                 </span>
               </div>
