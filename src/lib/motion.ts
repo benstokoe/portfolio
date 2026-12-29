@@ -263,16 +263,16 @@ const initCounts = () => {
 };
 
 /*
- * The client band scrolls on a CSS animation; scroll velocity briefly shortens
- * that duration so the band leans into fast scrolling and eases back to its
- * resting pace. One scroll listener drives every track on the page.
+ * The client band scrolls on a CSS animation; scroll velocity briefly raises
+ * its playback rate so the band leans into fast scrolling and eases back to
+ * its resting pace. One scroll listener drives every track on the page.
  */
-const MARQUEE_BASE = 42;
-const MARQUEE_FAST = 17;
+const MARQUEE_BASE_SPEED = 1;
+const MARQUEE_FAST_SPEED = 42 / 17;
 const marqueeTracks = new Set<HTMLElement>();
-const marqueeDurations = new Map<HTMLElement, number>();
+const marqueeSpeeds = new Map<HTMLElement, number>();
 let marqueeFrame = 0;
-let marqueeTarget = MARQUEE_BASE;
+let marqueeTarget = MARQUEE_BASE_SPEED;
 let marqueeLastY = 0;
 let marqueeSettleTimer = 0;
 let marqueeBound = false;
@@ -284,19 +284,21 @@ const stepMarquee = () => {
   marqueeTracks.forEach((track) => {
     if (!track.isConnected) {
       marqueeTracks.delete(track);
-      marqueeDurations.delete(track);
+      marqueeSpeeds.delete(track);
       return;
     }
 
-    const current = marqueeDurations.get(track) ?? MARQUEE_BASE;
+    const current = marqueeSpeeds.get(track) ?? MARQUEE_BASE_SPEED;
     const next = current + (marqueeTarget - current) * 0.14;
-    const settled = Math.abs(marqueeTarget - next) < 0.05;
+    const settled = Math.abs(marqueeTarget - next) < 0.005;
     const value = settled ? marqueeTarget : next;
 
-    marqueeDurations.set(track, value);
-    track.style.animationDuration = `${value.toFixed(2)}s`;
+    marqueeSpeeds.set(track, value);
+    track.getAnimations().forEach((animation) => {
+      animation.playbackRate = value;
+    });
 
-    if (!settled || Math.abs(value - MARQUEE_BASE) > 0.01) moving = true;
+    if (!settled || Math.abs(value - MARQUEE_BASE_SPEED) > 0.01) moving = true;
   });
 
   if (moving) marqueeFrame = requestAnimationFrame(stepMarquee);
@@ -309,12 +311,12 @@ const onMarqueeScroll = () => {
   const delta = Math.abs(y - marqueeLastY);
   marqueeLastY = y;
   const boost = Math.min(delta / 18, 1);
-  marqueeTarget = MARQUEE_BASE - boost * (MARQUEE_BASE - MARQUEE_FAST);
+  marqueeTarget = MARQUEE_BASE_SPEED + boost * (MARQUEE_FAST_SPEED - MARQUEE_BASE_SPEED);
 
   if (!marqueeFrame) marqueeFrame = requestAnimationFrame(stepMarquee);
   window.clearTimeout(marqueeSettleTimer);
   marqueeSettleTimer = window.setTimeout(() => {
-    marqueeTarget = MARQUEE_BASE;
+    marqueeTarget = MARQUEE_BASE_SPEED;
     if (!marqueeFrame) marqueeFrame = requestAnimationFrame(stepMarquee);
   }, 180);
 };
@@ -325,8 +327,7 @@ const initClientMarquee = () => {
 
   tracks.forEach((track) => {
     marqueeTracks.add(track);
-    marqueeDurations.set(track, MARQUEE_BASE);
-    track.style.animationDuration = `${MARQUEE_BASE}s`;
+    marqueeSpeeds.set(track, MARQUEE_BASE_SPEED);
   });
 
   marqueeLastY = window.scrollY;
@@ -414,8 +415,8 @@ document.addEventListener("astro:before-swap", () => {
   disconnectObservers();
   progressBars.clear();
   marqueeTracks.clear();
-  marqueeDurations.clear();
-  marqueeTarget = MARQUEE_BASE;
+  marqueeSpeeds.clear();
+  marqueeTarget = MARQUEE_BASE_SPEED;
   window.clearTimeout(marqueeSettleTimer);
   if (marqueeFrame) cancelAnimationFrame(marqueeFrame);
   marqueeFrame = 0;

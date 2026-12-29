@@ -1256,16 +1256,26 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
   }
 }
 
-@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce) {
   .client-band {
     -webkit-mask-image: none;
     mask-image: none;
     overflow: visible;
   }
 
+  .client-band::before,
+  .client-band::after {
+    display: none;
+  }
+
   .client-track {
     width: auto;
     animation: none;
+  }
+
+  .client-list {
+    flex-wrap: wrap;
+    row-gap: 0;
   }
 
   .client-list[aria-hidden="true"] {
@@ -1769,6 +1779,11 @@ html[data-motion] [data-reveal][data-revealed] .plate {
     animation: none;
     scale: none;
     translate: none;
+  }
+
+  html[data-motion] .group:hover .plate-img,
+  .group:hover .plate-img {
+    scale: none;
   }
 
   .plate-mat {
