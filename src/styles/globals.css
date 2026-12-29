@@ -970,6 +970,28 @@ html[data-motion] [data-split][data-revealed] .word > span {
   position: relative;
 }
 
+@media (max-width: 767px) {
+  .section-head {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-head h2 {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .section-head-bar {
+    order: 2;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .section-head-rule {
+    display: none;
+  }
+}
+
 .section-chip {
   display: inline-flex;
   align-items: center;
