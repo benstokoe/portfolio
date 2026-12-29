@@ -7,7 +7,7 @@ hero:
   taglineTwo: "end of *sites you*"
   taglineThree: "*already use.*"
   taglineFour: ""
-  deck: Thirteen years in tech, thirteen of them in React. Storefronts, design systems and replatforms for Eurostar, Debenhams, John Lewis, Sky and LEGO.
+  deck: Storefronts, design systems and replatforms for Eurostar, Debenhams, John Lewis, Sky and LEGO.
 workTitle: Selected work
 blogTitle: Writing
 availability:

@@ -88,7 +88,7 @@
   --mat-bg: #262838;
   --mat-border: rgb(205 214 244 / 0.24);
   --mat-mark: rgb(203 166 247 / 0.65);
-  --plate-tone: rgb(24 24 37 / 0.08);
+  --plate-tone: rgb(24 24 37 / 0.14);
   --band-ink: #eef0ff;
   --band-muted: #c3c9e4;
   --band-accent: #cba6f7;
@@ -157,13 +157,13 @@
   --mat-bg: #fffdf8;
   --mat-border: rgb(31 28 40 / 0.24);
   --mat-mark: rgb(91 33 182 / 0.7);
-  --plate-tone: rgb(246 236 216 / 0.12);
+  --plate-tone: rgb(246 236 216 / 0.16);
   --band-ink: #f6f2e9;
   --band-muted: #cfc8d9;
   --band-accent: #e8c894;
   --band-rule: rgb(246 242 233 / 0.24);
   --band-bg: #1b1824;
-  --fade-edge: #f6f2e9;
+  --fade-edge: #efe8da;
   --ticker-bg: #efe8da;
 }
 
@@ -209,9 +209,9 @@
 
 .metadata-label {
   margin-bottom: 0.4rem;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -831,7 +831,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
 /* Hero display type, ledger section indices and status dot */
 
 .hero-title {
-  font-size: clamp(2.75rem, 6.6vw, 5.75rem);
+  font-size: clamp(2.25rem, 6.2vw, 5.25rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
 }
@@ -868,26 +868,6 @@ html[data-motion] [data-split][data-revealed] .word > span {
   position: relative;
 }
 
-/* The lead project breaks the column to the full viewport width as a cover
-   plate, the page's one cinematic moment. */
-.cover-bleed {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-}
-
-@media (min-width: 1024px) {
-  .cover-bleed .plate-mat {
-    padding: 1rem;
-    border-radius: 0;
-    border-inline-width: 0;
-  }
-
-  .cover-bleed .plate-screen {
-    border-radius: 0;
-  }
-}
-
 .section-chip {
   display: inline-flex;
   align-items: center;
@@ -899,26 +879,109 @@ html[data-motion] [data-split][data-revealed] .word > span {
   border-radius: 999px;
   background-color: var(--ink-primary);
   color: var(--ink-on-accent);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
 }
 
-/* The full archive: twelve screenshots in one uniform proof sheet. */
-.archive-band {
-  position: relative;
-  margin-top: 3.5rem;
-  padding: 1.25rem 1rem 1.5rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 1rem;
-  background-color: var(--panel-bg);
+/* The full archive as a typographic ledger: every project as an index row
+   rather than a contact sheet of thumbnails. */
+.ledger-row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto 1rem;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding: 0.85rem 0.35rem;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color 160ms ease;
+}
+
+.ledger-row:hover,
+.ledger-row:focus-visible {
+  background-color: var(--row-hover-bg);
+}
+
+.ledger-no {
+  color: var(--ink-meta);
+}
+
+.ledger-name {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.ledger-role {
+  display: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-meta);
+}
+
+.ledger-year {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-meta);
+}
+
+.ledger-arrow {
+  font-size: 0.9375rem;
+  color: var(--ink-primary);
+  opacity: 0;
+  transform: translate3d(-4px, 0, 0);
+  transition:
+    opacity var(--duration-hover) ease,
+    transform var(--duration-hover) var(--ease-out);
+}
+
+.ledger-row:hover .ledger-name,
+.ledger-row:focus-visible .ledger-name {
+  color: var(--ink-primary);
+}
+
+.ledger-row:hover .ledger-arrow,
+.ledger-row:focus-visible .ledger-arrow {
+  opacity: 1;
+  transform: none;
 }
 
 @media (min-width: 768px) {
-  .archive-band {
-    padding: 1.75rem 1.75rem 2rem;
+  .ledger-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) minmax(0, 15rem) 4rem 1rem;
   }
+
+  .ledger-role {
+    display: block;
+  }
+
+  .ledger-name {
+    font-size: 1.125rem;
+  }
+
+  .ledger-year {
+    text-align: right;
+  }
+}
+
+/* The short version's margin: a ruled fact ledger rather than chips. */
+.about-ledger {
+  border-top: 2px solid var(--ink);
+}
+
+.about-fact {
+  padding: 0.95rem 0 1.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-fact-value {
+  margin-top: 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
 }
 
 .writing-row {
@@ -941,6 +1004,30 @@ html[data-motion] [data-split][data-revealed] .word > span {
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
   background-color: var(--ticker-bg);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+@media (max-width: 767px) {
+  .client-band {
+    -webkit-mask-image: none;
+    mask-image: none;
+    overflow: visible;
+  }
+
+  .client-track {
+    width: auto;
+    animation: none;
+  }
+
+  .client-list {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .client-list[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 .client-band::before,
@@ -950,7 +1037,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   top: 0;
   bottom: 0;
   z-index: 1;
-  width: 2.5rem;
+  width: 5.5rem;
   pointer-events: none;
 }
 
@@ -1027,10 +1114,15 @@ html[data-motion] [data-split][data-revealed] .word > span {
 }
 
 @media (min-width: 768px) {
+  .client-band::before,
+  .client-band::after {
+    width: 9rem;
+  }
+
   .client-name {
-    gap: 2.5rem;
-    padding: 1.1rem 2.5rem 1.1rem 0;
-    font-size: 1.9rem;
+    gap: 3rem;
+    padding: 1.1rem 3rem 1.1rem 0;
+    font-size: 2.1rem;
   }
 }
 
@@ -1164,12 +1256,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   }
 }
 
-.plate-compact .plate-mat {
-  padding: 0.25rem;
-  border-radius: 0.45rem;
-  box-shadow: 0 14px 30px -22px var(--plate-shadow);
-}
-
 .plate-screen {
   position: relative;
   overflow: hidden;
@@ -1184,12 +1270,12 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
-  filter: saturate(0.9) contrast(1.04) brightness(0.9);
+  filter: saturate(0.82) contrast(1.05) brightness(0.88);
   transition: transform 320ms var(--ease-out);
 }
 
 [data-theme="catppuccin-latte"] .plate-img {
-  filter: saturate(0.92) contrast(1.02) brightness(1.01) sepia(0.05);
+  filter: saturate(0.86) contrast(1.02) brightness(1.02) sepia(0.07);
 }
 
 .plate-tone {
@@ -1235,10 +1321,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   border-bottom-width: 1px;
 }
 
-.plate-compact .plate-mark {
-  display: none;
-}
-
 .plate-cap {
   display: flex;
   flex-wrap: wrap;
@@ -1250,7 +1332,7 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .plate-no {
   flex: none;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
@@ -1271,7 +1353,7 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 }
 
 .plate-meta {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--ink-meta);
 }
@@ -1295,17 +1377,17 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 }
 
 .hero-eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
 }
 
 @media (min-width: 768px) {
   .hero-eyebrow {
-    font-size: 0.8125rem;
-    letter-spacing: 0.16em;
+    font-size: 0.875rem;
+    letter-spacing: 0.14em;
   }
 }
 
@@ -1372,8 +1454,14 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 @media (prefers-reduced-motion: reduce) {
   .logo-mark,
-  .logo-text {
+  .logo-text,
+  .ledger-arrow,
+  .ledger-row {
     transition-duration: 1ms;
+  }
+
+  .ledger-arrow {
+    transform: none;
   }
 
   .group:hover .cover-frame img {
@@ -1393,201 +1481,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 /* The blog covers are drawn on a dark navy ground; on Latte they flip to a
    light-ground cover so the tiles sit inside the light theme rather than on
    top of it. */
-/* Hero reel: a plate that cycles the four newest projects with a thumbnail
-   strip. Motion is opt-in via data-playing, which the script only sets when
-   the visitor has not asked for reduced motion. */
-
-.reel-count {
-  margin-left: auto;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.reel-screens {
-  position: relative;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-radius: 0.25rem;
-  background-color: var(--frame-bar);
-}
-
-.reel-strip {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.reel-arrow {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
-  background-color: transparent;
-  color: var(--ink);
-  font-size: 1rem;
-  transition:
-    border-color var(--duration-hover) ease,
-    background-color var(--duration-hover) ease,
-    color var(--duration-hover) ease,
-    transform var(--duration-press) var(--ease-out);
-}
-
-.reel-arrow:hover {
-  border-color: var(--ink-primary);
-  background-color: var(--row-hover-bg);
-  color: var(--ink-primary);
-}
-
-.reel-arrow:active {
-  transform: scale(0.94);
-}
-
-@media (min-width: 768px) {
-  .reel-arrow {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-}
-
-.reel-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transform: translate3d(0, 10px, 0) scale(1.015);
-  transition:
-    opacity 480ms var(--ease-out),
-    transform 720ms var(--ease-out);
-}
-
-.reel-slide[data-active="true"] {
-  z-index: 1;
-  opacity: 1;
-  transform: none;
-}
-
-.reel-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.reel-thumbs {
-  display: grid;
-  flex: 1;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  min-width: 0;
-}
-
-.reel-thumb {
-  position: relative;
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border: 1px solid var(--panel-border);
-  border-radius: 0.5rem;
-  background-color: var(--frame-bar);
-  opacity: 0.52;
-  transition:
-    opacity var(--duration-hover) ease,
-    border-color var(--duration-hover) ease,
-    box-shadow var(--duration-hover) ease,
-    transform var(--duration-press) var(--ease-out);
-}
-
-.reel-thumb-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.reel-thumb[aria-current="true"] {
-  border-color: var(--ink-primary);
-  box-shadow: 0 0 0 1px var(--ink-primary);
-  opacity: 1;
-}
-
-.reel-thumb:hover,
-.reel-thumb:focus-visible {
-  opacity: 1;
-}
-
-.reel-thumb:active {
-  transform: scale(0.97);
-}
-
-.reel-progress {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 3px;
-  background: rgb(0 0 0 / 0.35);
-}
-
-.reel-progress-bar {
-  display: block;
-  height: 100%;
-  background: var(--ink-primary);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-@keyframes reel-progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.hero-reel[data-playing="true"] .reel-thumb[aria-current="true"] .reel-progress-bar {
-  animation: reel-progress 5.6s linear both;
-}
-
-@media (max-width: 1023px) {
-  .reel-screens {
-    aspect-ratio: 16 / 10;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reel-slide {
-    transition-duration: 1ms;
-    transform: none;
-  }
-
-  .reel-thumb,
-  .reel-arrow {
-    transition-duration: 1ms;
-  }
-
-  .reel-thumb:active,
-  .reel-arrow:active {
-    transform: none;
-  }
-
-  .reel-progress-bar {
-    transform: scaleX(1);
-  }
-
-  .hero-reel[data-playing="true"] .reel-thumb[aria-current="true"] .reel-progress-bar {
-    animation: none;
-  }
-}
-
 /* Work index row hover tint and about panel */
 
 .index-row {
