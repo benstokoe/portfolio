@@ -2,6 +2,7 @@
 name: "Crafty Party Box v2"
 metaTitle: "Crafty Party Box v2: React and Next.js | Ben Stokoe"
 description: "React and Next.js custom site. Built from the ground up to deliver a cutting edge experience."
+kind: "side"
 role: "Lead Fullstack Developer"
 technologies: "React, Next.js, Firestore, Tailwind, Framer Motion"
 order: 12

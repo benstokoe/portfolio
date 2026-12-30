@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { name, role, date, description } = project.data;
+const { name, role, date, description, kind } = project.data;
 const href = `/work/${projectSlug(project)}`;
 const year = date ? format(date, "yyyy") : "";
 const summary = description.split("\n")[0];
@@ -19,7 +19,7 @@ const summary = description.split("\n")[0];
 
 <article class="hero-case" data-hero-case>
   <div class="flex items-baseline justify-between gap-4">
-    <p class="metadata-label mb-0">Featured case</p>
+    <p class="metadata-label mb-0">{kind === "side" ? "Featured side project" : "Featured case"}</p>
     {year && <p class="plate-meta font-semibold tabular-nums">{year}</p>}
   </div>
 

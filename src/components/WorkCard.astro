@@ -5,6 +5,8 @@ import { format } from "date-fns";
 
 import { projectSlug } from "@/lib/content";
 
+import KindBadge from "./KindBadge.astro";
+
 interface Props {
   project: CollectionEntry<"projects">;
   imagePriority?: boolean;
@@ -63,6 +65,7 @@ const { name, description, role, technologies, date, image, imageAlt } = project
         </p>
       )}
     </div>
+    <KindBadge project={project} class="mt-2" />
     <p
       class={`mt-1.5 hidden leading-relaxed text-base-content tablet:block ${
         wide ? "laptop:text-lg" : ""

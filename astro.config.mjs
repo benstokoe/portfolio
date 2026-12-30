@@ -8,6 +8,7 @@ import { defineConfig } from "astro/config";
 
 import rehypeImagePriority from "./src/lib/rehype-image-priority.mjs";
 import remarkCodeBlocks from "./src/lib/remark-code-blocks.mjs";
+import remarkFigures from "./src/lib/remark-figures.mjs";
 
 const INLINE_SCRIPT = /<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi;
 const CSP_META = /<meta http-equiv="content-security-policy" content="([^"]*)"/i;
@@ -122,7 +123,7 @@ export default defineConfig({
   markdown: {
     syntaxHighlight: false,
     smartypants: false,
-    remarkPlugins: [remarkCodeBlocks],
+    remarkPlugins: [remarkCodeBlocks, remarkFigures],
     rehypePlugins: [rehypeImagePriority],
   },
 });

@@ -1,6 +1,9 @@
 ---
 import { Image } from "astro:assets";
+import { render } from "astro:content";
+import { format } from "date-fns";
 
+import KindBadge from "@/components/KindBadge.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getProjectsByOrder, getRelatedPosts, getSite, projectSlug } from "@/lib/content";
 import { breadcrumbList, projectWork } from "@/lib/schema";
@@ -22,7 +25,10 @@ const {
   url,
   metaTitle,
   metaDescription,
+  date,
 } = project.data;
+const { Content } = await render(project);
+const year = date ? format(date, "yyyy") : undefined;
 
 const canonical = Astro.site
   ? new URL(`/work/${projectSlug(project)}`, Astro.site).href
@@ -44,46 +50,21 @@ const relatedPosts = await getRelatedPosts(technologies);
   title={metaTitle ?? `${name} | ${site.data.name}`}
   description={metaDescription ?? description}
   schema={schema}
+  type="article"
 >
   <div class="mt-10 laptop:mt-20">
     <a class="back-link" href="/work">← All work</a>
 
-    <div class="mb-5 grid tablet:grid-cols-2 gap-8 page-head">
+    <div class="page-head">
+      <KindBadge project={project} class="mb-4" />
       <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl font-bold text-ink-primary">{name}</h1>
-
-      <dl class="gap-4 grid tablet:grid-cols-2">
-        <div class="tablet:col-span-2">
-          <dt class="metadata-label">Description</dt>
-          <dd>{description}</dd>
-        </div>
-
-        <div>
-          <dt class="metadata-label">Role</dt>
-          <dd>{role}</dd>
-        </div>
-
-        <div>
-          <dt class="metadata-label">Technologies</dt>
-          <dd>{technologies}</dd>
-        </div>
-
-        {
-          url && (
-            <div class="tablet:col-span-2">
-              <dt class="metadata-label">Live site</dt>
-              <dd>
-                <a class="link-arrow text-ink-accent hover:text-ink-primary" href={url} target="_blank" rel="noreferrer noopener">
-                  {new URL(url).hostname.replace(/^www\./, "")}
-                </a>
-              </dd>
-            </div>
-          )
-        }
-      </dl>
+      <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-base-content laptop:text-xl">
+        {description}
+      </p>
     </div>
 
     <div
-      class="mt-8 laptop:mt-24 relative rounded-lg overflow-hidden"
+      class="mt-8 laptop:mt-16 relative rounded-lg overflow-hidden"
       style={`view-transition-name: work-${projectSlug(project)}`}
     >
       <Image
@@ -98,8 +79,52 @@ const relatedPosts = await getRelatedPosts(technologies);
       />
     </div>
 
-    <div class="mt-8 text-2xl article-body prose-measure">
-      <p>{project.body?.trim()}</p>
+    <div class="mt-10 laptop:mt-16 grid gap-10 laptop:grid-cols-12 laptop:gap-12">
+      <article class="case-study rich-text article-body text-lg leading-relaxed text-base-content laptop:col-span-8">
+        <Content />
+      </article>
+
+      <aside class="laptop:col-span-3 laptop:col-start-10">
+        <h2 class="metadata-label mb-3">Project details</h2>
+        <dl class="about-ledger laptop:sticky laptop:top-24">
+          <div class="about-fact">
+            <dt class="metadata-label mb-0">Role</dt>
+            <dd class="about-fact-value">{role}</dd>
+          </div>
+
+          {
+            year && (
+              <div class="about-fact">
+                <dt class="metadata-label mb-0">Year</dt>
+                <dd class="about-fact-value">{year}</dd>
+              </div>
+            )
+          }
+
+          <div class="about-fact">
+            <dt class="metadata-label mb-0">Technologies</dt>
+            <dd class="about-fact-value">{technologies}</dd>
+          </div>
+
+          {
+            url && (
+              <div class="about-fact">
+                <dt class="metadata-label mb-0">Live site</dt>
+                <dd class="about-fact-value">
+                  <a
+                    class="link-arrow text-ink-accent hover:text-ink-primary"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    {new URL(url).hostname.replace(/^www\./, "")}
+                  </a>
+                </dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
     </div>
 
     {

@@ -72,6 +72,7 @@ const projects = defineCollection({
       metaTitle: z.string().optional(),
       metaDescription: z.string().optional(),
       description: z.string(),
+      kind: z.enum(["work", "side"]).default("work"),
       role: z.string(),
       technologies: z.string(),
       date: z.coerce.date().optional(),

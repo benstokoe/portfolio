@@ -2,6 +2,7 @@
 name: "Safar London"
 metaTitle: "Safar London: Shopify shop | Ben Stokoe"
 description: "Replatforming Safar London to a Shopify based shop. Customized to reflect their brand."
+kind: "side"
 role: "Lead Frontend Developer"
 technologies: "Shopify"
 order: 11

@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 
 import FeaturedCase from "@/components/FeaturedCase.astro";
+import KindBadge from "@/components/KindBadge.astro";
 import Plate from "@/components/Plate.astro";
 import SectionHeader from "@/components/SectionHeader.astro";
 import StatStrip from "@/components/StatStrip.astro";
@@ -178,7 +179,10 @@ const heroLines = hero
               </div>
               <p class="plate-meta shrink-0 tabular-nums">{yearOf(project.data.date)}</p>
             </div>
-            <p class="plate-meta mt-1.5 leading-snug">{project.data.role}</p>
+            <div class="mt-1.5 flex flex-wrap items-center gap-2">
+              <p class="plate-meta leading-snug">{project.data.role}</p>
+              <KindBadge project={project} />
+            </div>
           </article>
         ))
       }
@@ -197,7 +201,10 @@ const heroLines = hero
             <li data-reveal>
               <a href={`/work/${projectSlug(project)}`} class="ledger-row group">
                 <span class="plate-no ledger-no">{noOf(index)}</span>
-                <span class="ledger-name">{project.data.name}</span>
+                <span class="ledger-name flex min-w-0 flex-wrap items-center gap-2">
+                  {project.data.name}
+                  <KindBadge project={project} />
+                </span>
                 <span class="ledger-role">{project.data.role}</span>
                 <span class="ledger-year">{yearOf(project.data.date)}</span>
                 <span class="ledger-arrow" aria-hidden="true">→</span>
