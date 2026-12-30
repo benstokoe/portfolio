@@ -10,6 +10,7 @@ import Layout from "@/layouts/Layout.astro";
 import {
   emphasis,
   formatDate,
+  getFeaturedProject,
   getPage,
   getPostsByDate,
   getProjectsByDate,
@@ -32,7 +33,8 @@ const { Content } = await render(page);
 const projects = await getProjectsByDate();
 const clientNames = projects.filter((project) => project.data.logo).map((project) => project.data.name);
 const posts = (await getPostsByDate()).slice(0, 4);
-const [heroCase, ...restProjects] = projects;
+const heroCase = await getFeaturedProject();
+const restProjects = projects.filter((project) => project.id !== heroCase?.id);
 const showcase = restProjects.slice(0, 4);
 
 const aboutStats = await getStatStrip();
