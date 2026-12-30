@@ -376,6 +376,57 @@ html.nav-open body {
   max-width: var(--measure);
 }
 
+.rich-text ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.rich-text ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+
+.rich-text li {
+  margin-bottom: 0.35rem;
+}
+
+.rich-text h3 {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  max-width: var(--measure);
+  text-wrap: balance;
+  @apply text-ink-secondary;
+}
+
+/* Case study figures: a bordered screenshot with its alt text as caption. */
+.case-study figure {
+  margin: 1.75rem 0 2.25rem;
+}
+
+.case-study figure img {
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+}
+
+.case-study figcaption {
+  margin-top: 0.75rem;
+  max-width: var(--measure);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-meta);
+}
+
+.case-study figure:has(img[src*="home-mobile"]) img {
+  max-width: 22rem;
+}
+
+.case-study figure:has(img[src*="studio"]) img {
+  max-width: 32rem;
+}
+
 .rich-text-hero em {
   font-style: normal;
   @apply text-ink-accent;

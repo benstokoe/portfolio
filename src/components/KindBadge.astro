@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  class?: string;
+}
+
+const { project, class: className = "" } = Astro.props;
+---
+
+{
+  project.data.kind === "side" && (
+    <span
+      class={`inline-flex items-center rounded-full bg-base-300 px-3 py-1 text-sm leading-none text-ink-dim ${className}`}
+    >
+      Side project
+    </span>
+  )
+}

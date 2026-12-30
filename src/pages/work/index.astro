@@ -1,5 +1,6 @@
 ---
 import PageTitle from "@/components/PageTitle.astro";
+import SectionHeader from "@/components/SectionHeader.astro";
 import WorkCard from "@/components/WorkCard.astro";
 import Layout from "@/layouts/Layout.astro";
 import { getPage, getProjectsByOrder, getSite, projectSlug } from "@/lib/content";
@@ -8,6 +9,20 @@ import { breadcrumbList } from "@/lib/schema";
 const page = await getPage("work");
 const site = await getSite();
 const projects = await getProjectsByOrder();
+const groups = [
+  {
+    id: "client-work",
+    index: "01",
+    title: "Client work",
+    projects: projects.filter((project) => project.data.kind === "work"),
+  },
+  {
+    id: "side-projects",
+    index: "02",
+    title: "Side projects",
+    projects: projects.filter((project) => project.data.kind === "side"),
+  },
+].filter((group) => group.projects.length > 0);
 const canonical = Astro.site ? new URL("/work", Astro.site).href : "/work";
 const schema = Astro.site
   ? [
@@ -27,14 +42,20 @@ const schema = Astro.site
   <div class="mt-10 laptop:mt-20">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
 
-    <div class="mt-10 laptop:mt-20 grid tablet:grid-cols-2 gap-8 gap-y-12">
-      {
-        projects.map((project, index) => (
-          <a href={`/work/${projectSlug(project)}`}>
-            <WorkCard project={project} imagePriority={index < 2} />
-          </a>
-        ))
-      }
-    </div>
+    {
+      groups.map((group) => (
+        <section class="mt-10 laptop:mt-20" aria-labelledby={group.id}>
+          <SectionHeader index={group.index} id={group.id} title={group.title} />
+
+          <div class="mt-10 grid tablet:grid-cols-2 gap-8 gap-y-12 laptop:mt-14">
+            {group.projects.map((project, index) => (
+              <a href={`/work/${projectSlug(project)}`}>
+                <WorkCard project={project} imagePriority={index < 2} />
+              </a>
+            ))}
+          </div>
+        </section>
+      ))
+    }
   </div>
 </Layout>
