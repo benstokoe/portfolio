@@ -10,11 +10,11 @@ const { project, class: className = "" } = Astro.props;
 ---
 
 {
-  project.data.kind === "side" && (
+  project.data.kind === "independent" && (
     <span
       class={`inline-flex items-center rounded-full bg-base-300 px-3 py-1 text-sm leading-none text-ink-dim ${className}`}
     >
-      Side project
+      Independent
     </span>
   )
 }
