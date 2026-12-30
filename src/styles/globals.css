@@ -87,7 +87,7 @@
   --ink-meta: #ccd2e8;
   --mat-bg: #262838;
   --mat-border: rgb(205 214 244 / 0.24);
-  --mat-mark: rgb(203 166 247 / 0.65);
+  --mat-border-active: rgb(203 166 247 / 0.5);
   --plate-tone: rgb(24 24 37 / 0.14);
   --band-ink: #eef0ff;
   --band-muted: #c3c9e4;
@@ -156,7 +156,7 @@
   --ink-meta: #3c3648;
   --mat-bg: #fffdf8;
   --mat-border: rgb(31 28 40 / 0.24);
-  --mat-mark: rgb(91 33 182 / 0.7);
+  --mat-border-active: rgb(91 33 182 / 0.5);
   --plate-tone: rgb(246 236 216 / 0.16);
   --band-ink: #f6f2e9;
   --band-muted: #cfc8d9;
@@ -402,6 +402,42 @@ html.nav-open body {
   }
 }
 
+@keyframes hero-line-rise {
+  from {
+    transform: translate3d(0, 112%, 0);
+  }
+}
+
+@keyframes hero-case-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.97);
+  }
+}
+
+@keyframes plate-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0) scale(0.96);
+  }
+}
+
+@keyframes chip-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-8deg);
+  }
+}
+
+@keyframes glow-drift-alt {
+  from {
+    transform: translate3d(4%, 3%, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-5%, -4%, 0) scale(1.14);
+  }
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -416,14 +452,37 @@ html.nav-open body {
   animation: motion-in 240ms var(--ease-out) both;
 }
 
-html[data-motion] .hero-line {
-  animation: rise-in 420ms var(--ease-out) both;
-  animation-delay: calc(var(--hero-order, 0) * 55ms);
-}
-
 html[data-motion] .hero-support {
   animation: rise-in 420ms var(--ease-out) both;
-  animation-delay: 220ms;
+  animation-delay: 200ms;
+}
+
+.hero-line {
+  overflow: clip;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-line-inner {
+  display: block;
+}
+
+html[data-motion] .hero-line-inner {
+  animation: hero-line-rise 780ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--hero-order, 0) * 85ms + 60ms);
+}
+
+html[data-motion] .hero-deck {
+  animation: rise-in 520ms var(--ease-out) 160ms both;
+}
+
+html[data-motion] .hero-case {
+  animation: hero-case-in 780ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+html[data-motion] .hero-stats li {
+  animation: rise-in 440ms var(--ease-out) both;
+  animation-delay: calc(320ms + var(--stat-order, 0) * 55ms);
 }
 
 html[data-motion] .page-head {
@@ -510,7 +569,10 @@ html[data-motion] [data-reveal][data-revealed] {
     animation-duration: 1ms;
   }
 
-  html[data-motion] .hero-line,
+  html[data-motion] .hero-line-inner,
+  html[data-motion] .hero-deck,
+  html[data-motion] .hero-case,
+  html[data-motion] .hero-stats li,
   html[data-motion] .hero-support,
   html[data-motion] .page-head,
   html[data-motion] .article-body {
@@ -612,6 +674,46 @@ html[data-motion] [data-reveal][data-revealed] {
 html[data-motion] .hero-glow {
   animation: glow-drift 14s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+.hero-cta-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-cta-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(112deg, transparent 32%, rgb(255 255 255 / 0.24) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 720ms var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-cta-primary:hover::before {
+    transform: translateX(130%);
+  }
+}
+
+.hero-glow::after {
+  content: "";
+  position: absolute;
+  inset: 12% 0 0 26%;
+  background: radial-gradient(
+    ellipse 32% 36% at 62% 58%,
+    var(--hero-glow-2) 0%,
+    var(--hero-glow-3) 48%,
+    transparent 82%
+  );
+  pointer-events: none;
+}
+
+html[data-motion] .hero-glow::after {
+  animation: glow-drift-alt 19s ease-in-out infinite alternate;
 }
 
 html[data-motion] .hero-support a {
@@ -868,6 +970,28 @@ html[data-motion] [data-split][data-revealed] .word > span {
   position: relative;
 }
 
+@media (max-width: 767px) {
+  .section-head {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .section-head h2 {
+    order: 1;
+    margin-top: 0;
+  }
+
+  .section-head-bar {
+    order: 2;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+  }
+
+  .section-head-rule {
+    display: none;
+  }
+}
+
 .section-chip {
   display: inline-flex;
   align-items: center;
@@ -883,6 +1007,10 @@ html[data-motion] [data-split][data-revealed] .word > span {
   font-weight: 700;
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
+}
+
+html[data-motion] [data-reveal][data-revealed] .section-chip {
+  animation: chip-pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 /* The full archive as a typographic ledger: every project as an index row
@@ -1050,6 +1178,7 @@ html[data-motion] [data-split][data-revealed] .word > span {
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--ink);
+  transition: color 220ms var(--ease-out);
 }
 
 .client-mark {
@@ -1058,6 +1187,24 @@ html[data-motion] [data-split][data-revealed] .word > span {
   height: 0.5rem;
   background-color: var(--ink-primary);
   transform: rotate(45deg);
+  transition:
+    transform 380ms var(--ease-out),
+    background-color 220ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .client-band:hover .client-track {
+    animation-play-state: paused;
+  }
+
+  .client-name:hover {
+    color: var(--ink-primary);
+  }
+
+  .client-name:hover .client-mark {
+    transform: rotate(225deg) scale(1.35);
+    background-color: var(--ink-accent);
+  }
 }
 
 @keyframes client-scroll {
@@ -1071,6 +1218,12 @@ html[data-motion] [data-split][data-revealed] .word > span {
     -webkit-mask-image: none;
     mask-image: none;
     overflow: visible;
+    padding-inline: 1rem;
+  }
+
+  .client-band::before,
+  .client-band::after {
+    display: none;
   }
 
   .client-track {
@@ -1079,12 +1232,27 @@ html[data-motion] [data-split][data-revealed] .word > span {
   }
 
   .client-list {
-    flex-wrap: wrap;
-    row-gap: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
   }
 
   .client-list[aria-hidden="true"] {
     display: none;
+  }
+
+  .client-name {
+    gap: 0.45rem;
+    justify-content: space-between;
+    padding: 0.7rem 0.75rem 0.7rem 0;
+    font-size: clamp(0.9rem, 3.6vw, 1.05rem);
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+  }
+
+  .client-name:nth-child(even) {
+    padding-right: 0;
+    padding-left: 0.75rem;
   }
 }
 
@@ -1236,8 +1404,8 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 /* Browser-framed plates, hero eyebrow, cover frames */
 
 /* Plates: every project screenshot is mounted the same way, like a framed
-   print. A paper mat, four registration ticks, an exact 16:10 crop and one
-   tone pass across all captures so dark and bright sites sit together. */
+   print. A paper mat, an exact 16:10 crop and one tone pass across all
+   captures so dark and bright sites sit together. */
 
 .plate {
   position: relative;
@@ -1245,11 +1413,16 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .plate-mat {
   position: relative;
+  overflow: hidden;
   padding: 0.5rem;
   border: 1px solid var(--mat-border);
   border-radius: 0.7rem;
   background-color: var(--mat-bg);
   box-shadow: 0 26px 54px -36px var(--plate-shadow);
+  transition:
+    transform 380ms var(--ease-out),
+    box-shadow 380ms var(--ease-out),
+    border-color 260ms ease;
 }
 
 @media (min-width: 768px) {
@@ -1273,7 +1446,42 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   object-fit: cover;
   object-position: top center;
   filter: saturate(0.82) contrast(1.05) brightness(0.88);
-  transition: transform 320ms var(--ease-out);
+  transition: scale 320ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .plate-mat {
+    border-color: var(--mat-border-active);
+    box-shadow: 0 36px 70px -34px var(--plate-shadow);
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+html[data-motion] [data-reveal][data-revealed] .plate {
+  animation: plate-in 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes plate-parallax {
+  from {
+    translate: 0 -2.2%;
+  }
+  to {
+    translate: 0 2.2%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  html[data-motion] .plate-img {
+    scale: 1.06;
+    animation: plate-parallax linear both;
+    animation-timeline: view();
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html[data-motion] .group:hover .plate-img {
+      scale: 1.1;
+    }
+  }
 }
 
 [data-theme="catppuccin-latte"] .plate-img {
@@ -1285,42 +1493,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   inset: 0;
   background-color: var(--plate-tone);
   pointer-events: none;
-}
-
-.plate-mark {
-  position: absolute;
-  width: 0.5rem;
-  height: 0.5rem;
-  border: 0 solid var(--mat-mark);
-  pointer-events: none;
-}
-
-.plate-mark-tl {
-  top: 0.15rem;
-  left: 0.15rem;
-  border-top-width: 1px;
-  border-left-width: 1px;
-}
-
-.plate-mark-tr {
-  top: 0.15rem;
-  right: 0.15rem;
-  border-top-width: 1px;
-  border-right-width: 1px;
-}
-
-.plate-mark-bl {
-  bottom: 0.15rem;
-  left: 0.15rem;
-  border-bottom-width: 1px;
-  border-left-width: 1px;
-}
-
-.plate-mark-br {
-  right: 0.15rem;
-  bottom: 0.15rem;
-  border-right-width: 1px;
-  border-bottom-width: 1px;
 }
 
 .plate-cap {
@@ -1362,7 +1534,7 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .plate-img {
-    transform: scale(1.025);
+    scale: 1.04;
   }
 }
 
@@ -1587,3 +1759,51 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 }
 
 
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] .hero-glow::after,
+  html[data-motion] .hero-line-inner,
+  html[data-motion] .hero-deck,
+  html[data-motion] .hero-case,
+  html[data-motion] .hero-stats li,
+  html[data-motion] [data-reveal][data-revealed] .plate,
+  html[data-motion] [data-reveal][data-revealed] .section-chip {
+    animation: none;
+  }
+
+  .hero-cta-primary::before {
+    display: none;
+  }
+
+  html[data-motion] .plate-img {
+    animation: none;
+    scale: none;
+    translate: none;
+  }
+
+  html[data-motion] .group:hover .plate-img,
+  .group:hover .plate-img {
+    scale: none;
+  }
+
+  .plate-mat {
+    transition-duration: 1ms;
+  }
+
+  .group:hover .plate-mat {
+    transform: none;
+  }
+
+  .client-name,
+  .client-mark {
+    transition-duration: 1ms;
+  }
+
+  .client-band:hover .client-track {
+    animation-play-state: running;
+  }
+
+  .client-name:hover .client-mark {
+    transform: rotate(45deg);
+  }
+}

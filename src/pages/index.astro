@@ -78,7 +78,7 @@ const heroLines = hero
               {
                 heroLines.map((line, index) => (
                   <span class="hero-line block" style={`--hero-order: ${index}`}>
-                    <span class="block" set:html={emphasis(line)} />
+                    <span class="hero-line-inner block" set:html={emphasis(line)} />
                   </span>
                 ))
               }
@@ -87,7 +87,7 @@ const heroLines = hero
 
           <div class="hero-support flex flex-col gap-4 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
             {hero.deck && (
-              <p class="max-w-[46ch] text-base leading-relaxed text-base-content laptop:text-lg">
+              <p class="hero-deck max-w-[46ch] text-base leading-relaxed text-base-content laptop:text-lg">
                 {hero.deck}
               </p>
             )}
@@ -96,7 +96,8 @@ const heroLines = hero
                 ctaPrimary && (
                   <a
                     href={ctaPrimary.href}
-                    class="btn-arrow inline-flex h-12 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent"
+                    class="btn-arrow hero-cta-primary inline-flex h-12 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent"
+                    style="--social-order: 0"
                     data-magnetic
                   >
                     {ctaPrimary.label}
@@ -108,6 +109,7 @@ const heroLines = hero
                   <a
                     href={ctaSecondary.href}
                     class="inline-flex h-12 items-center justify-center rounded-full border border-[color:var(--field-border)] px-6 text-base font-semibold text-base-content transition-colors hover:border-ink-primary hover:text-ink-primary"
+                    style="--social-order: 1"
                     data-magnetic
                   >
                     {ctaSecondary.label}
@@ -126,7 +128,7 @@ const heroLines = hero
     )
   }
 
-  <div class="client-band mt-12 laptop:mt-16" aria-label="Clients">
+  <div class="client-band mt-8 laptop:mt-16" aria-label="Clients" data-reveal>
     <div class="client-track">
       {
         [0, 1].map((copy) => (
@@ -143,7 +145,7 @@ const heroLines = hero
     </div>
   </div>
 
-  <section id="work" class="mt-12 laptop:mt-20" aria-labelledby="work-title">
+  <section id="work" class="mt-10 laptop:mt-20" aria-labelledby="work-title">
     <SectionHeader
       index="01"
       id="work-title"
@@ -154,7 +156,7 @@ const heroLines = hero
     <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 tablet:grid-cols-2 laptop:mt-10">
       {
         showcase.map((project, index) => (
-          <article class="group">
+          <article class="group" data-reveal data-glow>
             <a
               href={`/work/${projectSlug(project)}`}
               class="block"
@@ -192,7 +194,7 @@ const heroLines = hero
       <ol class="mt-3 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
         {
           projects.map((project, index) => (
-            <li>
+            <li data-reveal>
               <a href={`/work/${projectSlug(project)}`} class="ledger-row group">
                 <span class="plate-no ledger-no">{noOf(index)}</span>
                 <span class="ledger-name">{project.data.name}</span>
@@ -207,7 +209,7 @@ const heroLines = hero
     </div>
   </section>
 
-  <section class="mt-16 laptop:mt-24" aria-labelledby="about-title">
+  <section class="mt-12 laptop:mt-24" aria-labelledby="about-title">
     <SectionHeader
       index="02"
       id="about-title"
@@ -215,13 +217,13 @@ const heroLines = hero
       link={{ href: "/about", label: aboutLinkText ?? "About" }}
     />
     <div class="mt-8 grid gap-10 laptop:grid-cols-12 laptop:gap-16">
-      <div class="laptop:col-span-7">
+      <div class="laptop:col-span-7" data-reveal>
         <div class="rich-text about-copy text-base-content">
           <Content />
         </div>
       </div>
 
-      <aside class="laptop:col-span-4 laptop:col-start-9">
+      <aside class="laptop:col-span-4 laptop:col-start-9" data-reveal>
         <dl class="about-ledger">
           <div class="about-fact">
             <dt class="metadata-label mb-0">Core stack</dt>
@@ -238,7 +240,7 @@ const heroLines = hero
     </div>
   </section>
 
-  <section class="mt-16 laptop:mt-24" aria-labelledby="writing-title">
+  <section class="mt-12 laptop:mt-24" aria-labelledby="writing-title">
     <SectionHeader
       index="03"
       id="writing-title"
@@ -248,7 +250,7 @@ const heroLines = hero
     <ol class="mt-7 border-t border-[color:var(--rule)] laptop:mt-8">
       {
         posts.map((post, index) => (
-          <li class="border-b border-[color:var(--rule)]">
+          <li class="border-b border-[color:var(--rule)]" data-reveal>
             <a href={`/blog/${post.id}`} class="writing-row group">
               <div class="flex items-start gap-3 tablet:items-baseline tablet:gap-6">
                 <span class="plate-no w-7 shrink-0 pt-0.5 tablet:pt-0">{noOf(index)}</span>
