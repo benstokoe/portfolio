@@ -14,7 +14,7 @@ The best way to describe the flow of Flux is this diagram:
 
 ![Diagram of flux flow](../../assets/blog/beginners-guide-to-flux-with-react-1.webp)
 
-There are other, more complicated diagrams, such as that on the [Github page](https://github.com/facebook/flux). But for now the above is all we need to worry about.
+There are other, more complicated diagrams, such as that on the [GitHub page](https://github.com/facebook/flux). But for now the above is all we need to worry about.
 
 ## What is a…
 
