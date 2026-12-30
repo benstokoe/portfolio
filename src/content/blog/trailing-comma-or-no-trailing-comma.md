@@ -4,7 +4,7 @@ publishDate: "2017-10-06"
 image: "../../assets/blog/trailing-comma-or-no-trailing-comma-cover.png"
 imageAlt: "Cover diff comparison showing a trailing comma reduces adding an object key to one changed line"
 tags:
-  - "Javascript"
+  - "JavaScript"
   - "Git"
   - "Code Review"
 metaTitle: "Trailing comma, or not trailing comma"
