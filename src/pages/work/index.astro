@@ -17,10 +17,10 @@ const groups = [
     projects: projects.filter((project) => project.data.kind === "work"),
   },
   {
-    id: "side-projects",
+    id: "independent-projects",
     index: "02",
-    title: "Side projects",
-    projects: projects.filter((project) => project.data.kind === "side"),
+    title: "Independent projects",
+    projects: projects.filter((project) => project.data.kind === "independent"),
   },
 ].filter((group) => group.projects.length > 0);
 const canonical = Astro.site ? new URL("/work", Astro.site).href : "/work";

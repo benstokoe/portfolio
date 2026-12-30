@@ -19,7 +19,7 @@ Success (inferred from the brief and site copy, not stated by Ben): a visitor re
 
 ## Positioning
 
-Twelve years in tech and nine in React, "since the very first betas", delivered as contract/senior work for large UK brands and retailers: Eurostar, Debenhams, John Lewis, Laura Ashley, Sky, LEGO, Now TV, Checkatrade, Glassette. The claim is long-run seniority inside big, real production sites, not side-project novelty.
+Twelve years in tech and nine in React, "since the very first betas", delivered as contract/senior work for large UK brands and retailers: Eurostar, Debenhams, John Lewis, Laura Ashley, Sky, LEGO, Now TV, Checkatrade, Glassette. The claim is long-run seniority inside big, real production sites, not independent-project novelty.
 
 ## Operating Context
 

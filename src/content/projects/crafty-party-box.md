@@ -2,7 +2,7 @@
 name: "Crafty Party Box"
 metaTitle: "Crafty Party Box: Shopify site | Ben Stokoe"
 description: "Solo built Shopify site for start up Crafty Party Box. Developed a heavily customized theme to fit the brand."
-kind: "side"
+kind: "independent"
 role: "Lead Full Stack Developer"
 technologies: "Shopify"
 order: 10
