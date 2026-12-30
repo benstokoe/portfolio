@@ -2,7 +2,7 @@
 name: Ben Stokoe
 email: mail@benstokoe.co.uk
 socials:
-  - title: Github
+  - title: GitHub
     link: https://github.com/benstokoe
   - title: LinkedIn
     link: https://www.linkedin.com/in/benstokoe/

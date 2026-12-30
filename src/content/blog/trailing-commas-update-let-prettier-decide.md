@@ -4,7 +4,7 @@ publishDate: "2026-12-31"
 image: "../../assets/blog/trailing-commas-update-let-prettier-decide-cover.png"
 imageAlt: "Cover diff schematic of Prettier formatting a trailing comma while ESLint leaves comma-dangle off"
 tags:
-  - "Javascript"
+  - "JavaScript"
   - "ESLint"
   - "Code Review"
 metaTitle: "Trailing commas and linting, updated"
