@@ -73,6 +73,7 @@ const projects = defineCollection({
       metaDescription: z.string().optional(),
       description: z.string(),
       kind: z.enum(["work", "side"]).default("work"),
+      featured: z.boolean().default(false),
       role: z.string(),
       technologies: z.string(),
       date: z.coerce.date().optional(),
@@ -82,6 +83,14 @@ const projects = defineCollection({
       imageAlt: z.string().optional(),
       logo: image().optional(),
       logoAlt: z.string().optional(),
+    }).superRefine((project, ctx) => {
+      if (project.featured && project.kind !== "work") {
+        ctx.addIssue({
+          code: "custom",
+          path: ["featured"],
+          message: "Only kind: work projects can be featured.",
+        });
+      }
     }),
 });
 

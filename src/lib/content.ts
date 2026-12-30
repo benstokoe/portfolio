@@ -45,6 +45,18 @@ export const getProjectsByDate = async () =>
     (a, b) => (b.data.date?.getTime() ?? -Infinity) - (a.data.date?.getTime() ?? -Infinity),
   );
 
+export const getFeaturedProject = async () => {
+  const projects = await getProjectsByDate();
+  const featured = projects.find((project) => project.data.featured);
+  if (featured) {
+    if (featured.data.kind !== "work") {
+      throw new Error(`Featured project "${featured.data.name}" must have kind: work`);
+    }
+    return featured;
+  }
+  return projects.find((project) => project.data.kind === "work");
+};
+
 export const getProjectsByOrder = async () =>
   (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 
