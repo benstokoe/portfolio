@@ -21,10 +21,6 @@ const folio = String(project.data.order).padStart(2, "0");
 ---
 
 <article class="hero-case case-spread" style={accentStyle(slug)} data-hero-case>
-  <span class="case-ghost" aria-hidden="true">
-    {folio}
-  </span>
-
   <div class="case-masthead">
     <p class="case-kicker">Featured case</p>
     {year && (
@@ -44,12 +40,15 @@ const folio = String(project.data.order).padStart(2, "0");
   </a>
 
   <div class="case-caption">
-    <div class="case-caption-head">
-      <h2 class="case-title">
-        <a href={href} class="transition-opacity hover:opacity-80">{name}</a>
-      </h2>
-      <p class="case-role">{role}</p>
+    <div class="case-caption-main">
+      <div class="case-caption-head">
+        <h2 class="case-title">
+          <a href={href} class="transition-opacity hover:opacity-80">{name}</a>
+        </h2>
+        <p class="case-role">{role}</p>
+      </div>
+      <p class="case-summary">{summary}</p>
     </div>
-    <p class="case-summary">{summary}</p>
+    <span class="case-ghost" aria-hidden="true">{folio}</span>
   </div>
 </article>

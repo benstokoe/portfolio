@@ -35,7 +35,6 @@ export const getStatStrip = async (now = new Date()) => {
   });
   return [
     ...years,
-    { value: projects.length, label: "projects shipped" },
     { value: projects.filter((project) => project.data.logo).length, label: "brands" },
   ];
 };
