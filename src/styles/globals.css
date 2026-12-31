@@ -183,6 +183,10 @@
   outline-offset: 3px;
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 .skip-link {
   position: fixed;
   top: 0.75rem;
@@ -1409,10 +1413,12 @@ html[data-motion] .status-dot::after {
     transform var(--duration-press) var(--ease-out);
 }
 
-.icon-button:hover {
-  border-color: var(--field-border-hover);
-  background-color: var(--toggle-hover-bg);
-  color: var(--ink);
+@media (hover: hover) and (pointer: fine) {
+  .icon-button:hover {
+    border-color: var(--field-border-hover);
+    background-color: var(--toggle-hover-bg);
+    color: var(--ink);
+  }
 }
 
 .icon-button:active {

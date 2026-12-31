@@ -122,6 +122,7 @@ const init = () => {
     form.dataset.contactReady = "true";
 
     const submit = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
+    const submitLabel = submit?.textContent ?? "";
     const success = root.querySelector<HTMLElement>("[data-contact-success]");
     const elapsed = form.querySelector<HTMLInputElement>("[data-contact-elapsed]");
     const openedAt = performance.now();
@@ -132,7 +133,10 @@ const init = () => {
 
       clearErrors(root);
       form.dataset.contactPending = "true";
-      if (submit) submit.disabled = true;
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Sending…";
+      }
       form.setAttribute("aria-busy", "true");
       setStatus(root, "Sending your message…");
       if (elapsed) elapsed.value = String(Math.round(performance.now() - openedAt));
@@ -176,7 +180,10 @@ const init = () => {
       } finally {
         form.dataset.contactPending = "false";
         form.removeAttribute("aria-busy");
-        if (submit) submit.disabled = false;
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = submitLabel;
+        }
       }
     });
   });

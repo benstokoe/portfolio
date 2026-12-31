@@ -59,7 +59,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
 
     <nav
       id="mobile-nav"
-      class="fixed top-0 z-50 bottom-0 w-screen bg-base-300"
+      class="fixed top-0 left-0 z-50 bottom-0 w-screen bg-base-300"
       data-open="false"
       aria-label="Menu"
       role="dialog"
@@ -188,6 +188,10 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
   .mobile-nav-link {
     transform-origin: right center;
     transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  #mobile-nav-close {
+    position: absolute;
   }
 
   .mobile-nav-button {

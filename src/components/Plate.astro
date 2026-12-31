@@ -36,7 +36,7 @@ const { name, image, imageAlt } = project.data;
         sizes={sizes}
         format="avif"
         loading={eager ? "eager" : "lazy"}
-        decoding="sync"
+        decoding="async"
         fetchpriority={eager ? "high" : undefined}
         class="plate-img"
       />
