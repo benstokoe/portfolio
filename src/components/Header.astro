@@ -59,7 +59,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
 
     <nav
       id="mobile-nav"
-      class="fixed top-0 z-50 bottom-0 w-screen bg-base-300"
+      class="fixed top-0 left-0 z-50 bottom-0 w-screen bg-base-300"
       data-open="false"
       aria-label="Menu"
       role="dialog"
@@ -69,7 +69,7 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       <button
         type="button"
         id="mobile-nav-close"
-        class="mobile-nav-button icon-button absolute top-3 right-4"
+        class="mobile-nav-button icon-button absolute top-3 right-4 z-10"
         aria-label="Close menu"
       >
         <svg
@@ -188,6 +188,17 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
   .mobile-nav-link {
     transform-origin: right center;
     transition: transform var(--duration-press) var(--ease-out);
+  }
+
+  #mobile-nav-close {
+    position: absolute;
+  }
+
+  .mobile-nav-list {
+    max-height: calc(100% - 6.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .mobile-nav-button {
