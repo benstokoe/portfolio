@@ -1,11 +1,9 @@
 ---
-import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { format } from "date-fns";
 
-import { projectSlug } from "@/lib/content";
-
 import KindBadge from "./KindBadge.astro";
+import Plate from "./Plate.astro";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -14,7 +12,7 @@ interface Props {
 }
 
 const { project, imagePriority, wide = false } = Astro.props;
-const { name, description, role, technologies, date, image, imageAlt } = project.data;
+const { name, description, role, technologies, date } = project.data;
 ---
 
 <div
@@ -22,26 +20,13 @@ const { name, description, role, technologies, date, image, imageAlt } = project
   data-reveal
   data-glow
 >
-  <div
-    class={`work-frame card-media relative ${wide ? "laptop:col-span-7" : ""}`}
-    style={`view-transition-name: work-${projectSlug(project)}`}
-  >
-    <div class="card-glow" aria-hidden="true"></div>
-    <div class="overflow-hidden rounded-[inherit]">
-      <div class="card-parallax">
-        <Image
-          src={image}
-          alt={imageAlt ?? `${name} website screenshot`}
-          widths={[720, 1440]}
-          sizes={wide ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
-          format="avif"
-          loading={imagePriority ? "eager" : "lazy"}
-          fetchpriority={imagePriority ? "high" : undefined}
-          class="aspect-[16/9] w-full h-auto object-cover object-top"
-        />
-      </div>
-    </div>
-  </div>
+  <Plate
+    project={project}
+    eager={imagePriority}
+    transition
+    sizes={wide ? "(min-width: 1024px) 55vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+    class={wide ? "laptop:col-span-7" : ""}
+  />
   <div class={wide ? "laptop:col-span-5" : ""}>
     <div
       class={`flex items-baseline justify-between gap-4 ${

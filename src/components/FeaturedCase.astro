@@ -2,6 +2,7 @@
 import type { CollectionEntry } from "astro:content";
 import { format } from "date-fns";
 
+import { accentStyle } from "@/lib/case-accent";
 import { projectSlug } from "@/lib/content";
 
 import Plate from "./Plate.astro";
@@ -12,35 +13,43 @@ interface Props {
 
 const { project } = Astro.props;
 const { name, role, date, description } = project.data;
-const href = `/work/${projectSlug(project)}`;
+const slug = projectSlug(project);
+const href = `/work/${slug}`;
 const year = date ? format(date, "yyyy") : "";
 const summary = description.split("\n")[0];
+const folio = String(project.data.order).padStart(2, "0");
 ---
 
-<article class="hero-case" data-hero-case>
-  <div class="flex items-baseline justify-between gap-4">
-    <p class="metadata-label mb-0">Featured case</p>
-    {year && <p class="plate-meta font-semibold tabular-nums">{year}</p>}
+<article class="hero-case case-spread" style={accentStyle(slug)} data-hero-case>
+  <span class="case-ghost" aria-hidden="true">
+    {folio}
+  </span>
+
+  <div class="case-masthead">
+    <p class="case-kicker">Featured case</p>
+    {year && (
+      <p class="case-folio tabular-nums">
+        Case {folio} <span aria-hidden="true">—</span> {year}
+      </p>
+    )}
   </div>
 
-  <a href={href} class="group bleed-mobile mt-3 block" aria-label={`${name} case study`} data-glow>
-    <Plate project={project} eager transition sizes="(min-width: 1444px) 552px, (min-width: 1024px) 42vw, 100vw" />
+  <a href={href} class="case-plate group block" aria-label={`${name} case study`} data-glow>
+    <Plate
+      project={project}
+      eager
+      transition
+      sizes="(min-width: 1444px) 500px, (min-width: 1024px) 40vw, 100vw"
+    />
   </a>
 
-  <div class="mt-4 flex items-baseline justify-between gap-4">
-    <div class="flex min-w-0 items-baseline gap-2.5">
-      <span class="plate-no">01</span>
-      <h2 class="min-w-0 truncate text-xl font-semibold tracking-[-0.01em]">
-        <a
-          href={href}
-          class="link-arrow transition-colors hover:text-ink-primary"
-        >
-          {name}
-        </a>
+  <div class="case-caption">
+    <div class="case-caption-head">
+      <h2 class="case-title">
+        <a href={href} class="transition-opacity hover:opacity-80">{name}</a>
       </h2>
+      <p class="case-role">{role}</p>
     </div>
-    <p class="plate-meta hidden shrink-0 tablet:block">{role}</p>
+    <p class="case-summary">{summary}</p>
   </div>
-
-  <p class="mt-2 text-base leading-relaxed text-ink-meta">{summary}</p>
 </article>

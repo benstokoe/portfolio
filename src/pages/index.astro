@@ -121,11 +121,14 @@ const heroLines = hero
                 )
               }
             </div>
-            <StatStrip stats={aboutStats} />
           </div>
 
-          <div class="laptop:col-span-5 laptop:col-start-8 laptop:row-span-2 laptop:row-start-1 laptop:self-center">
+          <div class="laptop:col-span-5 laptop:col-start-8 laptop:row-span-3 laptop:row-start-1 laptop:self-center">
             {heroCase && <FeaturedCase project={heroCase} />}
+          </div>
+
+          <div class="hero-support laptop:col-span-7 laptop:col-start-1 laptop:row-start-3">
+            <StatStrip stats={aboutStats} />
           </div>
         </div>
       </section>
