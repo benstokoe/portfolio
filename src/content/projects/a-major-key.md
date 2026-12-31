@@ -19,6 +19,18 @@ A Major Key is Rich Major's sales and commercial partner practice for producers 
 
 The site has two jobs: set out what the practice does across five services, and give it somewhere to prove that with selected work and a founder profile. I built the Astro front end, the Sanity content model behind it and the Tailwind CSS v4 design system, then shipped it on Vercel with the Studio embedded at `/studio` so the copy stays with the person who owns it.
 
+## Before and after
+
+Before the rebuild, amajorkey.com was a single scrolling Canva page: a blue and orange hero over "Ticketing & Sales for an experiential world", three text links — Home, Talk to us and About Rich — and the services laid out as sections further down the same page. The rebuild keeps the same practice and spreads it across five pages — Home, Services, Case Studies, Team and Contact — on a warm off-white base with photography, a clay accent and a light/dark theme toggle.
+
+![Before: the original amajorkey.com home page, a single Canva page with a blue and orange hero.](../../assets/projects/a-major-key/before-home.png)
+
+![After: the rebuilt home page, the first of five pages fed from Sanity.](../../assets/projects/a-major-key/home.png)
+
+![Before: the original site at 390, three text links in the nav and centred hero copy.](../../assets/projects/a-major-key/before-home-mobile.png)
+
+![After: the rebuilt home page at 390, a panel nav and single-column hero.](../../assets/projects/a-major-key/home-mobile.png)
+
 ## My Role
 
 I was the full stack developer on the build:
