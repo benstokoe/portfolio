@@ -1,7 +1,9 @@
 ---
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
+import { format } from "date-fns";
 
+import { accentStyle } from "@/lib/case-accent";
 import { projectSlug } from "@/lib/content";
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
   eager?: boolean;
   class?: string;
   transition?: boolean;
+  chip?: string;
 }
 
 const {
@@ -18,29 +21,48 @@ const {
   eager = false,
   class: className = "",
   transition = false,
+  chip,
 } = Astro.props;
-const { name, image, imageAlt } = project.data;
+const { name, image, imageAlt, url, kind, date } = project.data;
+const slug = projectSlug(project);
+const year = date ? format(date, "yyyy") : "";
+const kindLabel = kind === "independent" ? "Independent" : "Client";
+const label = chip ?? [kindLabel, year].filter(Boolean).join(" · ");
+const address = url
+  ? url.replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/$/, "")
+  : name.toLowerCase();
 ---
 
 <div
   class={`plate ${className}`}
-  style={transition ? `view-transition-name: work-${projectSlug(project)}` : undefined}
+  style={`${accentStyle(slug)}${transition ? `; view-transition-name: work-${slug}` : ""}`}
 >
   <div class="plate-mat">
     <span class="card-glow" aria-hidden="true"></span>
-    <div class="plate-screen card-media">
-      <Image
-        src={image}
-        alt={imageAlt ?? `${name} website screenshot`}
-        widths={[480, 800, 1280, 1920]}
-        sizes={sizes}
-        format="avif"
-        loading={eager ? "eager" : "lazy"}
-        decoding="async"
-        fetchpriority={eager ? "high" : undefined}
-        class="plate-img"
-      />
-      <span class="plate-tone" aria-hidden="true"></span>
+    <div class="plate-screen">
+      <div class="plate-chrome" aria-hidden="true">
+        <span class="plate-dots">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="plate-url">{address}</span>
+        {label && <span class="plate-chip">{label}</span>}
+      </div>
+      <div class="plate-view card-media">
+        <Image
+          src={image}
+          alt={imageAlt ?? `${name} website screenshot`}
+          widths={[480, 800, 1280, 1920]}
+          sizes={sizes}
+          format="avif"
+          loading={eager ? "eager" : "lazy"}
+          decoding="async"
+          fetchpriority={eager ? "high" : undefined}
+          class="plate-img"
+        />
+        <span class="plate-tone" aria-hidden="true"></span>
+      </div>
     </div>
   </div>
 </div>

@@ -89,6 +89,36 @@
   --mat-border: rgb(205 214 244 / 0.24);
   --mat-border-active: rgb(203 166 247 / 0.5);
   --plate-tone: rgb(24 24 37 / 0.14);
+  --plate-tint: rgb(203 166 247 / 0.12);
+  --plate-chrome-bg: #181825;
+  --plate-chrome-ink: #a6adc8;
+  --plate-dot-red: #f38ba8;
+  --plate-dot-amber: #f9e2af;
+  --plate-dot-green: #a6e3a1;
+  --cat-mauve: #cba6f7;
+  --cat-mauve-ink: #11111b;
+  --cat-rosewater: #f5e0dc;
+  --cat-rosewater-ink: #11111b;
+  --cat-green: #a6e3a1;
+  --cat-green-ink: #11111b;
+  --cat-pink: #f5c2e7;
+  --cat-pink-ink: #11111b;
+  --cat-sky: #89dceb;
+  --cat-sky-ink: #11111b;
+  --cat-red: #f38ba8;
+  --cat-red-ink: #11111b;
+  --cat-sapphire: #74c7ec;
+  --cat-sapphire-ink: #11111b;
+  --cat-blue: #89b4fa;
+  --cat-blue-ink: #11111b;
+  --cat-peach: #fab387;
+  --cat-peach-ink: #11111b;
+  --cat-flamingo: #f2cdcd;
+  --cat-flamingo-ink: #11111b;
+  --cat-yellow: #f9e2af;
+  --cat-yellow-ink: #11111b;
+  --cat-lavender: #b4befe;
+  --cat-lavender-ink: #11111b;
   --band-ink: #eef0ff;
   --band-muted: #c3c9e4;
   --band-accent: #cba6f7;
@@ -158,6 +188,36 @@
   --mat-border: rgb(31 28 40 / 0.24);
   --mat-border-active: rgb(91 33 182 / 0.5);
   --plate-tone: rgb(246 236 216 / 0.16);
+  --plate-tint: rgb(120 80 200 / 0.07);
+  --plate-chrome-bg: #ece5d6;
+  --plate-chrome-ink: #4a4458;
+  --plate-dot-red: #d20f39;
+  --plate-dot-amber: #df8e1d;
+  --plate-dot-green: #40a02b;
+  --cat-mauve: #8839ef;
+  --cat-mauve-ink: #fffdf8;
+  --cat-rosewater: #dc8a78;
+  --cat-rosewater-ink: #1f1c28;
+  --cat-green: #40a02b;
+  --cat-green-ink: #1f1c28;
+  --cat-pink: #ea76cb;
+  --cat-pink-ink: #1f1c28;
+  --cat-sky: #04a5e5;
+  --cat-sky-ink: #1f1c28;
+  --cat-red: #d20f39;
+  --cat-red-ink: #fffdf8;
+  --cat-sapphire: #209fb5;
+  --cat-sapphire-ink: #1f1c28;
+  --cat-blue: #1e66f5;
+  --cat-blue-ink: #fffdf8;
+  --cat-peach: #fe640b;
+  --cat-peach-ink: #1f1c28;
+  --cat-flamingo: #dd7878;
+  --cat-flamingo-ink: #1f1c28;
+  --cat-yellow: #df8e1d;
+  --cat-yellow-ink: #1f1c28;
+  --cat-lavender: #7287fd;
+  --cat-lavender-ink: #1f1c28;
   --band-ink: #f6f2e9;
   --band-muted: #cfc8d9;
   --band-accent: #e8c894;
@@ -600,14 +660,6 @@ html[data-motion] [data-reveal][data-revealed] {
   transition: transform 220ms var(--ease-out);
 }
 
-.work-frame {
-  position: relative;
-  padding: 0.4rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 0.875rem;
-  background-color: var(--panel-bg);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .link-underline:hover::after {
     transform: scaleX(1);
@@ -991,6 +1043,22 @@ html[data-motion] [data-split][data-revealed] .word > span {
   font-size: clamp(2.25rem, 6.2vw, 5.25rem);
   line-height: 0.95;
   letter-spacing: -0.03em;
+}
+
+/* Headlines even out their lines; running copy never leaves a one-word orphan. */
+h1,
+h2,
+h3,
+.hero-deck,
+.plate-name,
+.case-title {
+  text-wrap: balance;
+}
+
+p,
+.rich-text p,
+.ledger-role {
+  text-wrap: pretty;
 }
 
 .about-copy p:first-child {
@@ -1496,7 +1564,89 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 .plate-screen {
   position: relative;
   overflow: hidden;
-  border-radius: 0.25rem;
+  border: 1px solid var(--mat-border);
+  border-radius: 0.4rem;
+  background-color: var(--frame-bar);
+}
+
+/* One browser chrome and one accent label chip on every plate, so a grid of
+   bright and dark client captures reads as a single catalogue. */
+.plate-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 1.85rem;
+  padding: 0 0.55rem 0 0.65rem;
+  background-color: var(--plate-chrome-bg);
+  border-bottom: 1px solid var(--mat-border);
+}
+
+.plate-dots {
+  display: inline-flex;
+  flex: none;
+  gap: 0.22rem;
+}
+
+.plate-dots span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+}
+
+.plate-dots span:nth-child(1) {
+  background-color: var(--plate-dot-red);
+}
+
+.plate-dots span:nth-child(2) {
+  background-color: var(--plate-dot-amber);
+}
+
+.plate-dots span:nth-child(3) {
+  background-color: var(--plate-dot-green);
+}
+
+.plate-url {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--plate-chrome-ink);
+}
+
+.plate-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.15rem;
+  padding: 0 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--plate-chrome-ink) 22%, transparent);
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--plate-chrome-ink) 14%, transparent);
+  color: var(--plate-chrome-ink);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.plate-chip::before {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background-color: var(--case-accent, var(--ink-primary));
+}
+
+.plate-view {
+  position: relative;
+  overflow: hidden;
   background-color: var(--frame-bar);
 }
 
@@ -1553,7 +1703,9 @@ html[data-motion] [data-reveal][data-revealed] .plate {
 .plate-tone {
   position: absolute;
   inset: 0;
-  background-color: var(--plate-tone);
+  background:
+    linear-gradient(180deg, var(--plate-tint), transparent 58%),
+    var(--plate-tone);
   pointer-events: none;
 }
 
@@ -1624,23 +1776,6 @@ html[data-motion] [data-reveal][data-revealed] .plate {
   .hero-eyebrow {
     font-size: 0.875rem;
     letter-spacing: 0.14em;
-  }
-}
-
-/* On a phone the plates run to the screen edge so the gallery reads as prints
-   laid on the page rather than cards inside a gutter. */
-@media (max-width: 767px) {
-  .bleed-mobile {
-    margin-inline: -1rem;
-  }
-
-  .bleed-mobile .plate-mat {
-    border-inline-width: 0;
-    border-radius: 0;
-  }
-
-  .bleed-mobile .plate-screen {
-    border-radius: 0;
   }
 }
 
@@ -1867,5 +2002,157 @@ html[data-motion] [data-reveal][data-revealed] .plate {
 
   .client-name:hover .client-mark {
     transform: rotate(45deg);
+  }
+}
+
+/* Cover story: the featured case is the page's one poster. It carries the
+   project's Catppuccin accent as a field, a masthead and folio ghost, then
+   mounts the same standard capture plate used everywhere else. */
+
+.case-spread {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 0.95rem 0.85rem 1.1rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 1.25rem;
+  background:
+    radial-gradient(
+      ellipse 80% 65% at 100% 0%,
+      color-mix(in srgb, var(--case-accent, var(--ink-primary)) 15%, transparent),
+      transparent 72%
+    ),
+    var(--panel-bg);
+  color: var(--ink);
+  box-shadow: 0 30px 60px -44px var(--plate-shadow);
+}
+
+.case-spread::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background-color: var(--case-accent, var(--ink-primary));
+}
+
+.case-masthead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  padding: 0 0.2rem 0.55rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--case-accent, var(--ink-primary)) 55%, transparent);
+  color: var(--ink-meta);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.case-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.case-kicker::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background-color: var(--case-accent, var(--ink-primary));
+}
+
+.case-folio {
+  flex: none;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.case-ghost {
+  position: absolute;
+  right: -0.35rem;
+  bottom: -3.4rem;
+  z-index: -1;
+  font-size: clamp(9rem, 15vw, 12rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--case-accent, var(--ink-primary)) 24%, transparent);
+  pointer-events: none;
+  user-select: none;
+}
+
+.case-plate {
+  position: relative;
+  z-index: 1;
+}
+
+.case-caption {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.95rem;
+  padding: 0 0.2rem;
+}
+
+.case-caption-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 0.75rem;
+}
+
+.case-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.case-title a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+  transition: text-decoration-color 200ms ease;
+}
+
+.case-role {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--ink-meta);
+}
+
+.case-summary {
+  margin-top: 0.3rem;
+  max-width: 42ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .case-plate:hover .plate-mat {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .case-title a:hover,
+  .case-title a:focus-visible {
+    text-decoration-color: var(--case-accent, var(--ink-primary));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-plate .plate-mat {
+    transform: none;
+  }
+
+  .case-title a {
+    transition-duration: 1ms;
   }
 }
