@@ -1556,14 +1556,12 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
   position: relative;
   overflow: hidden;
   padding: 0.5rem;
-  border: 1px solid var(--mat-border);
   border-radius: 0.7rem;
   background-color: var(--mat-bg);
   box-shadow: 0 26px 54px -36px var(--plate-shadow);
   transition:
     transform 380ms var(--ease-out),
-    box-shadow 380ms var(--ease-out),
-    border-color 260ms ease;
+    box-shadow 380ms var(--ease-out);
 }
 
 @media (min-width: 768px) {
@@ -1575,7 +1573,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 .plate-screen {
   position: relative;
   overflow: hidden;
-  border: 1px solid var(--mat-border);
   border-radius: 0.4rem;
   background-color: var(--frame-bar);
 }
@@ -1674,7 +1671,6 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 @media (hover: hover) and (pointer: fine) {
   .group:hover .plate-mat {
-    border-color: var(--mat-border-active);
     box-shadow: 0 36px 70px -34px var(--plate-shadow);
     transform: translate3d(0, -4px, 0);
   }
@@ -1893,50 +1889,10 @@ html[data-motion] [data-reveal][data-revealed] .plate {
   position: relative;
   margin-top: 3.5rem;
   padding: 1.75rem 1.25rem 2.25rem;
-  border: 1px solid var(--band-rule);
   border-radius: 1.25rem;
-  background:
-    radial-gradient(ellipse 70% 90% at 100% 0%, var(--card-glow), transparent 68%),
-    var(--band-bg);
-  color: var(--band-ink);
-  --ink: var(--band-ink);
-  --ink-dim: var(--band-muted);
-  --ink-primary: var(--band-accent);
-  --ink-secondary: var(--band-accent);
-  --ink-accent: var(--band-accent);
-  --rule: var(--band-rule);
-  --panel-border: var(--band-rule);
-  --row-hover-bg: rgb(255 255 255 / 0.08);
-  box-shadow: 0 28px 56px -36px var(--plate-shadow);
-}
-
-.contact-panel .text-base-content {
-  color: var(--band-ink);
-}
-
-/* On the light theme the closing panel stays on paper: a white card with a
-   solid violet top rule and the same accent type as the rest of the page,
-   rather than inverting to a dark band. */
-[data-theme="catppuccin-latte"] .contact-panel {
-  --ink: #1f1c28;
-  --ink-dim: #443e52;
-  --ink-primary: #5b21b6;
-  --ink-secondary: #9a2364;
-  --ink-accent: #0b5d58;
-  --rule: rgb(31 28 40 / 0.26);
-  --panel-border: rgb(31 28 40 / 0.18);
-  --row-hover-bg: rgb(91 33 182 / 0.06);
-  border-color: rgb(31 28 40 / 0.18);
-  border-top: 4px solid var(--ink-primary);
-  background:
-    radial-gradient(ellipse 70% 90% at 100% 0%, var(--card-glow), transparent 68%),
-    #fffdf8;
+  background-color: var(--panel-bg);
   color: var(--ink);
-  box-shadow: 0 24px 48px -32px rgb(72 56 30 / 0.26);
-}
-
-[data-theme="catppuccin-latte"] .contact-panel .text-base-content {
-  color: var(--ink);
+  box-shadow: 0 24px 48px -36px var(--plate-shadow);
 }
 
 @media (min-width: 768px) {
