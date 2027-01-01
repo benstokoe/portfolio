@@ -5,7 +5,7 @@ description: "Solo built Shopify site for start up Crafty Party Box. Developed a
 kind: "independent"
 role: "Lead Full Stack Developer"
 technologies: "Shopify"
-order: 10
+order: 12
 image: "../../assets/projects/crafty-party-box.png"
 imageAlt: "Crafty Party Box Desktop image"
 ---

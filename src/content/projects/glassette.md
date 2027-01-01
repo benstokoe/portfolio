@@ -5,7 +5,7 @@ description: "Replatforming of the old site into a React and Next.js to handle t
 role: "Senior React developer"
 technologies: "React, Next.js, GraphQL, TypeScript, Tailwind, Saleor"
 date: "2022-04-03"
-order: 9
+order: 10
 image: "../../assets/projects/glassette.png"
 imageAlt: "Glassette Desktop image"
 ---

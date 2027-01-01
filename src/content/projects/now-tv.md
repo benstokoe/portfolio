@@ -5,7 +5,7 @@ description: "Replatforming and relaunching of Now TV to use React and a new, fu
 role: "Frontend Developer"
 technologies: "React, Redux, Alt"
 date: "2016-06-01"
-order: 7
+order: 8
 image: "../../assets/projects/now-tv.png"
 imageAlt: "Now TV Desktop image"
 ---

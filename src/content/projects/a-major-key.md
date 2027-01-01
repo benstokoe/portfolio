@@ -7,7 +7,7 @@ kind: "independent"
 role: "Full Stack Developer"
 technologies: "Astro, Sanity, Tailwind CSS, TypeScript, Vercel"
 date: "2026-12-01"
-order: 13
+order: 14
 url: "https://a-major-key.vercel.app"
 image: "../../assets/projects/a-major-key.png"
 imageAlt: "A Major Key Desktop image"

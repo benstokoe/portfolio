@@ -5,7 +5,7 @@ description: "Replatforming of the old monolithic site into a brand new React an
 role: "Senior Frontend Developer"
 technologies: "React, Next.js, Styled Components, GraphQL"
 date: "2021-03-01"
-order: 8
+order: 9
 url: "https://checkatrade.com/"
 image: "../../assets/projects/checkatrade.png"
 imageAlt: "Checkatrade Desktop image"
