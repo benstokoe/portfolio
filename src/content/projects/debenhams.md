@@ -5,7 +5,7 @@ description: "Brand new website for the Debenhams brand under Boohoo, built with
 role: "Full Stack Software Engineer"
 technologies: "React, Next.js, GraphQL, Apollo, Commerce Tools"
 date: "2021-07-01"
-order: 2
+order: 3
 image: "../../assets/projects/debenhams.png"
 imageAlt: "Debenhams Desktop image"
 logo: "../../assets/projects/debenhams-logo.svg"

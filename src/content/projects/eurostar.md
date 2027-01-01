@@ -6,8 +6,7 @@ description: "Building new design system components to use within the redesign.\
 role: "Senior Frontend Developer"
 technologies: "Next.js, React, GraphQL, TypeScript"
 date: "2023-04-03"
-featured: true
-order: 1
+order: 2
 url: "https://www.eurostar.com/uk-en"
 image: "../../assets/projects/eurostar.png"
 imageAlt: "Eurostar website"

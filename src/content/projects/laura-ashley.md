@@ -5,7 +5,7 @@ description: "Leading the replatforming of Laura Ashley to a new Oracle cloud ba
 role: "Lead Frontend Developer"
 technologies: "React, Knockout"
 date: "2018-01-01"
-order: 3
+order: 4
 image: "../../assets/projects/laura-ashley.png"
 imageAlt: "Laura Ashley Desktop image"
 logo: "../../assets/projects/laura-ashley-logo.svg"

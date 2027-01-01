@@ -5,7 +5,7 @@ description: "React and Next.js custom site. Built from the ground up to deliver
 kind: "independent"
 role: "Lead Fullstack Developer"
 technologies: "React, Next.js, Firestore, Tailwind, Framer Motion"
-order: 12
+order: 13
 image: "../../assets/projects/crafty-party-box-v2.png"
 imageAlt: "Crafty Party Box v2 Desktop image"
 ---

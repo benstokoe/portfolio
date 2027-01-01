@@ -5,7 +5,7 @@ description: "Rebrand of the old site, while breaking down into micro front ends
 role: "Frontend Developer"
 technologies: "React, Handlebars, HTML, CSS"
 date: "2019-10-01"
-order: 4
+order: 5
 image: "../../assets/projects/john-lewis.png"
 imageAlt: "John Lewis Desktop image"
 logo: "../../assets/projects/john-lewis-logo.svg"

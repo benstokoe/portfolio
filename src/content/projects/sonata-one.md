@@ -4,9 +4,10 @@ metaTitle: "Sonata One: private funds clearinghouse | Ben Stokoe"
 metaDescription: "Sonata One (formerly IDR) is a private funds clearinghouse covering investor onboarding, KYC and tax for private funds."
 description: "Sonata One, formerly IDR (The ID Register), is a private funds clearinghouse connecting 53,000+ investors with 6,500 funds and 180 fund managers."
 role: "Senior Web Developer"
+featured: true
 technologies: "WordPress, HubSpot"
 date: "2027-01-01"
-order: 0
+order: 1
 url: "https://sonataone.com"
 image: "../../assets/projects/sonata-one.png"
 imageAlt: "Sonata One website screenshot"
