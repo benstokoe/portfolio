@@ -22,8 +22,6 @@ ctaSecondary:
 stats:
   - label: years in tech
     tech: CSS
-  - label: years in React
-    tech: React
 clientsTitle: Shipped for
 aboutTitle: The short version
 aboutLinkText: More about how I work

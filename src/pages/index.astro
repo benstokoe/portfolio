@@ -67,7 +67,7 @@ const heroLines = hero
           <div class="hero-glow"></div>
         </div>
 
-        <div class="grid gap-x-10 gap-y-4 laptop:grid-cols-12 laptop:gap-y-7">
+        <div class="grid gap-x-10 gap-y-3 laptop:grid-cols-12 laptop:gap-y-7">
           <div class="laptop:col-span-7 laptop:row-start-1">
             <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
               {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
@@ -89,9 +89,9 @@ const heroLines = hero
             </h1>
           </div>
 
-          <div class="hero-support flex flex-col gap-4 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
+          <div class="hero-support flex flex-col gap-3 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
             {hero.deck && (
-              <p class="hero-deck max-w-[46ch] text-base leading-relaxed text-base-content laptop:text-lg">
+              <p class="hero-deck max-w-[46ch] text-[0.9375rem] leading-snug text-base-content laptop:text-lg laptop:leading-relaxed">
                 {hero.deck}
               </p>
             )}
@@ -100,7 +100,7 @@ const heroLines = hero
                 ctaPrimary && (
                   <a
                     href={ctaPrimary.href}
-                    class="btn-arrow hero-cta-primary inline-flex h-12 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent"
+                    class="btn-arrow hero-cta-primary inline-flex h-11 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent laptop:h-12"
                     style="--social-order: 0"
                     data-magnetic
                   >
@@ -112,7 +112,7 @@ const heroLines = hero
                 ctaSecondary && (
                   <a
                     href={ctaSecondary.href}
-                    class="inline-flex h-12 items-center justify-center rounded-full border border-[color:var(--field-border)] px-6 text-base font-semibold text-base-content transition-colors hover:border-ink-primary hover:text-ink-primary"
+                    class="inline-flex h-11 items-center justify-center rounded-full border border-[color:var(--field-border)] px-6 text-base font-semibold text-base-content transition-colors hover:border-ink-primary hover:text-ink-primary laptop:h-12"
                     style="--social-order: 1"
                     data-magnetic
                   >
@@ -196,15 +196,20 @@ const heroLines = hero
 
     <div class="archive-ledger mt-14 laptop:mt-16">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 class="metadata-label mb-0">Complete archive — {projects.length} projects</h3>
-        <a href="/work" class="link-arrow text-base font-semibold text-ink-primary">
-          View the index
-        </a>
+        <h3 class="metadata-label mb-0">
+          <span class="hidden tablet:inline">Complete archive — {projects.length} projects</span>
+          <span class="tablet:hidden">More in the archive</span>
+        </h3>
+        <span class="hidden tablet:inline">
+          <a href="/work" class="link-arrow text-base font-semibold text-ink-primary">
+            View the index
+          </a>
+        </span>
       </div>
       <ol class="mt-3 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
         {
           projects.map((project, index) => (
-            <li data-reveal>
+            <li class={index >= 5 ? "archive-row-extra" : undefined} data-reveal>
               <a href={`/work/${projectSlug(project)}`} class="ledger-row group">
                 <span class="plate-no ledger-no">{noOf(index)}</span>
                 <span class="ledger-name flex min-w-0 flex-wrap items-center gap-2">
@@ -219,6 +224,12 @@ const heroLines = hero
           ))
         }
       </ol>
+      <a
+        href="/work"
+        class="link-arrow mt-4 inline-flex text-base font-semibold text-ink-primary tablet:hidden"
+      >
+        All {projects.length} projects
+      </a>
     </div>
   </section>
 
