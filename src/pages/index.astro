@@ -62,14 +62,14 @@ const heroLines = hero
 <Layout title={page.data.metaTitle!} description={page.data.metaDescription}>
   {
     hero && (
-      <section class="relative isolate mt-2 laptop:mt-6">
+      <section class="relative isolate mt-4 laptop:mt-8">
         <div class="hero-glow-scroll" aria-hidden="true">
           <div class="hero-glow"></div>
         </div>
 
-        <div class="grid gap-x-10 gap-y-3 laptop:grid-cols-12 laptop:gap-y-7">
+        <div class="grid gap-x-10 gap-y-5 laptop:grid-cols-12 laptop:gap-y-8">
           <div class="laptop:col-span-7 laptop:row-start-1">
-            <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
+            <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-4">
               {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
               {page.data.availability && (
                 <p class="flex items-center gap-2 text-base font-semibold text-ink">
@@ -78,7 +78,7 @@ const heroLines = hero
                 </p>
               )}
             </div>
-            <h1 class="hero-title mt-3 font-bold laptop:mt-4">
+            <h1 class="hero-title mt-5 font-bold laptop:mt-6">
               {
                 heroLines.map((line, index) => (
                   <span class="hero-line block" style={`--hero-order: ${index}`}>
@@ -89,13 +89,13 @@ const heroLines = hero
             </h1>
           </div>
 
-          <div class="hero-support flex flex-col gap-3 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
+          <div class="hero-support flex flex-col gap-5 laptop:col-span-7 laptop:row-start-2 laptop:gap-6">
             {hero.deck && (
               <p class="hero-deck max-w-[46ch] text-[0.9375rem] leading-snug text-base-content laptop:text-lg laptop:leading-relaxed">
                 {hero.deck}
               </p>
             )}
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center gap-4">
               {
                 ctaPrimary && (
                   <a
@@ -135,7 +135,7 @@ const heroLines = hero
     )
   }
 
-  <div class="client-band mt-8 laptop:mt-16" aria-label="Clients" data-reveal>
+  <div class="client-band mt-10 laptop:mt-16" aria-label="Clients" data-reveal>
     <div class="client-track">
       {
         [0, 1].map((copy) => (
@@ -152,7 +152,7 @@ const heroLines = hero
     </div>
   </div>
 
-  <section id="work" class="mt-10 laptop:mt-20" aria-labelledby="work-title">
+  <section id="work" class="mt-16 laptop:mt-24" aria-labelledby="work-title">
     <SectionHeader
       index="01"
       id="work-title"
@@ -160,7 +160,7 @@ const heroLines = hero
       link={{ href: "/work", label: `All ${projects.length} projects` }}
     />
 
-    <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 tablet:grid-cols-2 laptop:mt-10">
+    <div class="mt-10 grid grid-cols-1 gap-x-10 gap-y-12 tablet:grid-cols-2 laptop:mt-12">
       {
         showcase.map((project, index) => (
           <article class="group" data-reveal data-glow>
@@ -171,7 +171,7 @@ const heroLines = hero
             >
               <Plate project={project} sizes="(min-width: 768px) 46vw, 100vw" />
             </a>
-            <div class="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <div class="mt-5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <div class="flex min-w-0 items-baseline gap-2.5">
                 <span class="plate-no">{noOf(index + showcaseOffset)}</span>
                 <h3 class="text-xl font-bold tracking-[-0.01em] text-ink laptop:text-2xl">
@@ -185,7 +185,7 @@ const heroLines = hero
               </div>
               <p class="plate-meta shrink-0 tabular-nums">{yearOf(project.data.date)}</p>
             </div>
-            <div class="mt-1.5 flex flex-wrap items-center gap-2">
+            <div class="mt-2 flex flex-wrap items-center gap-2">
               <p class="plate-meta leading-snug">{project.data.role}</p>
               <KindBadge project={project} />
             </div>
@@ -194,7 +194,7 @@ const heroLines = hero
       }
     </div>
 
-    <div class="archive-ledger mt-14 laptop:mt-16">
+    <div class="archive-ledger mt-16 laptop:mt-24">
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 class="metadata-label mb-0">
           <span class="hidden tablet:inline">Complete archive — {projects.length} projects</span>
@@ -206,7 +206,7 @@ const heroLines = hero
           </a>
         </span>
       </div>
-      <ol class="mt-3 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
+      <ol class="mt-4 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
         {
           projects.map((project, index) => (
             <li class={index >= 5 ? "archive-row-extra" : undefined} data-reveal>
@@ -233,14 +233,14 @@ const heroLines = hero
     </div>
   </section>
 
-  <section class="mt-12 laptop:mt-24" aria-labelledby="about-title">
+  <section class="mt-16 laptop:mt-24" aria-labelledby="about-title">
     <SectionHeader
       index="02"
       id="about-title"
       title={aboutTitle ?? ""}
       link={{ href: "/about", label: aboutLinkText ?? "About" }}
     />
-    <div class="mt-8 grid gap-10 laptop:grid-cols-12 laptop:gap-16">
+    <div class="mt-10 grid gap-10 laptop:mt-12 laptop:grid-cols-12 laptop:gap-16">
       <div class="laptop:col-span-7" data-reveal>
         <div class="rich-text about-copy text-base-content">
           <Content />
@@ -264,14 +264,14 @@ const heroLines = hero
     </div>
   </section>
 
-  <section class="mt-12 laptop:mt-24" aria-labelledby="writing-title">
+  <section class="mt-16 laptop:mt-24" aria-labelledby="writing-title">
     <SectionHeader
       index="03"
       id="writing-title"
       title={blogTitle ?? ""}
       link={{ href: "/blog", label: "All posts" }}
     />
-    <ol class="mt-7 border-t border-[color:var(--rule)] laptop:mt-8">
+    <ol class="mt-8 border-t border-[color:var(--rule)] laptop:mt-10">
       {
         posts.map((post, index) => (
           <li class="border-b border-[color:var(--rule)]" data-reveal>

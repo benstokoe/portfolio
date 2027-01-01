@@ -34,13 +34,13 @@ const schema = Astro.site
   <div class="mt-10 laptop:mt-20">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
 
-    <StatStrip stats={statStrip} class="mt-10 laptop:mt-16" />
+    <StatStrip stats={statStrip} class="mt-10 laptop:mt-12" />
 
-    <div class="mt-10 laptop:mt-20">
+    <div class="mt-16 laptop:mt-24">
       {
         techStats && (
-          <div class="laptop:mt-20 mt-10">
-            <h2 class="mb-6 text-3xl font-bold text-ink-info">{techStats.title}</h2>
+          <div>
+            <h2 class="mb-8 text-3xl font-bold text-ink-info">{techStats.title}</h2>
 
             <div class="stats w-full stats-vertical laptop:stats-horizontal bg-base-300 rounded-xl">
               {techStats.stats.map((stat) => (

@@ -28,22 +28,22 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
   description="That page does not exist. Head back to the work, the blog or get in touch."
   robots="noindex, follow"
 >
-  <div class="laptop:mt-20 mt-10">
+  <div>
     <div class="grid gap-10 laptop:grid-cols-12 laptop:gap-16">
       <div class="laptop:col-span-7">
         <PageTitle title="404" colour="error" />
 
         <p
-          class="mt-6 max-w-[42ch] text-xl leading-relaxed text-base-content tablet:text-2xl"
+          class="mt-8 max-w-[42ch] text-xl leading-relaxed text-base-content tablet:text-2xl"
           data-reveal
         >
           This page doesn't exist — the link may be out of date, or the page has moved.
         </p>
-        <p class="mt-3 max-w-[46ch] text-base leading-relaxed text-ink-dim" data-reveal>
+        <p class="mt-4 max-w-[46ch] text-base leading-relaxed text-ink-dim" data-reveal>
           No harm done. Head back to the start, or pick up from one of these.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal>
+        <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal>
           <a
             href="/"
             class="btn-arrow inline-flex h-12 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent"
@@ -63,7 +63,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
 
       <nav class="laptop:col-span-4 laptop:col-start-9" aria-labelledby="next-title" data-reveal>
         <h2 id="next-title" class="metadata-label">Where to next</h2>
-        <ul class="mt-2 border-t border-[color:var(--ink)]">
+        <ul class="mt-4 border-t border-[color:var(--ink)]">
           {
             paths.map((path) => (
               <li class="border-b border-[color:var(--rule)]">
@@ -73,7 +73,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
                       <span class="block text-lg font-semibold text-ink transition-colors group-hover:text-ink-primary">
                         {path.label}
                       </span>
-                      <span class="mt-0.5 block text-base text-ink-dim">{path.detail}</span>
+                      <span class="mt-1 block text-base text-ink-dim">{path.detail}</span>
                     </span>
                     <span class="link-arrow shrink-0 text-base font-semibold text-ink-primary" aria-hidden="true">
                       Go
@@ -87,9 +87,9 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
       </nav>
     </div>
 
-    <div class="mt-12 grid gap-10 laptop:mt-20 laptop:grid-cols-2 laptop:gap-16">
+    <div class="mt-16 grid gap-10 laptop:mt-24 laptop:grid-cols-2 laptop:gap-16">
       <section aria-labelledby="recent-work-title" data-reveal>
-        <div class="flex items-baseline justify-between gap-4 border-t border-[color:var(--ink)] pt-4">
+        <div class="flex items-baseline justify-between gap-4 border-t border-[color:var(--ink)] pt-5">
           <h2
             id="recent-work-title"
             class="text-2xl font-bold tracking-[-0.02em] text-base-content laptop:text-3xl"
@@ -103,7 +103,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
             All work
           </a>
         </div>
-        <ol class="mt-2">
+        <ol class="mt-4">
           {
             projects.map((project, index) => (
               <li>
@@ -123,7 +123,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
       </section>
 
       <section aria-labelledby="latest-writing-title" data-reveal>
-        <div class="flex items-baseline justify-between gap-4 border-t border-[color:var(--ink)] pt-4">
+        <div class="flex items-baseline justify-between gap-4 border-t border-[color:var(--ink)] pt-5">
           <h2
             id="latest-writing-title"
             class="text-2xl font-bold tracking-[-0.02em] text-base-content laptop:text-3xl"
@@ -137,7 +137,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
             All posts
           </a>
         </div>
-        <ol class="mt-2">
+        <ol class="mt-4">
           {
             posts.map((post) => (
               <li class="border-b border-[color:var(--rule)]">
@@ -145,7 +145,7 @@ const noOf = (index: number) => String(index + 1).padStart(2, "0");
                   <h3 class="text-lg font-semibold leading-snug tracking-[-0.01em] text-ink transition-colors group-hover:text-ink-primary">
                     {post.data.title}
                   </h3>
-                  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium text-ink-meta">
+                  <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-base font-medium text-ink-meta">
                     <time datetime={post.data.publishDate.toISOString().slice(0, 10)}>
                       {formatDate(post.data.publishDate)}
                     </time>

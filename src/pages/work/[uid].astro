@@ -58,13 +58,13 @@ const relatedPosts = await getRelatedPosts(technologies);
     <div class="page-head">
       <KindBadge project={project} class="mb-4" />
       <h1 class="text-4xl tablet:text-6xl laptopl:text-8xl font-bold text-ink-primary">{name}</h1>
-      <p class="mt-4 max-w-[46ch] text-lg leading-relaxed text-base-content laptop:text-xl">
+      <p class="mt-6 max-w-[46ch] text-lg leading-relaxed text-base-content laptop:text-xl">
         {description}
       </p>
     </div>
 
     <div
-      class="mt-8 laptop:mt-16 relative rounded-lg overflow-hidden"
+      class="mt-10 laptop:mt-16 relative rounded-lg overflow-hidden"
       style={`view-transition-name: work-${projectSlug(project)}`}
     >
       <Image
@@ -79,13 +79,13 @@ const relatedPosts = await getRelatedPosts(technologies);
       />
     </div>
 
-    <div class="mt-10 laptop:mt-16 grid gap-10 laptop:grid-cols-12 laptop:gap-12">
+    <div class="mt-10 laptop:mt-16 grid gap-12 laptop:grid-cols-12 laptop:gap-16">
       <article class="case-study rich-text article-body text-lg leading-relaxed text-base-content laptop:col-span-8">
         <Content />
       </article>
 
       <aside class="laptop:col-span-3 laptop:col-start-10">
-        <h2 class="metadata-label mb-3">Project details</h2>
+        <h2 class="metadata-label mb-4">Project details</h2>
         <dl class="about-ledger laptop:sticky laptop:top-24">
           <div class="about-fact">
             <dt class="metadata-label mb-0">Role</dt>
@@ -129,11 +129,11 @@ const relatedPosts = await getRelatedPosts(technologies);
 
     {
       relatedPosts.length > 0 && (
-        <section class="mt-16" aria-labelledby="related-posts">
-          <h2 id="related-posts" class="text-2xl font-semibold text-secondary">
+        <section class="mt-20 laptop:mt-24" aria-labelledby="related-posts">
+          <h2 id="related-posts" class="text-3xl font-semibold text-secondary">
             Related writing
           </h2>
-          <ul class="mt-4 flex flex-col gap-2 text-xl">
+          <ul class="mt-6 flex flex-col gap-3 text-xl">
             {relatedPosts.map((post) => (
               <li>
                 <a

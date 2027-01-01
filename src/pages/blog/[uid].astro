@@ -61,14 +61,14 @@ const { newer, older } = await getAdjacentPosts(post.id);
       >
         {title}
       </h1>
-      <p class="text-ink-accent text-base mt-2">
+      <p class="text-ink-accent text-base mt-4">
         <time datetime={format(publishDate, "yyyy-MM-dd")}>{formatDate(publishDate)}</time>
       </p>
     </div>
 
-    {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
+    {tags.length > 0 && <BlogTags tags={tags} class="mt-8" />}
 
-    <div class="mt-10 laptop:mt-14 rounded-xl overflow-hidden border border-base-300">
+    <div class="mt-10 laptop:mt-16 rounded-xl overflow-hidden border border-base-300">
       <Image
         src={image}
         alt={imageAlt ?? ""}
@@ -82,21 +82,21 @@ const { newer, older } = await getAdjacentPosts(post.id);
       />
     </div>
 
-    <div class="mt-10 laptop:mt-20 article-body">
+    <div class="mt-10 laptop:mt-16 article-body">
       <section class="mb-4 rich-text">
         <Content />
       </section>
     </div>
 
-    {tags.length > 0 && <BlogTags tags={tags} class="mt-10" />}
+    {tags.length > 0 && <BlogTags tags={tags} class="mt-12" />}
 
     {
       relatedProjects.length > 0 && (
-        <section class="mt-16" aria-labelledby="related-work">
-          <h2 id="related-work" class="text-2xl font-semibold text-secondary">
+        <section class="mt-20 laptop:mt-24" aria-labelledby="related-work">
+          <h2 id="related-work" class="text-3xl font-semibold text-secondary">
             Related work
           </h2>
-          <ul class="mt-4 flex flex-col gap-2 text-xl">
+          <ul class="mt-6 flex flex-col gap-3 text-xl">
             {relatedProjects.map((project) => (
               <li>
                 <a
@@ -114,7 +114,7 @@ const { newer, older } = await getAdjacentPosts(post.id);
 
     {
       (newer || older) && (
-        <nav class="mt-16 flex flex-wrap gap-x-10 gap-y-4" aria-label="More posts">
+        <nav class="mt-16 laptop:mt-20 flex flex-wrap gap-x-10 gap-y-4" aria-label="More posts">
           {newer && (
             <a class="back-link" href={`/blog/${newer.id}`}>
               ← Newer: {newer.data.title}

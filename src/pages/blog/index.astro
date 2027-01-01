@@ -27,7 +27,7 @@ const schema = Astro.site
   <div class="laptop:mt-20 mt-10">
     <PageTitle title={page.data.title!} colour={page.data.colour} />
 
-    <div class="mt-10 laptop:mt-20 grid tablet:grid-cols-2 gap-12">
+    <div class="mt-10 laptop:mt-16 grid tablet:grid-cols-2 gap-x-10 gap-y-16 laptop:gap-x-12 laptop:gap-y-20">
       {posts.map((post, index) => <BlogPostCard post={post} imagePriority={index < 2} />)}
     </div>
   </div>
