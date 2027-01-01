@@ -28,13 +28,13 @@ const schema = Astro.site
 >
   <PageTitle title={page.data.title!} colour={page.data.colour} />
 
-  <div class="contact-intro mt-6 laptop:w-3/5 text-ink-dim">
+  <div class="contact-intro mt-8 laptop:w-3/5 text-ink-dim">
     <Content />
   </div>
 
   {
     page.data.availability && (
-      <p class="mt-4 text-base text-ink-dim">
+      <p class="mt-6 text-base text-ink-dim">
         <span class="font-bold text-ink-primary">{page.data.availability.headline}</span> —{" "}
         {page.data.availability.detail}
       </p>

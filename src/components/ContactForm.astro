@@ -17,7 +17,7 @@ const { email } = Astro.props;
   <h2 id="contact-form-heading" class="text-3xl tablet:text-5xl font-bold text-ink-primary">
     Send a message
   </h2>
-  <p class="contact-lead mt-3 text-ink-dim">
+  <p class="contact-lead mt-4 text-ink-dim">
     Tell me about the work — what it is, roughly when, and anything already in place. Prefer email?{" "}
     <a class="link-underline text-ink-info" href={`mailto:${email}`}>{email}</a>.
   </p>
@@ -149,7 +149,7 @@ const { email } = Astro.props;
     border: 1px solid var(--field-border);
     border-radius: 1rem;
     background-color: var(--field-bg);
-    padding: 0.85rem 1.1rem;
+    padding: 1rem 1.25rem;
     color: var(--field-text);
     font-size: 1rem;
     font-weight: 400;
@@ -186,7 +186,7 @@ const { email } = Astro.props;
   }
 
   .contact-error {
-    margin-top: 0.45rem;
+    margin-top: 0.5rem;
     font-size: 0.9rem;
     color: var(--ink-error);
   }
@@ -219,7 +219,7 @@ const { email } = Astro.props;
     border: 1px solid var(--field-border-focus);
     border-radius: 999px;
     background-color: var(--field-bg);
-    padding: 0.85rem 2rem;
+    padding: 1rem 2rem;
     color: var(--ink-primary);
     font-size: 1.05rem;
     font-weight: 500;

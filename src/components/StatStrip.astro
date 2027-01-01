@@ -8,7 +8,7 @@ const { stats, class: className = "" } = Astro.props;
 ---
 
 <ul
-  class={`hero-stats mt-1 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[color:var(--rule)] pt-3 laptop:flex laptop:flex-wrap laptop:items-baseline laptop:gap-x-6 laptop:gap-y-1 ${className}`}
+  class={`hero-stats mt-2 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-[color:var(--rule)] pt-5 laptop:flex laptop:flex-wrap laptop:items-baseline laptop:gap-x-8 laptop:gap-y-2 ${className}`}
 >
   {
     stats.map((stat, index) => (

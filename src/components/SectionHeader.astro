@@ -9,7 +9,7 @@ interface Props {
 const { index, title, id, link } = Astro.props;
 ---
 
-<header class="section-head border-t border-[color:var(--rule)] pt-4">
+<header class="section-head border-t border-[color:var(--rule)] pt-5">
   <div class="section-head-bar relative z-[1] flex items-center gap-4" data-reveal>
     <span class="section-chip">{index}</span>
     <span class="section-head-rule h-px flex-1 bg-[color:var(--rule)]" aria-hidden="true"></span>
@@ -26,7 +26,7 @@ const { index, title, id, link } = Astro.props;
   </div>
   <h2
     id={id}
-    class="relative z-[1] mt-3 text-4xl font-bold tracking-[-0.025em] text-base-content tablet:text-5xl laptop:text-6xl"
+    class="relative z-[1] mt-5 text-4xl font-bold tracking-[-0.025em] text-base-content tablet:text-5xl laptop:text-6xl"
     data-split
   >
     {title}

@@ -10,7 +10,7 @@ const { contact, email } = site.data;
 const { Content } = await render(site);
 ---
 
-<div class="mt-10 grid gap-10 laptop:grid-cols-12 laptop:gap-16">
+<div class="mt-10 grid gap-10 laptop:mt-12 laptop:grid-cols-12 laptop:gap-16">
   <div class="laptop:col-span-7">
     <h2 class="text-5xl tablet:text-6xl laptop:text-6xl laptopl:text-8xl font-bold text-ink-primary">
       {contact.headingOne}
@@ -32,7 +32,7 @@ const { Content } = await render(site);
         {email}
       </a>
     </div>
-    <div class="mt-8 border-t border-[color:var(--rule)] pt-5">
+    <div class="mt-10 border-t border-[color:var(--rule)] pt-5">
       <p class="metadata-label">Elsewhere</p>
       <Socials />
     </div>
@@ -41,11 +41,10 @@ const { Content } = await render(site);
 
 <style is:global>
   .contact-copy p {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
     max-width: var(--measure);
   }
   .contact-copy p + p {
     margin-top: 1rem;
-    margin-bottom: 1.5rem;
   }
 </style>

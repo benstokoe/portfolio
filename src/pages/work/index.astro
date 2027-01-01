@@ -44,10 +44,10 @@ const schema = Astro.site
 
     {
       groups.map((group) => (
-        <section class="mt-10 laptop:mt-20" aria-labelledby={group.id}>
+        <section class="mt-16 laptop:mt-24" aria-labelledby={group.id}>
           <SectionHeader index={group.index} id={group.id} title={group.title} />
 
-          <div class="mt-10 grid tablet:grid-cols-2 gap-8 gap-y-12 laptop:mt-14">
+          <div class="mt-10 grid tablet:grid-cols-2 gap-x-8 gap-y-16 laptop:mt-12">
             {group.projects.map((project, index) => (
               <a href={`/work/${projectSlug(project)}`}>
                 <WorkCard project={project} imagePriority={index < 2} />

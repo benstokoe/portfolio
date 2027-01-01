@@ -11,7 +11,7 @@ const { showHeading = true } = Astro.props;
 const site = await getSite();
 ---
 
-<footer id="site-footer" class={showHeading ? "pb-4" : "mt-16"}>
+<footer id="site-footer" class={showHeading ? "pb-8" : "mt-16 laptop:mt-24"}>
   <div class={showHeading ? "contact-panel" : ""}>
     {
       showHeading && (
