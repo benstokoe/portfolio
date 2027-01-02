@@ -90,11 +90,10 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       </button>
       <div class="mobile-nav-list flex flex-col gap-4 absolute bottom-8 left-8 right-8">
         {
-          nav.map((link, index) => (
+          nav.map((link) => (
             <a
               href={link.href}
               class="mobile-nav-item"
-              style={`--i: ${index}`}
               aria-current={isCurrent(link.href) ? "page" : undefined}
             >
               <span class={`mobile-nav-link block z-10 ${textColour[link.colour]} font-black text-3xl text-right`}>
@@ -165,22 +164,6 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       visibility 0s;
   }
 
-  .mobile-nav-item {
-    transform: translateX(40px);
-    opacity: 0;
-    transition:
-      transform 200ms var(--ease-out),
-      opacity 160ms var(--ease-out);
-  }
-
-  #mobile-nav[data-open="true"] .mobile-nav-item {
-    transform: none;
-    opacity: 1;
-    transition:
-      transform 480ms var(--ease-out) calc(120ms + var(--i, 0) * 55ms),
-      opacity 320ms var(--ease-out) calc(120ms + var(--i, 0) * 55ms);
-  }
-
   .mobile-nav-item:active .mobile-nav-link {
     transform: translateX(-6px) scale(0.97);
   }
@@ -222,13 +205,6 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
       transition:
         opacity 120ms ease,
         visibility 0s;
-    }
-
-    .mobile-nav-item,
-    #mobile-nav[data-open="true"] .mobile-nav-item {
-      transform: none;
-      transition: opacity 120ms ease;
-      transition-delay: 0ms;
     }
 
     .mobile-nav-item:active .mobile-nav-link {

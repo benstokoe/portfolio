@@ -7,12 +7,11 @@ const site = await getSite();
 
 <div class={`${className} flex flex-wrap mob:flex-nowrap gap-4`}>
   {
-    site.data.socials.map((social, index) => (
+    site.data.socials.map((social) => (
       <a
         class="link-underline text-xl hover:text-ink-primary"
         href={social.link}
         data-magnetic
-        style={`--social-order: ${index}`}
       >
         {social.title}
       </a>

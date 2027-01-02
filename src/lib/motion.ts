@@ -1,5 +1,9 @@
-const REVEAL_STAGGER_MS = 60;
-const REVEAL_STAGGER_STEPS = 3;
+/*
+ * Shrinking gaps, so a batch of reveals reads as a wave that settles rather than
+ * a metronome. The step also drives how far an item travels and how long it
+ * takes: the first item in view is the lead.
+ */
+const REVEAL_DELAYS_MS = [0, 80, 130, 170, 200];
 
 const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -46,8 +50,9 @@ const initReveals = () => {
         .map((entry) => entry.target as HTMLElement)
         .sort((a, b) => (order.get(a) ?? 0) - (order.get(b) ?? 0))
         .forEach((element, index) => {
-          const step = Math.min(index, REVEAL_STAGGER_STEPS);
-          element.style.setProperty("--reveal-delay", `${step * REVEAL_STAGGER_MS}ms`);
+          const step = Math.min(index, REVEAL_DELAYS_MS.length - 1);
+          element.style.setProperty("--reveal-delay", `${REVEAL_DELAYS_MS[step]}ms`);
+          element.style.setProperty("--reveal-step", String(step));
           reveal(element);
           observer.unobserve(element);
           remaining -= 1;
@@ -112,7 +117,7 @@ const initSplit = () => {
         if (splitObserver === observer) splitObserver = null;
       }
     },
-    { rootMargin: "0px 0px -10% 0px" },
+    { rootMargin: "0px 0px -12% 0px" },
   );
   splitObserver = observer;
 

@@ -5,6 +5,7 @@ interface Props {
 }
 
 const { stats, class: className = "" } = Astro.props;
+const statDelays = [0, 40, 70, 95, 115];
 ---
 
 <ul
@@ -12,7 +13,10 @@ const { stats, class: className = "" } = Astro.props;
 >
   {
     stats.map((stat, index) => (
-      <li class="flex items-baseline gap-2" style={`--stat-order: ${index}`}>
+      <li
+        class="flex items-baseline gap-2"
+        style={`--stat-delay: ${statDelays[Math.min(index, statDelays.length - 1)]}ms`}
+      >
         <span class="text-lg font-bold tabular-nums text-ink laptop:text-2xl" data-count>
           {stat.value}
         </span>

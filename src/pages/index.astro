@@ -57,6 +57,7 @@ const coreStack = [...techCounts.entries()]
 const heroLines = hero
   ? [hero.taglineOne, hero.taglineTwo, hero.taglineThree, hero.taglineFour].filter(Boolean)
   : [];
+const heroLineDelays = [0, 90, 165, 230];
 ---
 
 <Layout title={page.data.metaTitle!} description={page.data.metaDescription}>
@@ -69,7 +70,7 @@ const heroLines = hero
 
         <div class="grid gap-x-10 gap-y-3 laptop:grid-cols-12 laptop:gap-y-7">
           <div class="laptop:col-span-7 laptop:row-start-1">
-            <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
+            <div class="hero-eyebrow-bar flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
               {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
               {page.data.availability && (
                 <p class="flex items-center gap-2 text-base font-semibold text-ink">
@@ -81,7 +82,7 @@ const heroLines = hero
             <h1 class="hero-title mt-3 font-bold laptop:mt-4">
               {
                 heroLines.map((line, index) => (
-                  <span class="hero-line block" style={`--hero-order: ${index}`}>
+                  <span class="hero-line block" style={`--hero-delay: ${heroLineDelays[Math.min(index, heroLineDelays.length - 1)]}ms`}>
                     <span class="hero-line-inner block" set:html={emphasis(line)} />
                   </span>
                 ))
@@ -89,7 +90,7 @@ const heroLines = hero
             </h1>
           </div>
 
-          <div class="hero-support flex flex-col gap-3 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
+          <div class="flex flex-col gap-3 laptop:col-span-7 laptop:row-start-2 laptop:gap-5">
             {hero.deck && (
               <p class="hero-deck max-w-[46ch] text-[0.9375rem] leading-snug text-base-content laptop:text-lg laptop:leading-relaxed">
                 {hero.deck}
@@ -100,8 +101,8 @@ const heroLines = hero
                 ctaPrimary && (
                   <a
                     href={ctaPrimary.href}
-                    class="btn-arrow hero-cta-primary inline-flex h-11 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent laptop:h-12"
-                    style="--social-order: 0"
+                    class="btn-arrow hero-cta hero-cta-primary inline-flex h-11 items-center justify-center rounded-full bg-ink-primary px-6 text-base font-semibold text-[color:var(--ink-on-accent)] transition-colors hover:bg-ink-accent laptop:h-12"
+                    style="--cta-delay: 0ms"
                     data-magnetic
                   >
                     {ctaPrimary.label}
@@ -112,8 +113,8 @@ const heroLines = hero
                 ctaSecondary && (
                   <a
                     href={ctaSecondary.href}
-                    class="inline-flex h-11 items-center justify-center rounded-full border border-[color:var(--field-border)] px-6 text-base font-semibold text-base-content transition-colors hover:border-ink-primary hover:text-ink-primary laptop:h-12"
-                    style="--social-order: 1"
+                    class="hero-cta inline-flex h-11 items-center justify-center rounded-full border border-[color:var(--field-border)] px-6 text-base font-semibold text-base-content transition-colors hover:border-ink-primary hover:text-ink-primary laptop:h-12"
+                    style="--cta-delay: 50ms"
                     data-magnetic
                   >
                     {ctaSecondary.label}
@@ -127,7 +128,7 @@ const heroLines = hero
             {heroCase && <FeaturedCase project={heroCase} />}
           </div>
 
-          <div class="hero-support laptop:col-span-7 laptop:col-start-1 laptop:row-start-3">
+          <div class="laptop:col-span-7 laptop:col-start-1 laptop:row-start-3">
             <StatStrip stats={aboutStats} />
           </div>
         </div>
