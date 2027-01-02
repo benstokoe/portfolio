@@ -1,14 +1,17 @@
 ---
+import type { CollectionEntry } from "astro:content";
+
 import { getSite } from "@/lib/content";
 
 import Contact from "./Contact.astro";
 
 interface Props {
   showHeading?: boolean;
+  site?: CollectionEntry<"site">;
 }
 
-const { showHeading = true } = Astro.props;
-const site = await getSite();
+const { showHeading = true, site: siteProp } = Astro.props;
+const site = siteProp ?? (await getSite());
 ---
 
 <footer id="site-footer" class={showHeading ? "pb-4" : "mt-16"}>
@@ -21,6 +24,6 @@ const site = await getSite();
       )
     }
 
-    <Contact />
+    <Contact site={site} />
   </div>
 </footer>

@@ -41,6 +41,7 @@ const showcaseOffset = heroCase ? 1 : 0;
 const aboutStats = await getStatStrip();
 const yearOf = (date?: Date) => (date ? formatDate(date).slice(-4) : "—");
 const noOf = (index: number) => String(index + 1).padStart(2, "0");
+const projectCount = `${projects.length} ${projects.length === 1 ? "project" : "projects"}`;
 
 const techCounts = new Map<string, number>();
 for (const project of projects) {
@@ -67,7 +68,7 @@ const heroLines = hero
           <div class="hero-glow"></div>
         </div>
 
-        <div class="grid gap-x-10 gap-y-3 laptop:grid-cols-12 laptop:gap-y-7">
+        <div class="grid grid-cols-1 gap-x-10 gap-y-3 laptop:grid-cols-12 laptop:gap-y-7">
           <div class="laptop:col-span-7 laptop:row-start-1">
             <div class="hero-support flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-[color:var(--rule)] pb-3">
               {hero.eyebrow && <p class="hero-eyebrow">{hero.eyebrow}</p>}
@@ -135,32 +136,39 @@ const heroLines = hero
     )
   }
 
-  <div class="client-band mt-8 laptop:mt-16" aria-label="Clients" data-reveal>
-    <div class="client-track">
-      {
-        [0, 1].map((copy) => (
-          <ul class="client-list" aria-hidden={copy === 1 ? "true" : undefined}>
-            {clientNames.map((name) => (
-              <li class="client-name">
-                <span>{name}</span>
-                <span class="client-mark" aria-hidden="true"></span>
-              </li>
-            ))}
-          </ul>
-        ))
-      }
-    </div>
-  </div>
+  {
+    clientNames.length > 0 && (
+      <div class="client-band mt-8 laptop:mt-16" aria-label="Clients" data-reveal>
+        <div class="client-track">
+          {[0, 1].map((copy) => (
+            <ul class="client-list" aria-hidden={copy === 1 ? "true" : undefined}>
+              {clientNames.map((name) => (
+                <li class="client-name">
+                  <span>{name}</span>
+                  <span class="client-mark" aria-hidden="true"></span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    )
+  }
 
   <section id="work" class="mt-10 laptop:mt-20" aria-labelledby="work-title">
     <SectionHeader
       index="01"
       id="work-title"
       title={workTitle ?? ""}
-      link={{ href: "/work", label: `All ${projects.length} projects` }}
+      link={projects.length > 0 ? { href: "/work", label: `All ${projectCount}` } : undefined}
     />
 
     <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-10 tablet:grid-cols-2 laptop:mt-10">
+      {
+        showcase.length === 0 && (
+          <p class="text-base text-ink-meta">No projects yet.</p>
+        )
+      }
       {
         showcase.map((project, index) => (
           <article class="group" data-reveal data-glow>
@@ -194,10 +202,10 @@ const heroLines = hero
       }
     </div>
 
-    <div class="archive-ledger mt-14 laptop:mt-16">
+    <div class={projects.length === 0 ? "hidden" : "archive-ledger mt-14 laptop:mt-16"}>
       <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 class="metadata-label mb-0">
-          <span class="hidden tablet:inline">Complete archive — {projects.length} projects</span>
+          <span class="hidden tablet:inline">Complete archive — {projectCount}</span>
           <span class="tablet:hidden">More in the archive</span>
         </h3>
         <span class="hidden tablet:inline">
@@ -206,7 +214,7 @@ const heroLines = hero
           </a>
         </span>
       </div>
-      <ol class="mt-3 grid border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
+      <ol class="mt-3 grid grid-cols-1 border-t border-[color:var(--ink)] tablet:grid-cols-2 tablet:gap-x-10">
         {
           projects.map((project, index) => (
             <li class={index >= 5 ? "archive-row-extra" : undefined} data-reveal>
@@ -228,7 +236,7 @@ const heroLines = hero
         href="/work"
         class="link-arrow mt-4 inline-flex text-base font-semibold text-ink-primary tablet:hidden"
       >
-        All {projects.length} projects
+        All {projectCount}
       </a>
     </div>
   </section>
@@ -240,7 +248,7 @@ const heroLines = hero
       title={aboutTitle ?? ""}
       link={{ href: "/about", label: aboutLinkText ?? "About" }}
     />
-    <div class="mt-8 grid gap-10 laptop:grid-cols-12 laptop:gap-16">
+    <div class="mt-8 grid grid-cols-1 gap-10 laptop:grid-cols-12 laptop:gap-16">
       <div class="laptop:col-span-7" data-reveal>
         <div class="rich-text about-copy text-base-content">
           <Content />
@@ -269,9 +277,14 @@ const heroLines = hero
       index="03"
       id="writing-title"
       title={blogTitle ?? ""}
-      link={{ href: "/blog", label: "All posts" }}
+      link={posts.length > 0 ? { href: "/blog", label: "All posts" } : undefined}
     />
     <ol class="mt-7 border-t border-[color:var(--rule)] laptop:mt-8">
+      {
+        posts.length === 0 && (
+          <li class="border-b border-[color:var(--rule)] py-4 text-base text-ink-meta">No posts yet.</li>
+        )
+      }
       {
         posts.map((post, index) => (
           <li class="border-b border-[color:var(--rule)]" data-reveal>

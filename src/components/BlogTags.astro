@@ -7,10 +7,10 @@ interface Props {
 const { tags, class: className = "" } = Astro.props;
 ---
 
-<div class={`flex flex-wrap gap-2 ${className}`}>
+<div class={`flex max-w-full flex-wrap gap-2 ${className}`}>
   {
     tags.map((tag) => (
-      <span class="rounded-full bg-base-300 px-3 py-1 text-sm text-ink-dim">{tag}</span>
+      <span class="max-w-full rounded-full bg-base-300 px-3 py-1 text-sm text-ink-dim [overflow-wrap:anywhere]">{tag}</span>
     ))
   }
 </div>

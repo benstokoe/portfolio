@@ -1053,12 +1053,14 @@ h3,
 .plate-name,
 .case-title {
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 p,
 .rich-text p,
 .ledger-role {
   text-wrap: pretty;
+  overflow-wrap: anywhere;
 }
 
 .about-copy p:first-child {
@@ -1168,6 +1170,8 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
 }
 
 .ledger-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1383,10 +1387,12 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
   .client-name {
     gap: 0.35rem;
     justify-content: flex-start;
+    min-width: 0;
     padding: 0.55rem 0;
     font-size: clamp(0.875rem, 3.4vw, 1rem);
     letter-spacing: -0.015em;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .client-mark {
@@ -1627,6 +1633,9 @@ html:not([data-theme="catppuccin-latte"]) .theme-toggle-moon {
 
 .plate-chip {
   flex: none;
+  max-width: 50%;
+  overflow: hidden;
+  text-overflow: ellipsis;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
@@ -1771,6 +1780,7 @@ html[data-motion] [data-reveal][data-revealed] .plate {
 }
 
 .hero-eyebrow {
+  overflow-wrap: anywhere;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -2095,6 +2105,7 @@ html[data-motion] [data-reveal][data-revealed] .plate {
 }
 
 .case-role {
+  overflow-wrap: anywhere;
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
