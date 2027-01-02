@@ -226,7 +226,7 @@ const { email } = Astro.props;
     transition:
       background-color 180ms ease,
       color 180ms ease,
-      transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+      transform var(--duration-press) var(--ease-out);
   }
 
   @media (hover: hover) and (pointer: fine) {

@@ -119,6 +119,31 @@ const initSplit = () => {
   headings.forEach((heading) => observer.observe(heading));
 };
 
+/*
+ * Pointer handlers measure their target once per hover, not once per move: a
+ * read after writing a custom property would otherwise force the layout flush
+ * the previous move just invalidated. Scroll and resize drop the cache.
+ */
+const pointerRects = new Map<HTMLElement, DOMRect>();
+let pointerRectsBound = false;
+
+const hoverRect = (element: HTMLElement) => {
+  if (!pointerRectsBound) {
+    pointerRectsBound = true;
+    const clear = () => pointerRects.clear();
+    window.addEventListener("scroll", clear, { passive: true });
+    window.addEventListener("resize", clear);
+    document.addEventListener("astro:before-swap", clear);
+  }
+
+  let rect = pointerRects.get(element);
+  if (!rect) {
+    rect = element.getBoundingClientRect();
+    pointerRects.set(element, rect);
+  }
+  return rect;
+};
+
 const initMagnetic = () => {
   if (!finePointer() || prefersReducedMotion()) return;
 
@@ -127,7 +152,7 @@ const initMagnetic = () => {
     element.dataset.magneticReady = "true";
 
     element.addEventListener("pointermove", (event) => {
-      const rect = element.getBoundingClientRect();
+      const rect = hoverRect(element);
       const x = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
       const y = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
       element.classList.add("is-tracking");
@@ -136,6 +161,7 @@ const initMagnetic = () => {
     });
 
     element.addEventListener("pointerleave", () => {
+      pointerRects.delete(element);
       element.classList.remove("is-tracking");
       element.style.removeProperty("--mag-x");
       element.style.removeProperty("--mag-y");
@@ -154,9 +180,13 @@ const initCardGlow = () => {
     card.dataset.glowReady = "true";
 
     media.addEventListener("pointermove", (event) => {
-      const rect = media.getBoundingClientRect();
+      const rect = hoverRect(media);
       glow.style.setProperty("--gx", `${event.clientX - rect.left}px`);
       glow.style.setProperty("--gy", `${event.clientY - rect.top}px`);
+    });
+
+    media.addEventListener("pointerleave", () => {
+      pointerRects.delete(media);
     });
   });
 };
@@ -271,6 +301,7 @@ const MARQUEE_BASE_SPEED = 1;
 const MARQUEE_FAST_SPEED = 42 / 17;
 const marqueeTracks = new Set<HTMLElement>();
 const marqueeSpeeds = new Map<HTMLElement, number>();
+const marqueeAnimations = new Map<HTMLElement, Animation[]>();
 let marqueeFrame = 0;
 let marqueeTarget = MARQUEE_BASE_SPEED;
 let marqueeLastY = 0;
@@ -285,6 +316,7 @@ const stepMarquee = () => {
     if (!track.isConnected) {
       marqueeTracks.delete(track);
       marqueeSpeeds.delete(track);
+      marqueeAnimations.delete(track);
       return;
     }
 
@@ -294,7 +326,12 @@ const stepMarquee = () => {
     const value = settled ? marqueeTarget : next;
 
     marqueeSpeeds.set(track, value);
-    track.getAnimations().forEach((animation) => {
+    let animations = marqueeAnimations.get(track);
+    if (!animations || animations.length === 0) {
+      animations = track.getAnimations();
+      if (animations.length > 0) marqueeAnimations.set(track, animations);
+    }
+    animations.forEach((animation) => {
       animation.playbackRate = value;
     });
 
@@ -350,6 +387,8 @@ const initMobileNav = () => {
   const closeButton = document.getElementById("mobile-nav-close");
 
   if (!nav || !openButton) return;
+  if (nav.dataset.navReady) return;
+  nav.dataset.navReady = "true";
 
   const backdrop = [document.getElementById("main"), document.getElementById("site-footer")].filter(
     (element): element is HTMLElement => element !== null,
@@ -416,6 +455,7 @@ document.addEventListener("astro:before-swap", () => {
   progressBars.clear();
   marqueeTracks.clear();
   marqueeSpeeds.clear();
+  marqueeAnimations.clear();
   marqueeTarget = MARQUEE_BASE_SPEED;
   window.clearTimeout(marqueeSettleTimer);
   if (marqueeFrame) cancelAnimationFrame(marqueeFrame);
