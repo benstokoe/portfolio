@@ -32,7 +32,7 @@ module.exports = {
     },
     extend: {
       fontFamily: {
-        sans: ["Allo", "ui-sans-serif", "system-ui", "sans-serif"],
+        sans: ["Allo", "Allo Fallback", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         // Text colours that stay legible on each theme's surfaces. Fills and

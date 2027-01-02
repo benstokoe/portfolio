@@ -6,6 +6,32 @@
   font-display: swap;
 }
 
+/* Metric-matched fallback so the swap from the system face to Allo does not
+   reflow text. Allo's ascender/descender sum is 1.21em vs Arial's 1.15em; its
+   light advances run ~2% wider than Arial and its bold ~2.6%. Overrides are
+   divided by size-adjust, the same way next/font derives them. */
+@font-face {
+  font-family: "Allo Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo");
+  font-weight: 100 450;
+  font-style: normal;
+  size-adjust: 101.5%;
+  ascent-override: 95.44%;
+  descent-override: 23.76%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Allo Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("LiberationSans"), local("Arimo");
+  font-weight: 451 900;
+  font-style: normal;
+  size-adjust: 102.6%;
+  ascent-override: 94.42%;
+  descent-override: 23.51%;
+  line-gap-override: 0%;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -17,7 +43,7 @@
   --duration-press: 120ms;
   --duration-hover: 180ms;
   --duration-enter: 320ms;
-  --measure: 70ch;
+  --measure: 47rem;
 }
 
 /*
@@ -294,6 +320,10 @@ button:not(:disabled) {
 
 .prose-measure {
   max-width: var(--measure);
+}
+
+html {
+  scrollbar-gutter: stable;
 }
 
 html.nav-open,
