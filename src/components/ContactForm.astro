@@ -67,6 +67,7 @@ const { email } = Astro.props;
         name="name"
         type="text"
         autocomplete="name"
+        enterkeyhint="next"
         maxlength={CONTACT_LIMITS.name}
         required
         aria-describedby="contact-name-error"
@@ -84,6 +85,10 @@ const { email } = Astro.props;
         type="email"
         inputmode="email"
         autocomplete="email"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        enterkeyhint="next"
         maxlength={CONTACT_LIMITS.email}
         required
         aria-describedby="contact-email-error"
@@ -99,6 +104,7 @@ const { email } = Astro.props;
         id="contact-message"
         name="message"
         rows="7"
+        enterkeyhint="enter"
         maxlength={CONTACT_LIMITS.message}
         required
         aria-describedby="contact-message-error"

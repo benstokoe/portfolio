@@ -10,6 +10,39 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Mobile platform baseline: no grey tap flash (every control has its own
+ * :active state), no landscape font inflation, immediate click dispatch on
+ * controls, and long-press on a control does not select its label. Content
+ * text stays selectable.
+ */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+button,
+[role="button"] {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+body {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
 :root {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -282,14 +315,17 @@ button:not(:disabled) {
 
 .back-link {
   display: inline-block;
-  margin-bottom: 1.5rem;
+  margin-block: -0.65rem 1.5rem;
+  padding-block: 0.65rem;
   font-size: 1rem;
   color: var(--ink-dim);
   transition: color var(--duration-hover) ease;
 }
 
-.back-link:hover {
-  color: var(--ink-primary);
+@media (hover: hover) and (pointer: fine) {
+  .back-link:hover {
+    color: var(--ink-primary);
+  }
 }
 
 .prose-measure {
@@ -420,8 +456,10 @@ html.nav-open body {
   text-decoration-line: underline;
 }
 
-.rich-text a:hover {
-  @apply text-ink-primary;
+@media (hover: hover) and (pointer: fine) {
+  .rich-text a:hover {
+    @apply text-ink-primary;
+  }
 }
 
 .rich-text img {
@@ -915,9 +953,11 @@ html[data-motion] [data-split][data-revealed] .word > span {
   opacity: 0.78;
 }
 
-[data-theme="catppuccin-latte"] .logo-link:hover {
-  filter: brightness(0);
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  [data-theme="catppuccin-latte"] .logo-link:hover {
+    filter: brightness(0);
+    opacity: 1;
+  }
 }
 
 .btn-arrow::after,
@@ -1158,9 +1198,14 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
   transition: background-color 160ms ease;
 }
 
-.ledger-row:hover,
 .ledger-row:focus-visible {
   background-color: var(--row-hover-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-row:hover {
+    background-color: var(--row-hover-bg);
+  }
 }
 
 .ledger-no {
@@ -1198,15 +1243,24 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
     transform var(--duration-hover) var(--ease-out);
 }
 
-.ledger-row:hover .ledger-name,
 .ledger-row:focus-visible .ledger-name {
   color: var(--ink-primary);
 }
 
-.ledger-row:hover .ledger-arrow,
 .ledger-row:focus-visible .ledger-arrow {
   opacity: 1;
   transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ledger-row:hover .ledger-name {
+    color: var(--ink-primary);
+  }
+
+  .ledger-row:hover .ledger-arrow {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (min-width: 768px) {
@@ -1256,9 +1310,14 @@ html[data-motion] [data-reveal][data-revealed] .section-chip {
   transition: background-color 160ms ease;
 }
 
-.writing-row:hover,
 .writing-row:focus-visible {
   background-color: var(--row-hover-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .writing-row:hover {
+    background-color: var(--row-hover-bg);
+  }
 }
 
 /* Client ticker: an editorial running band of names between the hero and the
@@ -1789,8 +1848,10 @@ html[data-motion] [data-reveal][data-revealed] .plate {
   transition: background-color 160ms ease;
 }
 
-.logo-cell:hover {
-  background-color: var(--row-hover-bg);
+@media (hover: hover) and (pointer: fine) {
+  .logo-cell:hover {
+    background-color: var(--row-hover-bg);
+  }
 }
 
 .logo-text {
@@ -1825,8 +1886,10 @@ html[data-motion] [data-reveal][data-revealed] .plate {
   }
 }
 
-.group:hover .cover-frame img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cover-frame img {
+    transform: scale(1.03);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1864,9 +1927,14 @@ html[data-motion] [data-reveal][data-revealed] .plate {
   transition: background-color 160ms ease;
 }
 
-.index-row:hover,
 .index-row:focus-visible {
   background-color: var(--row-hover-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .index-row:hover {
+    background-color: var(--row-hover-bg);
+  }
 }
 
 .about-panel {

@@ -21,7 +21,7 @@ const textColour: Record<string, string> = {
 const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 ---
 
-<header class="tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
+<header class="site-header tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
   <div class="container flex items-center justify-between my-2 tablet:hidden">
     <a href="/" class="wordmark text-3xl font-bold tracking-tight">
       {name}<span class="wordmark-dot text-ink-accent">.</span>
@@ -142,6 +142,9 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
   }
 
   #mobile-nav {
+    height: 100dvh;
+    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px)
+      env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
     transform: translateX(100%);
     opacity: 0;
     visibility: hidden;
@@ -192,10 +195,15 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
 
   #mobile-nav-close {
     position: absolute;
+    top: calc(0.75rem + env(safe-area-inset-top, 0px));
+    right: calc(1rem + env(safe-area-inset-right, 0px));
   }
 
   .mobile-nav-list {
     max-height: calc(100% - 6.5rem);
+    bottom: calc(2rem + env(safe-area-inset-bottom, 0px));
+    left: calc(2rem + env(safe-area-inset-left, 0px));
+    right: calc(2rem + env(safe-area-inset-right, 0px));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
