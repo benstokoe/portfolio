@@ -35,7 +35,10 @@ export const getStatStrip = async (now = new Date()) => {
   });
   return [
     ...years,
-    { value: projects.filter((project) => project.data.logo).length, label: "brands" },
+    {
+      value: projects.filter((project) => project.data.logo).length,
+      label: projects.filter((project) => project.data.logo).length === 1 ? "brand" : "brands",
+    },
   ];
 };
 

@@ -1,9 +1,15 @@
 ---
+import type { CollectionEntry } from "astro:content";
+
 import ThemeToggle from "@/components/ThemeToggle.astro";
 import { getSite } from "@/lib/content";
 
+interface Props {
+  site?: CollectionEntry<"site">;
+}
+
 const { pathname } = Astro.url;
-const site = await getSite();
+const site = Astro.props.site ?? (await getSite());
 const { name, nav } = site.data;
 
 const hoverColour: Record<string, string> = {
@@ -22,12 +28,12 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
 ---
 
 <header class="tablet:sticky tablet:top-0 tablet:z-10 tablet:bg-base-100">
-  <div class="container flex items-center justify-between my-2 tablet:hidden">
-    <a href="/" class="wordmark text-3xl font-bold tracking-tight">
+  <div class="container flex items-center justify-between gap-4 my-2 tablet:hidden">
+    <a href="/" class="wordmark min-w-0 text-3xl font-bold tracking-tight [overflow-wrap:anywhere]">
       {name}<span class="wordmark-dot text-ink-accent">.</span>
     </a>
 
-    <div class="flex items-center gap-2">
+    <div class="flex shrink-0 items-center gap-2">
       <ThemeToggle />
 
       <button
@@ -108,11 +114,11 @@ const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.
     </nav>
   </div>
 
-  <div class="container hidden flex-row items-center justify-between border-b border-[color:var(--rule)] text-base-content tablet:flex py-3">
-    <a href="/" class="wordmark mb-0 cursor-pointer text-5xl font-bold tracking-tight">
+  <div class="container hidden flex-row items-center justify-between gap-6 border-b border-[color:var(--rule)] text-base-content tablet:flex py-3">
+    <a href="/" class="wordmark mb-0 min-w-0 cursor-pointer text-4xl font-bold tracking-tight laptop:text-5xl [overflow-wrap:anywhere]">
       {name}<span class="wordmark-dot text-ink-accent">.</span>
     </a>
-    <div class="flex items-center gap-8 text-lg">
+    <div class="flex max-w-[60%] flex-wrap items-center gap-x-6 gap-y-1 text-lg laptop:gap-x-8">
       {
         nav.map((link) => (
           <a

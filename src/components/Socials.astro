@@ -1,15 +1,22 @@
 ---
+import type { CollectionEntry } from "astro:content";
+
 import { getSite } from "@/lib/content";
 
-const { class: className = "" } = Astro.props;
-const site = await getSite();
+interface Props {
+  class?: string;
+  site?: CollectionEntry<"site">;
+}
+
+const { class: className = "", site: siteProp } = Astro.props;
+const site = siteProp ?? (await getSite());
 ---
 
-<div class={`${className} flex flex-wrap mob:flex-nowrap gap-4`}>
+<div class={`${className} flex max-w-full flex-wrap gap-x-4 gap-y-1`}>
   {
     site.data.socials.map((social, index) => (
       <a
-        class="link-underline text-xl hover:text-ink-primary"
+        class="link-underline max-w-full text-xl hover:text-ink-primary [overflow-wrap:anywhere]"
         href={social.link}
         data-magnetic
         style={`--social-order: ${index}`}

@@ -10,14 +10,14 @@ const { index, title, id, link } = Astro.props;
 ---
 
 <header class="section-head border-t border-[color:var(--rule)] pt-4">
-  <div class="section-head-bar relative z-[1] flex items-center gap-4" data-reveal>
+  <div class="section-head-bar relative z-[1] flex flex-wrap items-center gap-4" data-reveal>
     <span class="section-chip">{index}</span>
     <span class="section-head-rule h-px flex-1 bg-[color:var(--rule)]" aria-hidden="true"></span>
     {
       link && (
         <a
           href={link.href}
-          class="link-arrow text-base font-semibold text-ink-primary transition-colors hover:text-ink"
+          class="link-arrow shrink-0 text-base font-semibold text-ink-primary transition-colors hover:text-ink"
         >
           {link.label}
         </a>
