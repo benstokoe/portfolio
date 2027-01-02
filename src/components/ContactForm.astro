@@ -39,18 +39,6 @@ const { email } = Astro.props;
     </p>
   </div>
 
-  <div
-    class="contact-summary"
-    role="alert"
-    aria-labelledby="contact-summary-heading"
-    tabindex="-1"
-    data-contact-summary
-    hidden
-  >
-    <h3 id="contact-summary-heading" class="text-base font-bold text-ink-error">Check the form</h3>
-    <ul class="contact-summary-list mt-2 list-disc pl-5" data-contact-summary-list></ul>
-  </div>
-
   <form
     id="contact-form"
     class="contact-form mt-8 flex flex-col gap-6"
@@ -72,7 +60,7 @@ const { email } = Astro.props;
         aria-describedby="contact-name-error"
         data-contact-field
       />
-      <p class="contact-error" id="contact-name-error" data-contact-error="name" hidden></p>
+      <p class="contact-error" id="contact-name-error" data-contact-error="name"></p>
     </div>
 
     <div class="flex flex-col">
@@ -89,7 +77,7 @@ const { email } = Astro.props;
         aria-describedby="contact-email-error"
         data-contact-field
       />
-      <p class="contact-error" id="contact-email-error" data-contact-error="email" hidden></p>
+      <p class="contact-error" id="contact-email-error" data-contact-error="email"></p>
     </div>
 
     <div class="flex flex-col">
@@ -103,7 +91,7 @@ const { email } = Astro.props;
         required
         aria-describedby="contact-message-error"
         data-contact-field></textarea>
-      <p class="contact-error" id="contact-message-error" data-contact-error="message" hidden></p>
+      <p class="contact-error" id="contact-message-error" data-contact-error="message"></p>
     </div>
 
     <div class="contact-honeypot" aria-hidden="true">
@@ -127,12 +115,6 @@ const { email } = Astro.props;
     <p class="mt-2 text-ink-dim">I'll reply by email, usually within two working days.</p>
   </div>
 </section>
-
-<style is:global>
-  .contact-summary-list a {
-    text-decoration: underline;
-  }
-</style>
 
 <style>
   .contact-panel [hidden] {
@@ -185,9 +167,12 @@ const { email } = Astro.props;
     min-height: 9rem;
   }
 
+  /* Always reserve one line so an error never pushes the rest of the form. */
   .contact-error {
     margin-top: 0.45rem;
+    min-height: 1.35em;
     font-size: 0.9rem;
+    line-height: 1.35;
     color: var(--ink-error);
   }
 

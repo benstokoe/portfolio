@@ -43,16 +43,8 @@ const showNotice = (root: HTMLElement, message: string) => {
 };
 
 const clearErrors = (root: HTMLElement) => {
-  root.querySelectorAll<HTMLElement>("[data-contact-summary]").forEach((summary) => {
-    summary.hidden = true;
-  });
-
-  const list = root.querySelector<HTMLElement>("[data-contact-summary-list]");
-  if (list) list.replaceChildren();
-
   root.querySelectorAll<HTMLElement>("[data-contact-error]").forEach((error) => {
     error.textContent = "";
-    error.hidden = true;
   });
 
   root.querySelectorAll<HTMLElement>("[data-contact-field]").forEach((field) => {
@@ -63,53 +55,22 @@ const clearErrors = (root: HTMLElement) => {
 };
 
 const showErrors = (root: HTMLElement, errors: Record<string, string>) => {
-  const summary = root.querySelector<HTMLElement>("[data-contact-summary]");
-  const list = root.querySelector<HTMLElement>("[data-contact-summary-list]");
-
-  if (summary && list) {
-    list.replaceChildren(
-      ...Object.entries(errors).map(([field, message]) => {
-        const item = document.createElement("li");
-        const id = FIELD_IDS[field];
-        const input = id ? document.getElementById(id) : null;
-
-        if (input) {
-          const link = document.createElement("a");
-          link.href = `#${id}`;
-          link.textContent = message;
-          link.addEventListener("click", (event) => {
-            event.preventDefault();
-            input.focus();
-          });
-          item.appendChild(link);
-        } else {
-          item.textContent = message;
-        }
-
-        return item;
-      }),
-    );
-    summary.hidden = false;
-  }
-
   let first: HTMLElement | null = null;
 
-  Object.entries(errors).forEach(([field, message]) => {
+  for (const [field, message] of Object.entries(errors)) {
     const id = FIELD_IDS[field];
     const input = id ? document.getElementById(id) : null;
     const error = root.querySelector<HTMLElement>(`[data-contact-error="${field}"]`);
 
-    if (error) {
-      error.textContent = message;
-      error.hidden = false;
-    }
+    if (error) error.textContent = message;
     if (input) {
       input.setAttribute("aria-invalid", "true");
       first ??= input;
     }
-  });
+  }
 
-  (first ?? summary)?.focus();
+  setStatus(root, "Please check the highlighted fields.");
+  first?.focus();
 };
 
 const init = () => {
