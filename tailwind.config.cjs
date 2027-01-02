@@ -1,4 +1,5 @@
 module.exports = {
+  future: { hoverOnlyWhenSupported: true },
   content: ["./src/**/*.{astro,html,js,ts,md}"],
   safelist: [
     "text-primary",

@@ -2,7 +2,7 @@ const STORAGE_KEY = "theme";
 const LIGHT_ATTRIBUTE = "catppuccin-latte";
 const DARK_ATTRIBUTE = "catppuccin-mocha";
 
-const THEME_COLORS = { light: "#eff1f5", dark: "#1e1e2e" } as const;
+const THEME_COLORS = { light: "#f6f2e9", dark: "#1e1e2e" } as const;
 
 export type Theme = keyof typeof THEME_COLORS;
 
@@ -40,8 +40,9 @@ const applyTheme = (theme: Theme) => {
   root.dataset.theme = theme === "light" ? LIGHT_ATTRIBUTE : DARK_ATTRIBUTE;
   root.style.colorScheme = theme;
 
-  const meta = document.querySelector('meta[name="theme-color"]');
-  meta?.setAttribute("content", THEME_COLORS[theme]);
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute("content", THEME_COLORS[theme]);
+  });
 
   document.querySelectorAll<HTMLElement>("[data-theme-toggle]").forEach((toggle) => {
     toggle.setAttribute("aria-pressed", String(theme === "light"));
